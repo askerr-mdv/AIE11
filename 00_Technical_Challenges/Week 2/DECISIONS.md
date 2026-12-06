@@ -13,15 +13,17 @@ I added one rule to `SYSTEM_PROMPT` in `agent_app/graph.py`: when a question ask
 
 It targets the two retrieval-coverage failures in my baseline (`rag-rubric-test.md`), Q6 and Q7. Both made one search with `k = 3` for facts spread across chapters. Re-running the agent's own queries with `k = 20` showed the evidence was in the index, but ranked too low: 7th for Q6's sleep amount, and up to 12th for Q7.
 
-| | Baseline | New rule, run 1 | New rule, run 2 |
+| Expectation after the change | Baseline | New rule, run 1 | New rule, run 2 |
 |---|---|---|---|
-| Score | 7 / 10 | 7 / 10 | 6 / 10 |
-| Searches across all 10 | 8 | 11 | 11 |
-| Q4 and Q6 split into separate searches | No | Yes | Yes |
-| Q6 found the sleep-amount chunk | No | Yes | Yes |
-| Q6 pass | ❌ | ✅ | ❌ (missed the lights chunk) |
-| Q7 pass | ❌ | ❌ | ❌ |
-| Q8 (should not search) | No search ✅ | No search ✅ | No search ✅ |
+| **Score rises above 7 / 10** | **7 / 10** | **7 / 10** ❌ | **6 / 10** ❌ |
+| More searches across the 10 questions | 8 | 11 ✅ | 11 ✅ |
+| Q4 and Q6 split into separate searches | No | Yes ✅ | Yes ✅ |
+| Q6 finds the sleep-amount chunk | No | Yes ✅ | Yes ✅ |
+| Q6 passes | Fail | Pass ✅ | Fail ❌ (missed the lights chunk) |
+| Q7 still fails (splitting can't name topics it hasn't seen) | Fail | Fail ✅ | Fail ✅ |
+| Q8 still makes no search | No search | No search ✅ | No search ✅ |
+
+Each row is what I expected the rule to do. The Baseline column shows the starting point; in the two runs, ✅ means the expectation held and ❌ means it didn't.
 
 The rule changed search behavior as intended and fixed part of Q6's coverage, but the score did not rise. Q7 stayed a failure, as I expected: splitting only helps when the parts are named in the question, and Q7's parts (digestion, immunity, energy) only show up after searching. Q5 is unrelated noise: it passed in the v2 baseline but failed in 5 of the 6 runs after it, with no change aimed at it.
 
