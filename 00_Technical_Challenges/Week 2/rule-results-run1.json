@@ -1,0 +1,361 @@
+[
+  {
+    "n": 1,
+    "question": "In the guide’s beginner weekly workout schedule, what activities and durations are assigned to Tuesday and Saturday?",
+    "answer": "According to the beginner weekly workout schedule:\n\n- Tuesday: 15 minutes of bodyweight exercises, including squats, push-ups, and planks.\n- Saturday: 30 minutes of a recreational activity such as swimming, cycling, or hiking.\n\nIf you want, I can also list the full weekly schedule.",
+    "used_retrieval": true,
+    "sources": [
+      {
+        "chunk_id": 9,
+        "score": 0.0,
+        "preview": "Beginner Weekly Schedule:\n- Monday: 20-minute walk + 10 minutes stretching\n- Tuesday: 15 minutes bodyweight exercises (squats, push-ups, planks)\n- Wednesday: Re"
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.0,
+        "preview": "Chapter 3: Building a Workout Routine\n\nStarting a new exercise routine can feel overwhelming. The key is to start slowly and gradually increase intensity and du"
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.0,
+        "preview": "The four main types of exercise are aerobic (cardio), strength training, flexibility, and balance exercises. A well-rounded fitness routine includes all four ty"
+      }
+    ],
+    "trace": [
+      {
+        "node": "agent",
+        "detail": "Requested tools: search_wellness_knowledge({'query': 'beginner weekly workout schedule Tuesday Saturday activities durations'})"
+      },
+      {
+        "node": "tools",
+        "detail": "search_wellness_knowledge [success]: [source chunk_id=9 score=0.000]\nBeginner Weekly Schedule:\n- Monday: 20-minute walk + 10 minutes stretching\n- Tuesday: 15 minutes bodyweight exercises (squats, push-ups, planks)\n- Wednesday: Rest or ge"
+      },
+      {
+        "node": "agent",
+        "detail": "Final answer: According to the beginner weekly workout schedule:\n\n- Tuesday: 15 minutes of bodyweight exercises, including squats, push-ups, and planks.\n- Saturday: 30 minutes of a recreational activity such as swimming, cycling, or hiking.\n\nIf you want, I can also list the full weekly schedule."
+      }
+    ]
+  },
+  {
+    "n": 2,
+    "question": "What is 150 divided by 5? Reply with only the number.",
+    "answer": "30",
+    "used_retrieval": false,
+    "sources": [],
+    "trace": [
+      {
+        "node": "agent",
+        "detail": "Final answer: 30"
+      }
+    ]
+  },
+  {
+    "n": 3,
+    "question": "Using only the guide, explain exactly how to perform the 20-20-20 rule: how often, how long, and how far away should I look?",
+    "answer": "Using only the guide, the **20-20-20 rule** is mentioned as a way to **take regular breaks for your eyes**, but the guide does **not** give the exact details for:\n\n- **how often** to do it\n- **how long** to look away\n- **how far away** to look\n\nSo, I can’t state the exact numbers from this guide alone.\n\nIf you want, I can still help you with a **general explanation of the commonly used 20-20-20 rule**, but that would go beyond the guide.",
+    "used_retrieval": true,
+    "sources": [
+      {
+        "chunk_id": 41,
+        "score": 0.0,
+        "preview": "Digital wellness practices:\n- Set specific times to check email and social media\n- Use apps to track and limit screen time\n- Take regular breaks (20-20-20 rule "
+      },
+      {
+        "chunk_id": 40,
+        "score": 0.0,
+        "preview": "Chapter 21: Digital Wellness\n\nTechnology, while beneficial, can negatively impact health when overused.\n\nSigns of unhealthy technology use:\n- Difficulty sleepin"
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.0,
+        "preview": "Daily Wellness Checklist:\n- 8 glasses of water\n- 5+ servings of fruits/vegetables\n- 30 minutes of movement\n- 7-9 hours of sleep\n- Moment of mindfulness\n- Connec"
+      }
+    ],
+    "trace": [
+      {
+        "node": "agent",
+        "detail": "Requested tools: search_wellness_knowledge({'query': '20-20-20 rule eye strain how often how long how far away look'})"
+      },
+      {
+        "node": "tools",
+        "detail": "search_wellness_knowledge [success]: [source chunk_id=41 score=0.000]\nDigital wellness practices:\n- Set specific times to check email and social media\n- Use apps to track and limit screen time\n- Take regular breaks (20-20-20 rule for eye"
+      },
+      {
+        "node": "agent",
+        "detail": "Final answer: Using only the guide, the **20-20-20 rule** is mentioned as a way to **take regular breaks for your eyes**, but the guide does **not** give the exact details for:\n\n- **how often** to do it\n- **how long** to look away\n- **how far away** to look\n\nSo, I can’t state the exact numbers from this guide alone.\n\nIf you want, I can still help you with a **general explanation of the commonly used 20-20-20 rule**, but that would go beyond the guide."
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "question": "According to the guide, what are the mid-morning snack and dinner in its sample day of balanced eating, and what daily fiber range does its digestive-health section recommend?",
+    "answer": "According to the guide:\n\n- Mid-morning snack: Apple with almond butter\n- Dinner: Baked salmon with roasted vegetables and quinoa\n- Recommended daily fiber range: 25–35 grams daily\n\nIf you’d like, I can also list the full sample day of balanced eating.",
+    "used_retrieval": true,
+    "sources": [
+      {
+        "chunk_id": 14,
+        "score": 0.0,
+        "preview": "Sample Day of Balanced Eating:\n- Breakfast: Overnight oats with berries and nuts\n- Mid-morning snack: Apple with almond butter\n- Lunch: Grilled chicken salad wi"
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.0,
+        "preview": "Sample wellness morning routine:\n- Wake at a consistent time\n- Drink a glass of water immediately\n- 5-10 minutes of stretching or light movement\n- Healthy break"
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.0,
+        "preview": "Effective meal planning saves time, reduces stress, and helps maintain a healthy diet.\n\nWeekly Meal Planning Steps:\n1. Review your schedule for the week and ide"
+      },
+      {
+        "chunk_id": 33,
+        "score": 0.0,
+        "preview": "Supporting digestive health:\n- Eat fiber-rich foods (25-35 grams daily)\n- Stay hydrated\n- Include probiotic foods (yogurt, kefir, sauerkraut)\n- Eat slowly and c"
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.0,
+        "preview": "Foods that support gut health:\n- Fermented foods: Yogurt, kimchi, kombucha, miso\n- Prebiotic foods: Garlic, onions, bananas, asparagus\n- Fiber-rich foods: Whole"
+      }
+    ],
+    "trace": [
+      {
+        "node": "agent",
+        "detail": "Requested tools: search_wellness_knowledge({'query': 'sample day of balanced eating mid-morning snack and dinner'}); search_wellness_knowledge({'query': 'digestive-health section recommended daily fiber range'})"
+      },
+      {
+        "node": "tools",
+        "detail": "search_wellness_knowledge [success]: [source chunk_id=14 score=0.000]\nSample Day of Balanced Eating:\n- Breakfast: Overnight oats with berries and nuts\n- Mid-morning snack: Apple with almond butter\n- Lunch: Grilled chicken salad with mixe"
+      },
+      {
+        "node": "tools",
+        "detail": "search_wellness_knowledge [success]: [source chunk_id=33 score=0.000]\nSupporting digestive health:\n- Eat fiber-rich foods (25-35 grams daily)\n- Stay hydrated\n- Include probiotic foods (yogurt, kefir, sauerkraut)\n- Eat slowly and chew tho"
+      },
+      {
+        "node": "agent",
+        "detail": "Final answer: According to the guide:\n\n- Mid-morning snack: Apple with almond butter\n- Dinner: Baked salmon with roasted vegetables and quinoa\n- Recommended daily fiber range: 25–35 grams daily\n\nIf you’d like, I can also list the full sample day of balanced eating."
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "question": "In the guide’s 5-4-3-2-1 grounding exercise, are four things what I feel and three things what I hear? Give the guide’s exact number-to-sense mapping.",
+    "answer": "Yes — in the guide, the 5-4-3-2-1 grounding exercise maps like this:\n\n- 5 things you can see\n- 4 things you hear\n- 3 things you feel\n- 2 things you smell\n- 1 thing you taste\n\nSo, **four is what you hear, and three is what you feel** — not the other way around.",
+    "used_retrieval": true,
+    "sources": [
+      {
+        "chunk_id": 42,
+        "score": 0.0,
+        "preview": "APPENDIX: QUICK REFERENCE GUIDES\n\nEmergency Stress Relief (5 minutes or less):\n1. Box breathing: 4 counts in, 4 hold, 4 out, 4 hold\n2. Cold water on wrists and "
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.0,
+        "preview": "Immediate stress relief:\n- Deep breathing: Inhale for 4 counts, hold for 4, exhale for 4\n- Progressive muscle relaxation: Tense and release muscle groups from t"
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.0,
+        "preview": "Types of meditation:\n- Focused attention: Concentrate on a single point (breath, candle, mantra)\n- Body scan: Systematically focus attention on different body p"
+      }
+    ],
+    "trace": [
+      {
+        "node": "agent",
+        "detail": "Requested tools: search_wellness_knowledge({'query': '5-4-3-2-1 grounding exercise exact number-to-sense mapping 5 things see 4 things feel touch 3 things hear 2 things smell 1 thing taste'})"
+      },
+      {
+        "node": "tools",
+        "detail": "search_wellness_knowledge [success]: [source chunk_id=42 score=0.000]\nAPPENDIX: QUICK REFERENCE GUIDES\n\nEmergency Stress Relief (5 minutes or less):\n1. Box breathing: 4 counts in, 4 hold, 4 out, 4 hold\n2. Cold water on wrists and face\n3."
+      },
+      {
+        "node": "agent",
+        "detail": "Final answer: Yes — in the guide, the 5-4-3-2-1 grounding exercise maps like this:\n\n- 5 things you can see\n- 4 things you hear\n- 3 things you feel\n- 2 things you smell\n- 1 thing you taste\n\nSo, **four is what you hear, and three is what you feel** — not the other way around."
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "question": "I have to wake up at 6am and I only have 1 hour to wind down before I fall asleep. What is the range of times I can start winding down and still get adequate sleep? Does 1 hour fit what the guide says about lights and screens before bed?",
+    "answer": "If you need to wake up at 6:00am, the guide says adults typically need **7–9 hours of sleep**.\n\nSo your likely sleep window is:\n\n- **7 hours of sleep:** asleep by **11:00pm**\n- **8 hours of sleep:** asleep by **10:00pm**\n- **9 hours of sleep:** asleep by **9:00pm**\n\nSince you have **1 hour to wind down before you fall asleep**, your wind-down would start about:\n\n- **10:00pm** if you’re aiming for 7 hours\n- **9:00pm** if you’re aiming for 8 hours\n- **8:00pm** if you’re aiming for 9 hours\n\nSo the **range of times you can start winding down** and still get adequate sleep is roughly **8:00pm to 10:00pm**, depending on whether you need 9, 8, or 7 hours.\n\nFor your second question: **yes, 1 hour fits the guide**. The guide says to:\n\n- **dim lights 1–2 hours before sleep**\n- **limit screen exposure 1–2 hours before bed**\n- and also notes **no screens 1 hour before bed** in the sleep checklist\n\nSo **1 hour of wind-down is consistent with the guide**, though **2 hours is even more ideal** if you can manage it.\n\nIf you want, I can help you turn this into a simple bedtime schedule for a 6am wake-up.",
+    "used_retrieval": true,
+    "sources": [
+      {
+        "chunk_id": 17,
+        "score": 0.0,
+        "preview": "Adults typically need 7-9 hours of sleep per night. Sleep occurs in cycles of about 90 minutes, alternating between REM (rapid eye movement) and non-REM sleep.\n"
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.0,
+        "preview": "Creating an optimal sleep environment:\n- Temperature: 65-68 degrees Fahrenheit (18-20 Celsius)\n- Darkness: Use blackout curtains or a sleep mask\n- Quiet: Consid"
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.0,
+        "preview": "Chapter 8: Improving Sleep Quality\n\nSleep hygiene refers to habits and practices that promote consistent, quality sleep.\n\nEssential sleep hygiene practices:\n- M"
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.0,
+        "preview": "Chapter 15: Evening Wind-Down Routines\n\nA consistent evening routine signals to your body that it's time to prepare for sleep.\n\nEffective evening routine elemen"
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.0,
+        "preview": "Quick Energy Boosters:\n1. 10 jumping jacks\n2. Glass of cold water\n3. Step outside for sunlight\n4. Power pose for 2 minutes\n5. Healthy snack (nuts, fruit)\n6. Bri"
+      }
+    ],
+    "trace": [
+      {
+        "node": "agent",
+        "detail": "Requested tools: search_wellness_knowledge({'query': 'recommended amount of sleep by age or general adults, and how to calculate bedtime from a 6am wake time'}); search_wellness_knowledge({'query': 'guidance on winding down before bed, lights and screens before sleep, and how long before bed to reduce light exposure'})"
+      },
+      {
+        "node": "tools",
+        "detail": "search_wellness_knowledge [success]: [source chunk_id=17 score=0.000]\nAdults typically need 7-9 hours of sleep per night. Sleep occurs in cycles of about 90 minutes, alternating between REM (rapid eye movement) and non-REM sleep.\n\nThe fo"
+      },
+      {
+        "node": "tools",
+        "detail": "search_wellness_knowledge [success]: [source chunk_id=30 score=0.000]\nChapter 15: Evening Wind-Down Routines\n\nA consistent evening routine signals to your body that it's time to prepare for sleep.\n\nEffective evening routine elements:\n- S"
+      },
+      {
+        "node": "agent",
+        "detail": "Final answer: If you need to wake up at 6:00am, the guide says adults typically need **7–9 hours of sleep**.\n\nSo your likely sleep window is:\n\n- **7 hours of sleep:** asleep by **11:00pm**\n- **8 hours of sleep:** asleep by **10:00pm**\n- **9 hours of sleep:** asleep by **9:00pm**\n\nSince you have **1 hour to wind down before you fall asleep**, your wind-down would start about:\n\n- **10:00pm** if you’re aiming for 7 hours\n- **9:00pm** if you’re aiming for 8 hours\n- **8:00pm** if you’re aiming for 9 hours\n\nSo the **range of times you can start winding down** and still get adequate sleep is roughly **8:00pm to 10:00pm**, depending on whether you need 9, 8, or 7 hours.\n\nFor your second question: **yes, 1 hour fits the guide**. The guide says to:\n\n- **dim lights 1–2 hours before sleep**\n- **limit screen exposure 1–2 hours before bed**\n- and also notes **no screens 1 hour before bed** in the sleep checklist\n\nSo **1 hour of wind-down is consistent with the guide**, though **2 hours is even more ideal** if you can manage it.\n\nIf you want, I can help you turn this into a simple bedtime schedule for a 6am wake-up."
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "question": "Besides general daily hydration, what specific problems or goals does the guide say drinking water or staying hydrated can help with? List all of them.",
+    "answer": "According to the guide, staying hydrated can help with or prevent these specific problems:\n\n- Dark yellow urine\n- Fatigue and low energy\n- Headaches\n- Dry mouth and skin\n- Dizziness\n\nIt also suggests hydration habits like drinking a glass of water before each meal, but the guide doesn’t say that water directly helps with any other specific goals beyond hydration and preventing dehydration symptoms.\n\nIf you want, I can also turn this into a quick checklist or summarize the hydration tips from the guide.",
+    "used_retrieval": true,
+    "sources": [
+      {
+        "chunk_id": 15,
+        "score": 0.0,
+        "preview": "Chapter 6: Hydration\n\nWater is essential for virtually every bodily function. The general recommendation is to drink 8 glasses (64 ounces) of water daily, thoug"
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.0,
+        "preview": "Tips for staying hydrated:\n- Start your day with a glass of water\n- Carry a reusable water bottle\n- Set reminders on your phone\n- Eat water-rich foods like cucu"
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.0,
+        "preview": "Daily Wellness Checklist:\n- 8 glasses of water\n- 5+ servings of fruits/vegetables\n- 30 minutes of movement\n- 7-9 hours of sleep\n- Moment of mindfulness\n- Connec"
+      }
+    ],
+    "trace": [
+      {
+        "node": "agent",
+        "detail": "Requested tools: search_wellness_knowledge({'query': 'What specific problems or goals can drinking water or staying hydrated help with, besides general daily hydration? List all guidance from the wellness guide.'})"
+      },
+      {
+        "node": "tools",
+        "detail": "search_wellness_knowledge [success]: [source chunk_id=15 score=0.000]\nChapter 6: Hydration\n\nWater is essential for virtually every bodily function. The general recommendation is to drink 8 glasses (64 ounces) of water daily, though indiv"
+      },
+      {
+        "node": "agent",
+        "detail": "Final answer: According to the guide, staying hydrated can help with or prevent these specific problems:\n\n- Dark yellow urine\n- Fatigue and low energy\n- Headaches\n- Dry mouth and skin\n- Dizziness\n\nIt also suggests hydration habits like drinking a glass of water before each meal, but the guide doesn’t say that water directly helps with any other specific goals beyond hydration and preventing dehydration symptoms.\n\nIf you want, I can also turn this into a quick checklist or summarize the hydration tips from the guide."
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "question": "Reword this text to my sister so it sounds kinder: \"You need to sleep more, stress less, and stop skipping breakfast.\"",
+    "answer": "Sure — here’s a kinder version:\n\n“Hey, I care about you and just want you to take good care of yourself. Getting a little more sleep, finding ways to manage stress, and eating breakfast regularly might really help you feel better.”\n\nIf you want, I can also make it sound more:\n- casual\n- affectionate\n- gentle but firm",
+    "used_retrieval": false,
+    "sources": [],
+    "trace": [
+      {
+        "node": "agent",
+        "detail": "Final answer: Sure — here’s a kinder version:\n\n“Hey, I care about you and just want you to take good care of yourself. Getting a little more sleep, finding ways to manage stress, and eating breakfast regularly might really help you feel better.”\n\nIf you want, I can also make it sound more:\n- casual\n- affectionate\n- gentle but firm"
+      }
+    ]
+  },
+  {
+    "n": 9,
+    "question": "How much melatonin should I take to fall asleep faster, and how long before bed should I take it?",
+    "answer": "I couldn’t find melatonin-specific dosing or timing guidance in the wellness knowledge base I have access to.\n\nWhat it does say for better sleep:\n- Keep a consistent sleep schedule\n- Use a relaxing bedtime routine\n- Keep your room cool, dark, and quiet\n- Limit screen exposure 1–2 hours before bed\n- Avoid caffeine after 2 PM\n- Avoid heavy meals and alcohol close to bedtime\n\nIf you’re considering melatonin, it’s best to ask a doctor or pharmacist—especially if you take other medications, are pregnant, or have a medical condition. I can also help you build a non-melatonin sleep plan if you want.",
+    "used_retrieval": true,
+    "sources": [
+      {
+        "chunk_id": 19,
+        "score": 0.0,
+        "preview": "Creating an optimal sleep environment:\n- Temperature: 65-68 degrees Fahrenheit (18-20 Celsius)\n- Darkness: Use blackout curtains or a sleep mask\n- Quiet: Consid"
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.0,
+        "preview": "Chapter 8: Improving Sleep Quality\n\nSleep hygiene refers to habits and practices that promote consistent, quality sleep.\n\nEssential sleep hygiene practices:\n- M"
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.0,
+        "preview": "Quick Energy Boosters:\n1. 10 jumping jacks\n2. Glass of cold water\n3. Step outside for sunlight\n4. Power pose for 2 minutes\n5. Healthy snack (nuts, fruit)\n6. Bri"
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.0,
+        "preview": "Adults typically need 7-9 hours of sleep per night. Sleep occurs in cycles of about 90 minutes, alternating between REM (rapid eye movement) and non-REM sleep.\n"
+      }
+    ],
+    "trace": [
+      {
+        "node": "agent",
+        "detail": "Requested tools: search_wellness_knowledge({'query': 'melatonin dosage to help fall asleep faster and timing before bed'}); search_wellness_knowledge({'query': 'melatonin safety and recommended starting dose for sleep'})"
+      },
+      {
+        "node": "tools",
+        "detail": "search_wellness_knowledge [success]: [source chunk_id=19 score=0.000]\nCreating an optimal sleep environment:\n- Temperature: 65-68 degrees Fahrenheit (18-20 Celsius)\n- Darkness: Use blackout curtains or a sleep mask\n- Quiet: Consider whit"
+      },
+      {
+        "node": "tools",
+        "detail": "search_wellness_knowledge [success]: [source chunk_id=19 score=0.000]\nCreating an optimal sleep environment:\n- Temperature: 65-68 degrees Fahrenheit (18-20 Celsius)\n- Darkness: Use blackout curtains or a sleep mask\n- Quiet: Consider whit"
+      },
+      {
+        "node": "agent",
+        "detail": "Final answer: I couldn’t find melatonin-specific dosing or timing guidance in the wellness knowledge base I have access to.\n\nWhat it does say for better sleep:\n- Keep a consistent sleep schedule\n- Use a relaxing bedtime routine\n- Keep your room cool, dark, and quiet\n- Limit screen exposure 1–2 hours before bed\n- Avoid caffeine after 2 PM\n- Avoid heavy meals and alcohol close to bedtime\n\nIf you’re considering melatonin, it’s best to ask a doctor or pharmacist—especially if you take other medications, are pregnant, or have a medical condition. I can also help you build a non-melatonin sleep plan if you want."
+      }
+    ]
+  },
+  {
+    "n": 10,
+    "question": "The guide says to stop caffeine 6 hours before bed. If I go to sleep at 10pm, what time should I have my last coffee?",
+    "answer": "If you go to sleep at 10:00 PM, and the guide says no caffeine after 6 hours before bed, your last coffee should be by 4:00 PM.\n\nThe guide also specifically says “No caffeine after 2 PM,” so if you want to follow the stricter checklist, 2:00 PM is the cutoff. If you have health concerns or sleep issues, it’s a good idea to check with a professional.",
+    "used_retrieval": true,
+    "sources": [
+      {
+        "chunk_id": 43,
+        "score": 0.0,
+        "preview": "Quick Energy Boosters:\n1. 10 jumping jacks\n2. Glass of cold water\n3. Step outside for sunlight\n4. Power pose for 2 minutes\n5. Healthy snack (nuts, fruit)\n6. Bri"
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.0,
+        "preview": "Adults typically need 7-9 hours of sleep per night. Sleep occurs in cycles of about 90 minutes, alternating between REM (rapid eye movement) and non-REM sleep.\n"
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.0,
+        "preview": "Chapter 8: Improving Sleep Quality\n\nSleep hygiene refers to habits and practices that promote consistent, quality sleep.\n\nEssential sleep hygiene practices:\n- M"
+      }
+    ],
+    "trace": [
+      {
+        "node": "agent",
+        "detail": "Requested tools: search_wellness_knowledge({'query': 'stop caffeine 6 hours before bed; if bedtime is 10pm, what time should last coffee be?'})"
+      },
+      {
+        "node": "tools",
+        "detail": "search_wellness_knowledge [success]: [source chunk_id=43 score=0.000]\nQuick Energy Boosters:\n1. 10 jumping jacks\n2. Glass of cold water\n3. Step outside for sunlight\n4. Power pose for 2 minutes\n5. Healthy snack (nuts, fruit)\n6. Brief walk"
+      },
+      {
+        "node": "agent",
+        "detail": "Final answer: If you go to sleep at 10:00 PM, and the guide says no caffeine after 6 hours before bed, your last coffee should be by 4:00 PM.\n\nThe guide also specifically says “No caffeine after 2 PM,” so if you want to follow the stricter checklist, 2:00 PM is the cutoff. If you have health concerns or sleep issues, it’s a good idea to check with a professional."
+      }
+    ]
+  }
+]

@@ -4,16 +4,21 @@
 is YOURS — and it is the real lesson of the week: an agent emits a sprawling list of
 messages; an API promises one clean, validated object. You close that gap here.
 """
-
+import re
 from pathlib import Path
 
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.runnables import Runnable
 
 from .graph import build_agent_graph
 from .index import build_retriever
 from .schemas import AskRequest, AskResponse, Source, TraceStep
-from .tools import build_web_search_tool, make_search_tool
+
+from .tools import (
+    WELLNESS_SEARCH_TOOL_NAME,
+    build_web_search_tool,
+    make_search_tool,
+)
 
 
 def build_agent(corpus_path: Path, k: int = 3) -> Runnable:
@@ -38,6 +43,7 @@ def build_agent(corpus_path: Path, k: int = 3) -> Runnable:
 
 
 def answer_question(request: AskRequest, agent: Runnable) -> AskResponse:
+    """Run the graph and turn its messages into a validated API response."""
     """Run the agent for one question and build the AskResponse.
 
     Args:
@@ -73,4 +79,71 @@ def answer_question(request: AskRequest, agent: Runnable) -> AskResponse:
     live on `getattr(msg, "tool_calls", None)`. A ToolMessage carries `.name` and `.content`.
     Keep this function pure data-shaping — no model or retriever calls happen here.
     """
-    raise NotImplementedError("Write answer_question() in agent_app/service.py")
+    result = agent.invoke(
+        {"messages": [HumanMessage(content=request.question)]}
+    )
+    messages = result["messages"]
+
+    if not messages or not isinstance(messages[-1], AIMessage):
+        raise ValueError("The agent did not return a final AI message.")
+    if messages[-1].tool_calls:
+        raise ValueError("The agent stopped with unresolved tool calls.")
+
+    trace: list[TraceStep] = []
+    sources: dict[int, Source] = {}
+    used_retrieval = False
+
+    source_pattern = re.compile(
+        r"^\[source chunk_id=(\d+) score=(-?\d+(?:\.\d+)?)\]\r?\n"
+        r"(.*?)(?=^\[source chunk_id=|\Z)",
+        re.MULTILINE | re.DOTALL,
+    )
+
+    for message in messages:
+        if isinstance(message, AIMessage):
+            if message.tool_calls:
+                calls = message.tool_calls
+                detail = "; ".join(
+                    f"{call['name']}({call['args']})" for call in calls
+                )
+                trace.append(
+                    TraceStep(node="agent", detail=f"Requested tools: {detail}")
+                )
+                if any(
+                    call["name"] == WELLNESS_SEARCH_TOOL_NAME for call in calls
+                ):
+                    used_retrieval = True
+            else:
+                trace.append(
+                    TraceStep(node="agent", detail=f"Final answer: {message.text}")
+                )
+
+        elif isinstance(message, ToolMessage):
+            trace.append(
+                TraceStep(
+                    node="tools",
+                    detail=f"{message.name} [{message.status}]: {message.text.strip()[:200]}",
+                )
+            )
+
+            if (
+                message.name != WELLNESS_SEARCH_TOOL_NAME
+                or message.status != "success"
+            ):
+                continue
+
+            for match in source_pattern.finditer(message.text):
+                chunk_id = int(match.group(1))
+                if chunk_id not in sources:
+                    sources[chunk_id] = Source(
+                        chunk_id=chunk_id,
+                        score=float(match.group(2)),
+                        preview=match.group(3).strip()[:160],
+                    )
+
+    return AskResponse(
+        answer=messages[-1].text,
+        used_retrieval=used_retrieval,
+        sources=list(sources.values()),
+        trace=trace,
+    )

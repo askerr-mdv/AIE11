@@ -11,8 +11,13 @@ Task 4). Two differences here:
 """
 
 from pathlib import Path
-
 from langchain_core.retrievers import BaseRetriever
+from langchain_community.document_loaders import TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_openai import OpenAIEmbeddings
+from langchain_qdrant import QdrantVectorStore
+from qdrant_client import QdrantClient
+from qdrant_client.http.models import Distance, VectorParams
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 QDRANT_PATH = Path(__file__).resolve().parent.parent / "qdrant_storage"  # on-disk, gitignored
@@ -55,4 +60,21 @@ def build_retriever(corpus_path: Path, k: int = 3) -> BaseRetriever:
     Hosted/shared instead? Run a Qdrant server and swap the client for
     `QdrantClient(url="http://localhost:6333")` — that's the multi-process production path.
     """
-    raise NotImplementedError("Write build_retriever() in agent_app/index.py")
+    documents = TextLoader(corpus_path, encoding="utf-8").load()
+    splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=100)
+    chunks = splitter.split_documents(documents)
+    for i, chunk in enumerate(chunks):
+        chunk.metadata["chunk_id"] = i
+    embeddings = OpenAIEmbeddings(model=EMBEDDING_MODEL)
+    client = QdrantClient(path=str(QDRANT_PATH))
+    collection_name = "wellness"
+    vector_config = VectorParams(size=1536, distance=Distance.COSINE)
+    if not client.collection_exists(collection_name):
+        client.create_collection(collection_name=collection_name, vectors_config=vector_config)
+    vector_store = QdrantVectorStore(
+        client=client, collection_name=collection_name, embedding=embeddings
+    )
+    if client.count(collection_name).count == 0:
+        vector_store.add_documents(chunks)
+    retriever = vector_store.as_retriever(search_kwargs={"k": k})
+    return retriever
