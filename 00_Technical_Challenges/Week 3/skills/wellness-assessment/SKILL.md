@@ -28,7 +28,7 @@ Review the user's answers and identify:
 - Existing healthy habits to build on
 
 ## Step 3: Create Assessment Report
-Write a wellness assessment report to `workspace/wellness_assessment.md` containing:
+Write a wellness assessment report to `/wellness_assessment.md` containing:
 - Summary of current wellness state
 - Identified strengths
 - Areas for improvement
@@ -42,4 +42,4 @@ Based on the assessment, provide:
 - 3 long-term goals (1-3 months)
 
 ## Output Format
-Always save results to the workspace directory and provide a clear summary to the user.
+Always save results to the /(the workspace root) and provide a clear summary to the user.

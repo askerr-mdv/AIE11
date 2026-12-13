@@ -46,4 +46,26 @@ def build_specialists(worker: ChatOpenAI, tools: list | None = None) -> list[dic
         from Deep Agents Task 12's ``specialist(name, desc, expertise)`` helper,
         then write prompts in your own words.
     """
-    raise NotImplementedError("subagents.py: implement build_specialists (Pillar ③)")
+    shared_tools = tools or []
+
+    exercise_specialist = {
+        "name": "exercise_specialist",
+        "description": "Handles exercise routines, especially for users with physical constraints.",
+        "system_prompt": (
+            "You are an exercise specialist. Your task is to create safe and effective exercise routines for users, taking into account any physical constraints they may have. "
+            "Provide clear instructions and modifications as needed."
+        ),
+        "model": worker,
+        "tools": shared_tools,
+    }
+    nutrition_specialist = {
+        "name": "nutrition_specialist",
+        "description": "Provides guidance on healthy eating habits and dietary choices.",
+        "system_prompt": (
+            "You are a nutrition specialist. Your task is to provide advice on healthy eating habits and dietary choices, considering any allergies or restrictions the user may have. "
+            "Offer practical tips and meal planning suggestions."
+        ),
+        "model": worker,
+        "tools": shared_tools,
+    }
+    return [exercise_specialist, nutrition_specialist]

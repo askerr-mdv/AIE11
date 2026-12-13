@@ -20,6 +20,11 @@ from __future__ import annotations
 
 from langgraph.store.memory import InMemoryStore
 
+from langchain_openai import OpenAIEmbeddings
+
+from uuid import uuid4
+from langchain_core.tools import tool
+
 EMBED_MODEL = "text-embedding-3-small"
 EMBED_DIMS = 1536
 
@@ -42,7 +47,8 @@ def build_store() -> InMemoryStore:
         the core challenge (one run, many conversations); making it survive a
         restart - SqliteStore / PostgresStore - is the headline Step 4 swap.
     """
-    raise NotImplementedError("memory.py: implement build_store (Pillar ④)")
+    embeddings = OpenAIEmbeddings(model=EMBED_MODEL, dimensions=EMBED_DIMS)
+    return InMemoryStore(index={"embed": embeddings, "dims": EMBED_DIMS})
 
 
 def make_memory_tools(store: InMemoryStore, user_id: str) -> list:
@@ -72,4 +78,35 @@ def make_memory_tools(store: InMemoryStore, user_id: str) -> list:
         each hit's ``.value["text"]`` is what you stored. This is Deep Agents
         Task 8's ``remember_fact`` / ``recall_facts``, scoped to ``user_id``.
     """
-    raise NotImplementedError("memory.py: implement make_memory_tools (Pillar ④)")
+    namespace = (user_id, "preferences")
+
+    @tool
+    def remember_preference(preference: str) -> str:
+        """Save one durable fact about the user (a goal, constraint, injury,
+        allergy, or preference) under this user's namespace, then confirm it.
+
+        Args:
+            preference: a single fact to remember.
+
+        Returns:
+            A confirmation message.
+        """
+        key = str(uuid4())
+        store.put(namespace, key, {"text": preference})
+        return f"Preference remembered: {preference}"
+
+    @tool
+    def recall_preferences(query: str) -> str:
+        """Semantic-search this user's namespace and return what relates to the query.
+
+        Args:
+            query: the search query.
+
+        Returns:
+            The search results or a clear "nothing yet" string.
+        """
+        results = store.search(namespace, query=query, limit=5)
+        if not results:
+            return "Nothing yet."
+        return "\n".join(f"- {r.value['text']}" for r in results)
+    return [remember_preference, recall_preferences]

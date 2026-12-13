@@ -25,6 +25,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from langchain.agents.middleware import ClearToolUsesEdit, ContextEditingMiddleware, ModelRequest, TodoListMiddleware, dynamic_prompt
+
+from deepagents.middleware.summarization import SummarizationMiddleware
+
+from deepagents import create_deep_agent
+
+from deepagents.backends import CompositeBackend, FilesystemBackend
+
 from .knowledge import make_guide_tool
 from .memory import build_store, make_memory_tools
 from .models import coordinator_model, make_backend, worker_model
@@ -47,14 +55,15 @@ WORKFLOW for any non-trivial request:
    injury, allergy, or preference.
 7. Finish with a short summary and the list of files you wrote.
 
-The user is Sam, who has a bad knee (no high-impact work) and a peanut allergy."""
+The user is Sam."""
 
 
-def build_middleware(worker) -> list:
+def build_middleware(worker, backend) -> list:
     """Return the middleware stack - Pillars ① (planning) and ② (context).
 
     Args:
         worker: the cheap model, used to run summarization so recaps are cheap.
+        backend: the backend for the agent.
 
     Returns:
         A list containing, at minimum:
@@ -71,7 +80,31 @@ def build_middleware(worker) -> list:
         loop. Copy the stack from Deep Agents Task 6 and pick your own
         ``trigger`` / ``keep`` numbers - then justify them in DECISIONS.md.
     """
-    raise NotImplementedError("agent.py: implement build_middleware (Pillars ①②)")
+    planning = TodoListMiddleware()
+    context = ContextEditingMiddleware(edits=[ClearToolUsesEdit(trigger=25000, keep=3)])
+    summary = SummarizationMiddleware(model=worker, backend=backend, trigger=("tokens", 40000), keep=("messages", 20))
+    return [planning, context, summary]
+
+
+def make_recall_middleware(store, user_id: str):
+    """Deterministic recall: inject the user's stored preferences into the
+    system prompt before EVERY model call (the Session 5 node, as middleware)."""
+    namespace = (user_id, "preferences")  # same namespace the memory tools use
+
+    @dynamic_prompt
+    def inject_preferences(request: ModelRequest) -> str:
+        base = request.system_prompt or ""
+        # search the store using the user's latest message, like Session 5 did
+        last_user = next((m for m in reversed(request.messages) if m.type == "human"), None)
+        query = last_user.text if last_user else ""
+        hits = store.search(namespace, query=query, limit=5)
+        if not hits:
+            return base
+        facts = "\n".join(f"- {h.value['text']}" for h in hits)
+        # append, never replace: the returned string BECOMES the system prompt
+        return f"{base}\n\n## What you already know about this user\n{facts}"
+
+    return inject_preferences
 
 
 def build_wellness_agent(user_id: str = "sam"):
@@ -87,7 +120,8 @@ def build_wellness_agent(user_id: str = "sam"):
                             (``make_memory_tools(build_store(), user_id)``) - Pillar ④
         - ``subagents``   = ``build_specialists(worker_model(), tools=...)`` - Pillar ③
         - ``skills``      = ``[SKILLS_DIR]``
-        - ``middleware``  = ``build_middleware(worker_model())`` - Pillars ①②
+        - ``middleware``  = ``build_middleware(worker_model(), backend)`` - Pillars ①②,
+            same as above
         - ``system_prompt`` = ``SYSTEM_PROMPT``
 
     Args:
@@ -102,4 +136,24 @@ def build_wellness_agent(user_id: str = "sam"):
         only through the two memory tools that close over it, so build the store
         once here and pass its tools in ``tools=``.
     """
-    raise NotImplementedError("agent.py: implement build_wellness_agent (capstone)")
+    backend = CompositeBackend(
+      default=make_backend(),
+      routes={"/skills/": FilesystemBackend(root_dir=SKILLS_DIR, virtual_mode=True)},
+)
+    
+    worker = worker_model()
+    store = build_store()
+    middleware = build_middleware(worker, backend) + [make_recall_middleware(store, user_id)]
+    memory_tools = make_memory_tools(store, user_id)
+    shared_tools = [make_guide_tool()]
+    tools = memory_tools + shared_tools
+    specialists = build_specialists(worker, tools=shared_tools)
+    return create_deep_agent(
+        model=coordinator_model(),
+        backend=backend,
+        tools=tools,
+        subagents=specialists,
+        skills=["/skills/"],
+        middleware=middleware,
+        system_prompt=SYSTEM_PROMPT
+    )
