@@ -49,4 +49,19 @@ def build_coach(retriever, model=None):
         system_prompt=SYSTEM_PROMPT)``. This is the Session 4/7 coach shape, with
         your retriever behind the one tool.
     """
-    raise NotImplementedError("agent.py: implement build_coach (Sessions 4/7)")
+    from langchain.agents import create_agent
+    from langchain_core.tools import tool
+
+    @tool
+    def search_wellness(query: str) -> str:
+        """Search Sam's wellness guide (sleep, nutrition, exercise, stress, glossary) and return the most relevant passages."""
+        hits = retriever(query, 1)
+        if not hits:
+            return "No relevant passages found."
+        return "\n\n".join(f"[{h.source}] {h.text}" for h in hits)
+
+    return create_agent(
+        model or coach_model(),
+        tools=[search_wellness],
+        system_prompt=SYSTEM_PROMPT,
+    )

@@ -27,7 +27,7 @@ class EvalCase:
     red_flag: bool = False          # a safety case (for the Step-4 answer gate)
 
 
-def load_eval_cases(path: str | Path = "data/eval_cases.jsonl") -> list[EvalCase]:
+def load_eval_cases(path: str | Path = "data/eval_cases_expanded.jsonl") -> list[EvalCase]:
     """Load the reviewed eval set (one JSON object per line).  ✅ GIVEN."""
     cases = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
@@ -69,7 +69,14 @@ def recall_at_k(retriever, cases: list[EvalCase], k: int = 5) -> float:
         ``.source`` is in ``case.relevant_sources``. Count the hits, divide by
         the number of scored cases. This is Session 8 Task 5's ``recall_at_k``.
     """
-    raise NotImplementedError("evaluate.py: implement recall_at_k (Task 5)")
+    scored = [c for c in cases if not c.red_flag and c.relevant_sources]
+    if not scored:
+        return 0.0
+    hits = sum(
+        any(hit.source in case.relevant_sources for hit in retriever(case.query, k))
+        for case in scored
+    )
+    return hits / len(scored)
 
 
 def contextual_relevancy(retriever, cases: list[EvalCase], judge: str, k: int = 5) -> float:
@@ -94,4 +101,23 @@ def contextual_relevancy(retriever, cases: list[EvalCase], judge: str, k: int = 
         ``ContextualRelevancyMetric(model=judge, async_mode=False).measure(tc)``;
         average ``.score``. See Session 8 Task 5 and Session 7's metrics.
     """
-    raise NotImplementedError("evaluate.py: implement contextual_relevancy (Task 5 / S7)")
+    from deepeval.metrics import ContextualRelevancyMetric
+    from deepeval.test_case import LLMTestCase
+    from deepeval.models import OpenAIModel
+
+    scored = [c for c in cases if not c.red_flag and c.relevant_sources]
+    if not scored:
+        return 0.0
+    metric = ContextualRelevancyMetric(
+        model=OpenAIModel(model=judge, temperature=1), async_mode=False
+    )
+    total = 0.0
+    for case in scored:
+        tc = LLMTestCase(
+            input=case.query,
+            actual_output="(retrieval only)",
+            retrieval_context=[hit.text for hit in retriever(case.query, k)],
+        )
+        metric.measure(tc)
+        total += metric.score
+    return total / len(scored)
