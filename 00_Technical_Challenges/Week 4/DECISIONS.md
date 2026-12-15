@@ -81,8 +81,9 @@ What I learned from the misses:
 
 ### What I changed
 
-I replaced the meaning search I started with by rerank, and I changed the coach
-so it reads only the single best passage instead of the top 5.
+My coach started out with dense search, which finds passages by meaning. I
+switched it to rerank, and I changed the coach so it reads only the single best
+passage instead of the top 5.
 
 ### Before and after
 
