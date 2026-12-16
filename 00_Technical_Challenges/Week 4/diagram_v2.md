@@ -21,9 +21,9 @@ The dotted arrow shows how the app prepares the guides. Both indexes cover the s
 
 The cross-encoder reads the query alongside each passage and scores how well they match. For example, both exercise guides mention joint pain. One describes a low-impact routine, while the other warns against a strenuous workout. When Sam asks for a gentle starting routine, the coach needs the first kind of passage.
 
-## How the team evaluates search
+## How I test the search
 
-Both commands send the 30 questions in `data/eval_cases_expanded.jsonl` directly to the retrievers. They bypass the coach so the team can inspect search quality separately from the final answer.
+Both commands send the 30 questions in `data/eval_cases_expanded.jsonl` directly to the retrievers. They skip the coach, so I can check the search on its own, separately from the final answer.
 
 ```mermaid
 flowchart TB
