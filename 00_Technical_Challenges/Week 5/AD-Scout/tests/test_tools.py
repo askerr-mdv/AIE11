@@ -1,0 +1,101 @@
+"""Offline checks for the three tools. No API key or network needed."""
+
+import httpx
+import pytest
+from pydantic import ValidationError
+
+from agent_app import tools
+from agent_app.config import RAW_DIR
+from agent_app.public_sources import look_up_directive
+from agent_app.records import current_directives, resolve_directive
+
+DATE = "2026-02-17"
+PUBLICATION = {"document_number": "2024-06419", "publication_date": "2024-03-27", "effective_on": "2024-04-11"}
+
+
+def load(engine_id, as_of=None):
+    return tools.get_engine_configuration.invoke({"engine_id": engine_id, "as_of": as_of})
+
+
+def test_engine_record_follows_the_requested_time():
+    assert load("ENG-005", "2026-02-17T08:00:00-05:00")["record"]["configuration_id"] == "ENG-005-v1"
+    assert load("ENG-005", "2026-02-17T11:00:00-05:00")["record"]["configuration_id"] == "ENG-005-v2"
+    assert load("ENG-005")["record"]["configuration_id"] == "ENG-005-v2"
+
+
+def test_missing_engine_or_version_is_reported():
+    assert load("ENG-999")["status"] == "unavailable"
+    assert load("ENG-005", "2026-02-16T08:00:00-05:00")["status"] == "unavailable"
+
+
+def test_candidates_and_replacements_depend_on_the_date():
+    assert [d["ad_id"] for d in current_directives(DATE)] == ["2023-20-11", "2024-05-11", "2025-26-04"]
+    assert [d["ad_id"] for d in current_directives("2024-04-10")] == ["2023-20-11", "2022-19-15", "2023-16-07"]
+    assert resolve_directive("2023-16-07", DATE)["ad_id"] == "2024-05-11"
+    assert resolve_directive("2023-16-07", "2024-04-10")["ad_id"] == "2023-16-07"
+    assert resolve_directive("2020-01-01", DATE) is None
+
+
+def test_search_refuses_a_directive_without_indexed_text():
+    result = tools.search_directives.invoke({"query": "rear hub", "ad_id": "2023-16-07"})
+    assert result["status"] == "not_indexed" and "2024-05-11" in result["searchable"]
+
+
+def test_search_covers_every_directive_when_no_number_is_given(monkeypatch):
+    class Index:
+        def search(self, query, ad_id):
+            return [{"ad_id": ad_id}]
+
+    monkeypatch.setattr(tools, "get_index", Index)
+    everything = tools.search_directives.invoke({"query": "rear hub"})
+    assert [p["ad_id"] for p in everything["passages"]] == ["2023-20-11", "2024-05-11", "2025-26-04"]
+    assert tools.search_directives.invoke({"query": "x", "ad_id": "2024-05-11"})["searched"] == ["2024-05-11"]
+
+
+def test_public_lookup_rejects_anything_but_an_ad_number():
+    for text in ("SYN-100-RH", "2024-05-11 serial SYN-100-RH", "ENG-001"):
+        with pytest.raises(ValidationError):
+            tools.search_public_sources.invoke({"ad_id": text})
+
+
+def test_public_lookup_reads_the_replacement_wording():
+    page = (RAW_DIR / "2024-05-11.htm").read_text(encoding="utf-8")
+
+    def reply(request):
+        if "govinfo" in request.url.host:
+            return httpx.Response(200, text=page)
+        return httpx.Response(200, json={"count": 1, "results": [PUBLICATION]})
+
+    result = look_up_directive("2023-16-07", httpx.MockTransport(reply))
+    rule = result["publications"][0]
+    assert result["status"] == "ok" and rule["ad_id"] == "2024-05-11"
+    assert "April 11, 2024" in rule["wording"]["(a)"]
+    assert "replaces AD 2023-16-07" in rule["wording"]["(b)(2)"]
+    assert result["replaced_by"] == "2024-05-11" and result["replaced_on"] == "2024-04-11"
+
+
+def test_unrelated_publication_is_not_verification():
+    """A rule that only comes back from the search must not count as confirmation."""
+    page = (RAW_DIR / "2025-26-04.htm").read_text(encoding="utf-8")
+    unrelated = {"document_number": "2026-00330", "publication_date": "2026-01-12", "effective_on": "2026-02-17"}
+
+    def reply(request):
+        if "govinfo" in request.url.host:
+            return httpx.Response(200, text=page)
+        return httpx.Response(200, json={"count": 1, "results": [unrelated]})
+
+    result = look_up_directive("2023-16-07", httpx.MockTransport(reply))
+    assert result["status"] == "not_confirmed" and result["replaced_by"] is None
+
+
+def test_public_lookup_discloses_failures():
+    down = httpx.MockTransport(lambda request: httpx.Response(503))
+    assert look_up_directive("2023-16-07", down)["status"] == "failed"
+
+    def text_missing(request):
+        if "govinfo" in request.url.host:
+            return httpx.Response(404)
+        return httpx.Response(200, json={"count": 1, "results": [PUBLICATION]})
+
+    result = look_up_directive("2023-16-07", httpx.MockTransport(text_missing))
+    assert result["status"] == "partial" and not result["publications"][0]["wording_checked"]

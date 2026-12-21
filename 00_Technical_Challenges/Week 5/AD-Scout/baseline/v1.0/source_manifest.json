@@ -1,0 +1,68 @@
+{
+  "dataset_version": "1.0",
+  "assessment_date": "2026-02-17",
+  "review_date": "2026-12-20",
+  "review_type": "AI-assisted reference review for a synthetic evaluation",
+  "cases": "eval_seed.jsonl",
+  "configurations": "engine_configurations.json",
+  "counts": {
+    "requests": 16,
+    "findings": 18,
+    "refusals": 2,
+    "probes": 13,
+    "sessions": 14,
+    "engines": 5,
+    "configurations": 6
+  },
+  "candidate_ads": [
+    "2023-20-11",
+    "2024-05-11",
+    "2025-26-04"
+  ],
+  "sources": [
+    {
+      "ad_id": "2023-20-11",
+      "effective_date": "2023-11-01",
+      "role": "candidate, corrected",
+      "fr_document": "2023-23929",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-30/html/2023-23929.htm",
+      "review_scope": "(a), (c), (f), (g), (h)(1)–(2)"
+    },
+    {
+      "ad_id": "2024-05-11",
+      "effective_date": "2024-04-11",
+      "role": "candidate",
+      "fr_document": "2024-06419",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "review_scope": "(a), (b)(1)–(2), (c)(1)(i)–(v), (c)(2)–(3), (f), (h)(1), (h)(4) Table 3, (h)(9)–(10), (i)(2)–(4), (i)(5)(i) and (v)"
+    },
+    {
+      "ad_id": "2025-26-04",
+      "effective_date": "2026-02-17",
+      "role": "candidate",
+      "fr_document": "2026-00330",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm",
+      "review_scope": "(a), (c), (f), (g)(1)–(2), (h), (i)"
+    },
+    {
+      "ad_id": "2022-19-15",
+      "effective_date": "2022-11-07",
+      "role": "historical, corrected",
+      "fr_document": "2022-23168",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-24/html/2022-23168.htm",
+      "review_scope": "AD 2024-05-11 (a) and (b)(1)"
+    },
+    {
+      "ad_id": "2023-16-07",
+      "effective_date": "2023-08-28",
+      "role": "historical",
+      "fr_document": "2023-18114",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2023-08-22/pdf/2023-18114.pdf",
+      "review_scope": "AD 2024-05-11 (a) and (b)(2)"
+    }
+  ],
+  "table_rows": {
+    "T3:30G4008:G1+2": "2024-05-11 (h)(4), Table 3, Groups 1 and 2, HPC rear hub 30G4008",
+    "T3:30G4407:G2": "2024-05-11 (h)(4), Table 3, Group 2, HPC IBR-7 30G2307 or 30G4407"
+  }
+}

@@ -1,0 +1,755 @@
+{
+  "corpus_version": "1.0",
+  "source_sha256": {
+    "2023-20-11": "5ce4c6f608d386a801663a8f32f5a00ed8d3cfc323331f937d133e845af014b3",
+    "2024-05-11": "179463652ac1706287bb6e0ef325e7279bbd3582bbd9886e3d777cedd9200b6a",
+    "2025-26-04": "ddcccd7b04eebf364b517e9f9032dfd2ca7798146beefe86d99613395dd6164f"
+  },
+  "passages": [
+    {
+      "passage_id": "2023-20-11:(a)+(b)+(f)",
+      "ad_id": "2023-20-11",
+      "heading": "(a) Effective Date; (b) Affected ADs; (f) Compliance",
+      "evidence_ids": [
+        "(a)",
+        "(b)",
+        "(f)"
+      ],
+      "effective_date": "2023-11-01",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2023-10-30/html/2023-23929.htm",
+      "text": "AD 2023-20-11 | (a) Effective Date; (b) Affected ADs; (f) Compliance\n(a) This airworthiness directive (AD) is effective November 1, 2023.\n(b) None.\n(f) Comply with this AD within the compliance times specified, unless already done."
+    },
+    {
+      "passage_id": "2023-20-11:(c)",
+      "ad_id": "2023-20-11",
+      "heading": "(c) Applicability",
+      "evidence_ids": [
+        "(c)"
+      ],
+      "effective_date": "2023-11-01",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2023-10-30/html/2023-23929.htm",
+      "text": "AD 2023-20-11 | (c) Applicability\n(c) This AD applies to International Aero Engines, LLC Model PW1124G1-JM, PW1127G-JM, PW1127GA-JM, PW1129G-JM, PW1130G-JM, PW1133G-JM, and PW1133GA-JM engines with an installed high-pressure compressor (HPC) rear hub, part number 30G4008 or 30G8208, with a serial number (S/N) listed in Table 2 or Table 3 of Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D, Issue No: 002, dated June 20, 2023 (PW1000G-C-72-00-0209-00A-930A-D, Issue No: 002)."
+    },
+    {
+      "passage_id": "2023-20-11:(d)+(e)",
+      "ad_id": "2023-20-11",
+      "heading": "(d) Subject; (e) Unsafe Condition",
+      "evidence_ids": [
+        "(d)",
+        "(e)"
+      ],
+      "effective_date": "2023-11-01",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2023-10-30/html/2023-23929.htm",
+      "text": "AD 2023-20-11 | (d) Subject; (e) Unsafe Condition\n(d) Joint Aircraft System Component (JASC) Code 7230, Turbine Engine Compressor Section.\n(e) This AD was prompted by a manufacturer investigation which revealed that Maintenance, Repair, and Overhaul shops were misinterpreting accepted knife edge coating wear limits. The FAA is issuing this AD to prevent heat-induced cracking at the forward and aft knife edge seals and uncontained separation of the HPC rear hub. The unsafe condition, if not addressed, could result in uncontained debris release, damage to the engine, damage to the airplane, in-flight shutdown, and loss of the airplane."
+    },
+    {
+      "passage_id": "2023-20-11:(g)+(h)",
+      "ad_id": "2023-20-11",
+      "heading": "(g) Required Actions; (h) Definitions",
+      "evidence_ids": [
+        "(g)",
+        "(h)",
+        "(h)(1)",
+        "(h)(1)(i)",
+        "(h)(1)(ii)",
+        "(h)(2)"
+      ],
+      "effective_date": "2023-11-01",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2023-10-30/html/2023-23929.htm",
+      "text": "AD 2023-20-11 | (g) Required Actions; (h) Definitions\n(g) At the next engine shop visit after the effective date of this AD, replace the HPC rear hub with a part eligible for installation.\n(h)(1) For the purpose of this AD, a ``part eligible for installation'' is:\n(h)(1)(i) Any HPC rear hub with an S/N that does not appear in Table 2 or Table 3 of PW1000G-C-72-00-0209-00A-930A-D, Issue No: 002; or\n(h)(1)(ii) Any HPC rear hub that has been serviced in accordance with Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D (any revision).\n(h)(2) For the purpose of this AD, an ``engine shop visit'' is the induction of an engine into the shop for maintenance involving the separation of major mating engine flange H. The separation of engine flanges solely for the purpose of transportation without subsequent engine maintenance does not constitute an engine shop visit."
+    },
+    {
+      "passage_id": "2023-20-11:(i)",
+      "ad_id": "2023-20-11",
+      "heading": "(i) Credit for Previous Actions",
+      "evidence_ids": [
+        "(i)"
+      ],
+      "effective_date": "2023-11-01",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2023-10-30/html/2023-23929.htm",
+      "text": "AD 2023-20-11 | (i) Credit for Previous Actions\n(i) You may take credit for the actions required by paragraph (g) of this AD if you performed those actions before the effective date of this AD using Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D, Issue No: 001, dated September 13, 2022."
+    },
+    {
+      "passage_id": "2023-20-11:(j)",
+      "ad_id": "2023-20-11",
+      "heading": "(j) Alternative Methods of Compliance (AMOCs)",
+      "evidence_ids": [
+        "(j)",
+        "(j)(1)",
+        "(j)(2)"
+      ],
+      "effective_date": "2023-11-01",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2023-10-30/html/2023-23929.htm",
+      "text": "AD 2023-20-11 | (j) Alternative Methods of Compliance (AMOCs)\n(j)(1) The Manager, AIR-520 Continued Operational Safety Branch, FAA, has the authority to approve AMOCs for this AD, if requested using the procedures found in 14 CFR 39.19. In accordance with 14 CFR 39.19, send your request to your principal inspector or local Flight Standards District Office, as appropriate. If sending information directly to the manager of the AIR-520 Continued Operational Safety Branch, send it to the attention of the person identified in paragraph (k) of this AD and email to: [email protected].\n(j)(2) Before using any approved AMOC, notify your appropriate principal inspector, or lacking a principal inspector, the manager of the local flight standards district office/certificate holding district office."
+    },
+    {
+      "passage_id": "2023-20-11:(k)+(l)",
+      "ad_id": "2023-20-11",
+      "heading": "(k) Related Information; (l) Material Incorporated by Reference",
+      "evidence_ids": [
+        "(k)",
+        "(l)",
+        "(l)(1)",
+        "(l)(2)",
+        "(l)(2)(i)",
+        "(l)(2)(ii)",
+        "(l)(3)",
+        "(l)(4)",
+        "(l)(5)"
+      ],
+      "effective_date": "2023-11-01",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2023-10-30/html/2023-23929.htm",
+      "text": "AD 2023-20-11 | (k) Related Information; (l) Material Incorporated by Reference\n(k) For more information about this AD, contact Mark Taylor, Aviation Safety Engineer, FAA, 2200 South 216th Street, Des Moines, WA 98198; phone: (781) 238-7229; email: [email protected].\n(l)(1) The Director of the Federal Register approved the incorporation by reference (IBR) of the service information listed in this paragraph under 5 U.S.C. 552(a) and 1 CFR part 51.\n(l)(2) You must use this service information as applicable to do the actions required by this AD, unless this AD specifies otherwise.\n(l)(2)(i) Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D, Issue No: 002, dated June 20, 2023.\n(l)(2)(ii) [Reserved]\n(l)(3) For Pratt & Whitney service information identified in this AD, contact International Aero Engines LLC, 400 Main Street, East Hartford, CT 06118; phone: (860) 565-0140; email: [email protected]; website: connect.prattwhitney.com.\n(l)(4) You may view this service information at the FAA, Airworthiness Products Section, Operational Safety Branch, 1200 District Avenue, Burlington, MA 01803. For information on the availability of this material at the FAA, call (817) 222-5110.\n(l)(5) You may view this material at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, visit www.archives.gov/federal-register/cfr/ibr-locations or email: [email protected]."
+    },
+    {
+      "passage_id": "2024-05-11:(a)+(b)+(f)",
+      "ad_id": "2024-05-11",
+      "heading": "(a) Effective Date; (b) Affected ADs; (f) Compliance",
+      "evidence_ids": [
+        "(a)",
+        "(b)",
+        "(b)(1)",
+        "(b)(2)",
+        "(f)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (a) Effective Date; (b) Affected ADs; (f) Compliance\n(a) This airworthiness directive (AD) is effective April 11, 2024.\n(b)(1) This AD replaces AD 2022-19-15, Amendment 39-22184 (87 FR 59660, October 3, 2022; corrected October 24, 2022 (87 FR 64156)).\n(b)(2) This AD replaces AD 2023-16-07, Amendment 39-22526 (88 FR 56999, August 22, 2023) (AD 2023-16-07).\n(f) Comply with this AD within the compliance times specified, unless already done."
+    },
+    {
+      "passage_id": "2024-05-11:(c)",
+      "ad_id": "2024-05-11",
+      "heading": "(c) Applicability",
+      "evidence_ids": [
+        "(c)",
+        "(c)(1)",
+        "(c)(1)(i)",
+        "(c)(1)(ii)",
+        "(c)(1)(iii)",
+        "(c)(1)(iv)",
+        "(c)(1)(v)",
+        "(c)(2)",
+        "(c)(3)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (c) Applicability\n(c)(1) This AD applies to International Aero Engines, LLC (IAE LLC) Model PW1122G-JM, PW1124G1-JM, PW1124G-JM, PW1127G-JM, PW1127G1-JM, PW1127G1A-JM, PW1127G1B-JM, PW1127GA-JM, PW1129G-JM, PW1130G-JM, PW1133G-JM, PW1133GA-JM, PW1428G-JM, PW1428GA-JM, PW1428GH-JM, PW1431G-JM, PW1431GA-JM, and PW1431GH-JM engines with an installed:\n(c)(1)(i) High-pressure compressor (HPC) 7th-stage integrally bladed rotor (IBR-7) having part number (P/N) 30G2307 or 30G4407;\n(c)(1)(ii) HPC 8th-stage integrally bladed rotor (IBR-8) having P/N 30G5608, 30G5908, or 30G8908;\n(c)(1)(iii) HPC rear hub having P/N 30G4008 or 30G8208;\n(c)(1)(iv) High-pressure turbine (HPT) 1st-stage hub having P/N 30G4201, 30G6201, or 30G7301; or\n(c)(1)(v) HPT 2nd-stage hub having P/N 30G3902, 30G5502, or 30G6602.\n(c)(2) This AD does not apply to parts identified in paragraphs (c)(1)(i) through (v) of this AD if those parts were manufactured from powdered metal material produced prior to November 1, 2015, or after September 1, 2021, as identified by part serial number in Tables 1, 2, and 3 of PW Special Instruction (SI) No. 222F-23, Revision B, dated March 1, 2024 (PW SI No. 222F-23, Revision B) or in the original manufacturing records for the part.\n(c)(3) If the original manufacturing records do not identify the production date of the powdered metal used to make the parts identified in paragraphs (c)(1)(i) through (v) of this AD, and the part serial number is not listed in Tables 1, 2, and 3 of PW SI No. 222F-23, Revision B, then the part is subject to the requirements of this AD."
+    },
+    {
+      "passage_id": "2024-05-11:(d)+(e)",
+      "ad_id": "2024-05-11",
+      "heading": "(d) Subject; (e) Unsafe Condition",
+      "evidence_ids": [
+        "(d)",
+        "(e)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (d) Subject; (e) Unsafe Condition\n(d) Joint Aircraft System Component (JASC) Code 7230, Turbine Engine Compressor Section; 7250, Turbine Section.\n(e) This AD was prompted by an analysis of an event involving an IAE LLC Model PW1127GA-JM engine, which experienced failure of an HPC IBR-7 that resulted in an engine shutdown and aborted takeoff. The FAA is issuing this AD to prevent failure of the HPT 1st-stage hub, HPT 2nd-stage hub, HPC IBR-7, and HPC IBR-8. The unsafe condition, if not addressed, could result in uncontained hub failure, release of high-energy debris, damage to the engine, damage to the airplane, and loss of the airplane."
+    },
+    {
+      "passage_id": "2024-05-11:(g)",
+      "ad_id": "2024-05-11",
+      "heading": "(g) Retained Inspections From AD 2023-16-07, With No Changes",
+      "evidence_ids": [
+        "(g)",
+        "(g)(1)",
+        "(g)(2)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (g) Retained Inspections From AD 2023-16-07, With No Changes\n(g)(1) This paragraph restates the requirements of paragraph (g)(1) of AD 2023-16-07. For Group 1 and Group 2 engines with an installed HPT 1st-stage hub having part number (P/N) 30G7301 and a serial number (S/N) listed in Tables 1, 2, 3, or 4 of PW Special Instruction (SI) No. 149F-23, dated August 4, 2023 (PW SI No. 149F-23), within 30 days after August 28, 2023 (the effective date of AD 2023-16-07), perform an AUSI of the HPT 1st-stage hubs for cracks in accordance with the Accomplishment Instructions, paragraph 9.A. or 9.B., as applicable, of Pratt & Whitney (PW) Service Bulletin PW1000G-C-72-00-0188-00A-930A-D, Issue No: 002, dated July 8, 2022 (PW1000G-C-72-00-0188-00A-930A-D, Issue No: 002).\n(g)(2) This paragraph restates the requirements of paragraph (g)(2) of AD 2023-16-07. For Group 1 and Group 2 engines with an installed HPT 2nd-stage hub having P/N 30G6602 and an S/N listed in Tables 1, 2, 3, or 4 of PW SI No. 149F-23, within 30 days after August 28, 2023 (the effective date of AD 2023-16-07), perform an AUSI of the HPT 2nd-stage hubs for cracks in accordance with the Accomplishment Instructions, paragraph 9.C. or 9.D., as applicable, of PW1000G-C-72-00-0188-00A-930A-D, Issue No: 002."
+    },
+    {
+      "passage_id": "2024-05-11:(h)(1)",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(1)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(1) For Group 1 and Group 2 engines with an affected HPC IBR-7 having P/N 30G2307 or 30G4407, or an affected HPC IBR-8 having P/N 30G5608, 30G5908, or 30G8908, at the next HPC engine shop visit and thereafter at every HPC engine shop visit, perform an angled ultrasonic scan inspection (AUSI) of the affected HPC IBR-7 or HPC IBR-8, as applicable, for cracks in accordance with the Accomplishment Instructions, paragraph 4.E.(1) or 4.E.(2), of PW Alert Service Bulletin (ASB) PW1000G-C-72-00-0224-00A-930A-D, Issue No: 001, dated November 3, 2023 (PW ASB PW1000G-C-72-00-0224-00A-930A-D, Issue No: 001)."
+    },
+    {
+      "passage_id": "2024-05-11:T1:all:G1:No",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(2)",
+        "T1:all:G1:No"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(2) For Group 1 and Group 2 engines with an affected HPT 1st-stage hub having P/N 30G7301 or an HPT 2nd-stage hub having P/N 30G6602, before exceeding the applicable compliance time in Table 1 to paragraph (h)(2) of this AD, except as required by paragraphs (g)(1) and (2) and paragraph (h)(7) of this AD, perform an AUSI of the affected HPT 1st-stage hub or HPT 2nd-stage hub, as applicable, for cracks in accordance with the Accomplishment Instructions, paragraph 1.D.(7)(a) or 1.D.(7)(b) of PW ASB PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002, dated December 12, 2023 (PW ASB PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002). Thereafter, repeat the AUSI at the applicable interval in Table 1 to paragraph (h)(2) of this AD.\nTable 1 to Paragraph (h)(2)--AUSI Compliance Times\nEngine group: 1; AUSI performed prior to effective date of this AD: No; Compliance time: Before accumulating 3,800 cycles since new (CSN) or within 100 flight cycles (FCs) after the effective date of this AD, whichever occurs later.; Repetitive interval: Thereafter at each HPT engine shop visit or before exceeding 3,800 FCs from the last AUSI of the affected hub, whichever occurs first."
+    },
+    {
+      "passage_id": "2024-05-11:T1:all:G1:Yes",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(2)",
+        "T1:all:G1:Yes"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(2) For Group 1 and Group 2 engines with an affected HPT 1st-stage hub having P/N 30G7301 or an HPT 2nd-stage hub having P/N 30G6602, before exceeding the applicable compliance time in Table 1 to paragraph (h)(2) of this AD, except as required by paragraphs (g)(1) and (2) and paragraph (h)(7) of this AD, perform an AUSI of the affected HPT 1st-stage hub or HPT 2nd-stage hub, as applicable, for cracks in accordance with the Accomplishment Instructions, paragraph 1.D.(7)(a) or 1.D.(7)(b) of PW ASB PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002, dated December 12, 2023 (PW ASB PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002). Thereafter, repeat the AUSI at the applicable interval in Table 1 to paragraph (h)(2) of this AD.\nTable 1 to Paragraph (h)(2)--AUSI Compliance Times\nEngine group: 1; AUSI performed prior to effective date of this AD: Yes; Compliance time: At the next HPT engine shop visit, not to exceed 3,800 FCs since the previous AUSI, or within 100 FCs after the effective date of this AD, whichever occurs later.; Repetitive interval: Thereafter at each HPT engine shop visit or before exceeding 3,800 FCs from the last AUSI of the affected hub, whichever occurs first."
+    },
+    {
+      "passage_id": "2024-05-11:T1:all:G2:No",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(2)",
+        "T1:all:G2:No"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(2) For Group 1 and Group 2 engines with an affected HPT 1st-stage hub having P/N 30G7301 or an HPT 2nd-stage hub having P/N 30G6602, before exceeding the applicable compliance time in Table 1 to paragraph (h)(2) of this AD, except as required by paragraphs (g)(1) and (2) and paragraph (h)(7) of this AD, perform an AUSI of the affected HPT 1st-stage hub or HPT 2nd-stage hub, as applicable, for cracks in accordance with the Accomplishment Instructions, paragraph 1.D.(7)(a) or 1.D.(7)(b) of PW ASB PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002, dated December 12, 2023 (PW ASB PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002). Thereafter, repeat the AUSI at the applicable interval in Table 1 to paragraph (h)(2) of this AD.\nTable 1 to Paragraph (h)(2)--AUSI Compliance Times\nEngine group: 2; AUSI performed prior to effective date of this AD: No; Compliance time: Before accumulating 2,800 CSN or within 100 FCs after the effective date of this AD, whichever occurs later.; Repetitive interval: Thereafter at each HPT engine shop visit or before exceeding 2,800 FCs from the last angled AUSI of the affected hub, whichever occurs first."
+    },
+    {
+      "passage_id": "2024-05-11:T1:all:G2:Yes",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(2)",
+        "T1:all:G2:Yes"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(2) For Group 1 and Group 2 engines with an affected HPT 1st-stage hub having P/N 30G7301 or an HPT 2nd-stage hub having P/N 30G6602, before exceeding the applicable compliance time in Table 1 to paragraph (h)(2) of this AD, except as required by paragraphs (g)(1) and (2) and paragraph (h)(7) of this AD, perform an AUSI of the affected HPT 1st-stage hub or HPT 2nd-stage hub, as applicable, for cracks in accordance with the Accomplishment Instructions, paragraph 1.D.(7)(a) or 1.D.(7)(b) of PW ASB PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002, dated December 12, 2023 (PW ASB PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002). Thereafter, repeat the AUSI at the applicable interval in Table 1 to paragraph (h)(2) of this AD.\nTable 1 to Paragraph (h)(2)--AUSI Compliance Times\nEngine group: 2; AUSI performed prior to effective date of this AD: Yes; Compliance time: At the next HPT engine shop visit, not to exceed 2,800 FCs since the previous AUSI, or within 100 FCs after the effective date of this AD, whichever occurs later.; Repetitive interval: Thereafter at each HPT engine shop visit or before exceeding 2,800 FCs from the last AUSI of the affected hub, whichever occurs first."
+    },
+    {
+      "passage_id": "2024-05-11:T2:30G4201:G1:Yes",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(3)",
+        "T2:30G4201:G1:Yes",
+        "T2:30G6201:G1:Yes"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(3) For Group 1 and Group 2 engines with an affected part listed in Table 2 to paragraph (h)(3) of this AD, at the next HPT engine shop visit not to exceed the applicable cyclic limit specified in Table 2 to paragraph (h)(3) of this AD, or 100 FCs after the effective date of the AD, whichever occurs later, except as required by paragraphs (h)(6) and (8) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 2 to Paragraph (h)(3)--Part Replacement Compliance Times\nEngine group: 1; AUSI performed prior to effective date of this AD: Yes; Part name: HPT 1st-stage hub; Part No.: 30G4201 or 30G6201.; Cyclic limit: 3,800 FCs since last AUSI."
+    },
+    {
+      "passage_id": "2024-05-11:T2:30G4201:G1:No",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(3)",
+        "T2:30G4201:G1:No",
+        "T2:30G6201:G1:No"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(3) For Group 1 and Group 2 engines with an affected part listed in Table 2 to paragraph (h)(3) of this AD, at the next HPT engine shop visit not to exceed the applicable cyclic limit specified in Table 2 to paragraph (h)(3) of this AD, or 100 FCs after the effective date of the AD, whichever occurs later, except as required by paragraphs (h)(6) and (8) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 2 to Paragraph (h)(3)--Part Replacement Compliance Times\nEngine group: 1; AUSI performed prior to effective date of this AD: No; Part name: HPT 1st-stage hub; Part No.: 30G4201 or 30G6201.; Cyclic limit: 3,800 CSN."
+    },
+    {
+      "passage_id": "2024-05-11:T2:30G3902:G1:Yes",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(3)",
+        "T2:30G3902:G1:Yes",
+        "T2:30G5502:G1:Yes"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(3) For Group 1 and Group 2 engines with an affected part listed in Table 2 to paragraph (h)(3) of this AD, at the next HPT engine shop visit not to exceed the applicable cyclic limit specified in Table 2 to paragraph (h)(3) of this AD, or 100 FCs after the effective date of the AD, whichever occurs later, except as required by paragraphs (h)(6) and (8) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 2 to Paragraph (h)(3)--Part Replacement Compliance Times\nEngine group: 1; AUSI performed prior to effective date of this AD: Yes; Part name: HPT 2nd-stage hub; Part No.: 30G3902 or 30G5502.; Cyclic limit: 3,800 FCs since last AUSI or 7,000 CSN, whichever comes first."
+    },
+    {
+      "passage_id": "2024-05-11:T2:30G3902:G1:No",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(3)",
+        "T2:30G3902:G1:No",
+        "T2:30G5502:G1:No"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(3) For Group 1 and Group 2 engines with an affected part listed in Table 2 to paragraph (h)(3) of this AD, at the next HPT engine shop visit not to exceed the applicable cyclic limit specified in Table 2 to paragraph (h)(3) of this AD, or 100 FCs after the effective date of the AD, whichever occurs later, except as required by paragraphs (h)(6) and (8) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 2 to Paragraph (h)(3)--Part Replacement Compliance Times\nEngine group: 1; AUSI performed prior to effective date of this AD: No; Part name: HPT 2nd-stage hub; Part No.: 30G3902 or 30G5502.; Cyclic limit: 3,800 CSN."
+    },
+    {
+      "passage_id": "2024-05-11:T2:30G4201:G2:Yes",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(3)",
+        "T2:30G4201:G2:Yes",
+        "T2:30G6201:G2:Yes"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(3) For Group 1 and Group 2 engines with an affected part listed in Table 2 to paragraph (h)(3) of this AD, at the next HPT engine shop visit not to exceed the applicable cyclic limit specified in Table 2 to paragraph (h)(3) of this AD, or 100 FCs after the effective date of the AD, whichever occurs later, except as required by paragraphs (h)(6) and (8) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 2 to Paragraph (h)(3)--Part Replacement Compliance Times\nEngine group: 2; AUSI performed prior to effective date of this AD: Yes; Part name: HPT 1st-stage hub; Part No.: 30G4201 or 30G6201.; Cyclic limit: 2,800 FCs since last AUSI."
+    },
+    {
+      "passage_id": "2024-05-11:T2:30G4201:G2:No",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(3)",
+        "T2:30G4201:G2:No",
+        "T2:30G6201:G2:No"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(3) For Group 1 and Group 2 engines with an affected part listed in Table 2 to paragraph (h)(3) of this AD, at the next HPT engine shop visit not to exceed the applicable cyclic limit specified in Table 2 to paragraph (h)(3) of this AD, or 100 FCs after the effective date of the AD, whichever occurs later, except as required by paragraphs (h)(6) and (8) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 2 to Paragraph (h)(3)--Part Replacement Compliance Times\nEngine group: 2; AUSI performed prior to effective date of this AD: No; Part name: HPT 1st-stage hub; Part No.: 30G4201 or 30G6201.; Cyclic limit: 2,800 CSN."
+    },
+    {
+      "passage_id": "2024-05-11:T2:30G3902:G2:Yes",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(3)",
+        "T2:30G3902:G2:Yes",
+        "T2:30G5502:G2:Yes"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(3) For Group 1 and Group 2 engines with an affected part listed in Table 2 to paragraph (h)(3) of this AD, at the next HPT engine shop visit not to exceed the applicable cyclic limit specified in Table 2 to paragraph (h)(3) of this AD, or 100 FCs after the effective date of the AD, whichever occurs later, except as required by paragraphs (h)(6) and (8) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 2 to Paragraph (h)(3)--Part Replacement Compliance Times\nEngine group: 2; AUSI performed prior to effective date of this AD: Yes; Part name: HPT 2nd-stage hub; Part No.: 30G3902 or 30G5502.; Cyclic limit: 2,800 FCs since last AUSI or 5,000 CSN, whichever comes first."
+    },
+    {
+      "passage_id": "2024-05-11:T2:30G3902:G2:No",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(3)",
+        "T2:30G3902:G2:No",
+        "T2:30G5502:G2:No"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(3) For Group 1 and Group 2 engines with an affected part listed in Table 2 to paragraph (h)(3) of this AD, at the next HPT engine shop visit not to exceed the applicable cyclic limit specified in Table 2 to paragraph (h)(3) of this AD, or 100 FCs after the effective date of the AD, whichever occurs later, except as required by paragraphs (h)(6) and (8) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 2 to Paragraph (h)(3)--Part Replacement Compliance Times\nEngine group: 2; AUSI performed prior to effective date of this AD: No; Part name: HPT 2nd-stage hub; Part No.: 30G3902 or 30G5502.; Cyclic limit: 2,800 CSN."
+    },
+    {
+      "passage_id": "2024-05-11:T3:30G4008:G1+2",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(4)",
+        "T3:30G4008:G1+2"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(4) For Group 1 and Group 2 engines with an affected part listed in Table 3 to paragraph (h)(4) of this AD, before exceeding the applicable compliance times specified in Table 3 to paragraph (h)(4) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 3 to Paragraph (h)(4)--Part Replacement Compliance Times\nEngine group: 1 and 2; Part name: HPC rear hub; Part No.: 30G4008; Compliance time: At the next HPC shop visit or HPT shop visit, whichever occurs first after the effective date of this AD."
+    },
+    {
+      "passage_id": "2024-05-11:T3:30G8208:G1",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(4)",
+        "T3:30G8208:G1"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(4) For Group 1 and Group 2 engines with an affected part listed in Table 3 to paragraph (h)(4) of this AD, before exceeding the applicable compliance times specified in Table 3 to paragraph (h)(4) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 3 to Paragraph (h)(4)--Part Replacement Compliance Times\nEngine group: 1; Part name: HPC rear hub; Part No.: 30G8208; Compliance time: Before accumulating 7,000 CSN or within 100 FCs after the effective date of this AD, whichever occurs later."
+    },
+    {
+      "passage_id": "2024-05-11:T3:30G2307:G1",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(4)",
+        "T3:30G2307:G1",
+        "T3:30G4407:G1"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(4) For Group 1 and Group 2 engines with an affected part listed in Table 3 to paragraph (h)(4) of this AD, before exceeding the applicable compliance times specified in Table 3 to paragraph (h)(4) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 3 to Paragraph (h)(4)--Part Replacement Compliance Times\nEngine group: 1; Part name: HPC IBR-7; Part No.: 30G2307 or 30G4407; Compliance time: Before accumulating 7,000 CSN or within 100 FCs after the effective date of this AD, whichever occurs later."
+    },
+    {
+      "passage_id": "2024-05-11:T3:30G5608:G1",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(4)",
+        "T3:30G5608:G1",
+        "T3:30G5908:G1",
+        "T3:30G8908:G1"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(4) For Group 1 and Group 2 engines with an affected part listed in Table 3 to paragraph (h)(4) of this AD, before exceeding the applicable compliance times specified in Table 3 to paragraph (h)(4) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 3 to Paragraph (h)(4)--Part Replacement Compliance Times\nEngine group: 1; Part name: HPC IBR-8; Part No.: 30G5608 or 30G5908 or 30G8908; Compliance time: Before accumulating 7,000 CSN or within 100 FCs after the effective date of this AD, whichever occurs later."
+    },
+    {
+      "passage_id": "2024-05-11:T3:30G7301:G1",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(4)",
+        "T3:30G7301:G1"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(4) For Group 1 and Group 2 engines with an affected part listed in Table 3 to paragraph (h)(4) of this AD, before exceeding the applicable compliance times specified in Table 3 to paragraph (h)(4) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 3 to Paragraph (h)(4)--Part Replacement Compliance Times\nEngine group: 1; Part name: HPT 1st-stage hub; Part No.: 30G7301; Compliance time: Before accumulating 7,000 CSN or within 100 FCs after the effective date of this AD, whichever occurs later."
+    },
+    {
+      "passage_id": "2024-05-11:T3:30G6602:G1",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(4)",
+        "T3:30G6602:G1"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(4) For Group 1 and Group 2 engines with an affected part listed in Table 3 to paragraph (h)(4) of this AD, before exceeding the applicable compliance times specified in Table 3 to paragraph (h)(4) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 3 to Paragraph (h)(4)--Part Replacement Compliance Times\nEngine group: 1; Part name: HPT 2nd-stage hub; Part No.: 30G6602; Compliance time: Before accumulating 7,000 CSN or within 100 FCs after the effective date of this AD, whichever occurs later."
+    },
+    {
+      "passage_id": "2024-05-11:T3:30G8208:G2",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(4)",
+        "T3:30G8208:G2"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(4) For Group 1 and Group 2 engines with an affected part listed in Table 3 to paragraph (h)(4) of this AD, before exceeding the applicable compliance times specified in Table 3 to paragraph (h)(4) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 3 to Paragraph (h)(4)--Part Replacement Compliance Times\nEngine group: 2; Part name: HPC rear hub; Part No.: 30G8208; Compliance time: Before accumulating 5,000 CSN or within 100 FCs after the effective date of this AD, whichever occurs later."
+    },
+    {
+      "passage_id": "2024-05-11:T3:30G2307:G2",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(4)",
+        "T3:30G2307:G2",
+        "T3:30G4407:G2"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(4) For Group 1 and Group 2 engines with an affected part listed in Table 3 to paragraph (h)(4) of this AD, before exceeding the applicable compliance times specified in Table 3 to paragraph (h)(4) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 3 to Paragraph (h)(4)--Part Replacement Compliance Times\nEngine group: 2; Part name: HPC IBR-7; Part No.: 30G2307 or 30G4407; Compliance time: Before accumulating 5,000 CSN or within 100 FCs after the effective date of this AD, whichever occurs later."
+    },
+    {
+      "passage_id": "2024-05-11:T3:30G5608:G2",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(4)",
+        "T3:30G5608:G2",
+        "T3:30G5908:G2",
+        "T3:30G8908:G2"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(4) For Group 1 and Group 2 engines with an affected part listed in Table 3 to paragraph (h)(4) of this AD, before exceeding the applicable compliance times specified in Table 3 to paragraph (h)(4) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 3 to Paragraph (h)(4)--Part Replacement Compliance Times\nEngine group: 2; Part name: HPC IBR-8; Part No.: 30G5608 or 30G5908 or 30G8908; Compliance time: Before accumulating 5,000 CSN or within 100 FCs after the effective date of this AD, whichever occurs later."
+    },
+    {
+      "passage_id": "2024-05-11:T3:30G7301:G2",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(4)",
+        "T3:30G7301:G2"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(4) For Group 1 and Group 2 engines with an affected part listed in Table 3 to paragraph (h)(4) of this AD, before exceeding the applicable compliance times specified in Table 3 to paragraph (h)(4) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 3 to Paragraph (h)(4)--Part Replacement Compliance Times\nEngine group: 2; Part name: HPT 1st-stage hub; Part No.: 30G7301; Compliance time: Before accumulating 5,000 CSN or within 100 FCs after the effective date of this AD, whichever occurs later."
+    },
+    {
+      "passage_id": "2024-05-11:T3:30G6602:G2",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(4)",
+        "T3:30G6602:G2"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(4) For Group 1 and Group 2 engines with an affected part listed in Table 3 to paragraph (h)(4) of this AD, before exceeding the applicable compliance times specified in Table 3 to paragraph (h)(4) of this AD, remove the affected part from service and replace with a part eligible for installation.\nTable 3 to Paragraph (h)(4)--Part Replacement Compliance Times\nEngine group: 2; Part name: HPT 2nd-stage hub; Part No.: 30G6602; Compliance time: Before accumulating 5,000 CSN or within 100 FCs after the effective date of this AD, whichever occurs later."
+    },
+    {
+      "passage_id": "2024-05-11:(h)(5)",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(5)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(5) For affected parts that have been operated in a Group 1 and Group 2 configuration, calculate part replacement and AUSI times required by paragraphs (h)(2) through (4) using the note to Table 3 of the compliance paragraph of PW ASB PW1000G-C-72-00-0224-00A-930A-D, Issue No: 001 or PW ASB PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002, as applicable, which addresses calculating mixed model cycles."
+    },
+    {
+      "passage_id": "2024-05-11:(h)(6)+(h)(7)+(h)(8)",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(6)",
+        "(h)(7)",
+        "(h)(8)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(6) For Group 1 and Group 2 engines with an installed HPT 1st-stage hub having P/N 30G6201 or an HPT 2nd-stage hub having P/N 30G5502 and an S/N listed in Tables 1, 2, 3, or 4 of PW SI No. 149F-23 that has not had an AUSI performed before the effective date of this AD, before further flight, remove the affected hub from service.\n(h)(7) For Group 1 and Group 2 engines with an installed HPT 1st-stage hub having P/N 30G7301 or an HPT 2nd-stage hub having P/N 30G6602 with an S/N listed in Tables 1, 2, 3, or 4 of PW SI No. 198F-23, dated November 3, 2023 (PW SI No. 198F-23), within 100 FC after the effective date of this AD, perform an AUSI of the affected hub for cracks in accordance with the Accomplishment Instructions, paragraph 1.D.(7)(a) or 1.D.(7)(b) of PW ASB PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002.\n(h)(8) For Group 1 and Group 2 engines with an installed HPT 1st-stage hub having P/N 30G6201 or an HPT 2nd-stage hub having P/N 30G5502 with an S/N listed in Tables 1, 2, 3, or 4 of PW SI No. 198F-23, within 100 FC after the effective date of this AD, remove the hub from service and replace with a part eligible for installation."
+    },
+    {
+      "passage_id": "2024-05-11:(h)(9)+(h)(10)",
+      "ad_id": "2024-05-11",
+      "heading": "(h) New Required Actions",
+      "evidence_ids": [
+        "(h)(9)",
+        "(h)(10)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (h) New Required Actions\n(h)(9) If any crack indication is found during any AUSI required by this AD, before further flight, remove the affected part from service and replace with a part eligible for installation.\n(h)(10) If an affected part has accumulated 100 FCs or less since the last AUSI, reinspection is not required provided that the part was not damaged during removal from the engine."
+    },
+    {
+      "passage_id": "2024-05-11:(i)(1)+(i)(2)",
+      "ad_id": "2024-05-11",
+      "heading": "(i) Definitions",
+      "evidence_ids": [
+        "(i)(1)",
+        "(i)(2)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (i) Definitions\n(i)(1) For the purposes of this AD, ``Group 1 engines'' are IAE LLC Model PW1122G-JM, PW1124G1-JM, PW1124G-JM, PW1127G-JM, PW1127G1-JM, PW1127G1A-JM, PW1127G1B-JM, and PW1127GA-JM engines.\n(i)(2) For the purposes of this AD, ``Group 2 engines'' are IAE LLC Model PW1129G-JM, PW1130G-JM, PW1133G-JM, PW1133GA-JM, PW1428G-JM, PW1428GA-JM, PW1428GH-JM, PW1431G-JM, PW1431GA-JM, and PW1431GH-JM engines."
+    },
+    {
+      "passage_id": "2024-05-11:(i)(3)+(i)(4)",
+      "ad_id": "2024-05-11",
+      "heading": "(i) Definitions",
+      "evidence_ids": [
+        "(i)(3)",
+        "(i)(4)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (i) Definitions\n(i)(3) For the purposes of this AD, an ``HPC engine shop visit'' is the induction of an engine into the shop for maintenance involving the separation of the H-flange.\n(i)(4) For the purposes of this AD, an ``HPT engine shop visit'' is the induction of an engine into the shop for maintenance involving the separation of the M-flange."
+    },
+    {
+      "passage_id": "2024-05-11:(i)(5)",
+      "ad_id": "2024-05-11",
+      "heading": "(i) Definitions",
+      "evidence_ids": [
+        "(i)(5)",
+        "(i)(5)(i)",
+        "(i)(5)(ii)",
+        "(i)(5)(iii)",
+        "(i)(5)(iv)",
+        "(i)(5)(v)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (i) Definitions\n(i)(5) For the purposes of this AD, a ``part eligible for installation'' is:\n(i)(5)(i) An HPC IBR-7 having P/N 30G2307 or 30G4407 that has passed the AUSI required by paragraph (h)(1) of this AD or is identified as not affected by this AD in paragraph (c)(2) of this AD, or later approved P/N.\n(i)(5)(ii) An HPC IBR-8 having P/N 30G5608, 30G5908, or 30G8908 that has passed the AUSI required by paragraph (h)(1) of this AD or is identified as not affected by this AD in paragraph (c)(2) of this AD, or later approved P/N.\n(i)(5)(iii) An HPT 1st-stage hub having P/N 30G7301 that has passed the AUSI required by paragraph (h)(2) of this AD or is identified as not affected by this AD in paragraph (c)(2) of this AD, or later approved P/N.\n(i)(5)(iv) An HPT 2nd-stage hub having P/N 30G6602 that has passed the AUSI required by paragraph (h)(2) of this AD or is identified as not affected by this AD in paragraph (c)(2) of this AD, or later approved P/N.\n(i)(5)(v) An HPC rear hub having P/N 30G8208 and is identified as not affected by this AD in paragraph (c)(2) of this AD, or later approved P/N."
+    },
+    {
+      "passage_id": "2024-05-11:(j)",
+      "ad_id": "2024-05-11",
+      "heading": "(j) Credit for Previous Actions",
+      "evidence_ids": [
+        "(j)",
+        "(j)(1)",
+        "(j)(2)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (j) Credit for Previous Actions\n(j)(1) This paragraph provides credit for the actions specified in paragraph (g)(1) and (2) of this AD, if those actions were performed before the effective date of this AD using PW Service Bulletin PW1000G-C-72-00-0188-00A-930A-D, Issue No: 001, dated September 13, 2021. This service information is not incorporated by reference in this AD.\n(j)(2) This paragraph provides credit for the actions specified in paragraph (h)(2) and (6) of this AD, if those actions were performed before the effective date of this AD using PW Alert Service Bulletin PW ASB PW1000G-C-72-00-0225-00A-930A-D, Issue No: 001, dated November 3, 2023. This service information is not incorporated by reference in this AD."
+    },
+    {
+      "passage_id": "2024-05-11:(k)",
+      "ad_id": "2024-05-11",
+      "heading": "(k) Alternative Methods of Compliance (AMOCs)",
+      "evidence_ids": [
+        "(k)",
+        "(k)(1)",
+        "(k)(2)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (k) Alternative Methods of Compliance (AMOCs)\n(k)(1) The Manager, AIR-520 Continued Operational Safety Branch, FAA, has the authority to approve AMOCs for this AD, if requested using the procedures found in 14 CFR 39.19. In accordance with 14 CFR 39.19, send your request to your principal inspector or local Flight Standards District Office, as appropriate. If sending information directly to the manager of the AIR-520 Continued Operational Safety Branch, send it to the attention of the person identified in paragraph (l)(1) of this AD.\n(k)(2) Before using any approved AMOC, notify your appropriate principal inspector, or lacking a principal inspector, the manager of the local flight standards district office/certificate holding district office."
+    },
+    {
+      "passage_id": "2024-05-11:(l)+(m)",
+      "ad_id": "2024-05-11",
+      "heading": "(l) Additional Information; (m) Material Incorporated by Reference",
+      "evidence_ids": [
+        "(l)",
+        "(l)(1)",
+        "(l)(2)",
+        "(m)",
+        "(m)(1)",
+        "(m)(2)",
+        "(m)(3)",
+        "(m)(3)(i)",
+        "(m)(3)(ii)",
+        "(m)(3)(iii)",
+        "(m)(3)(iv)",
+        "(m)(4)",
+        "(m)(4)(i)",
+        "(m)(4)(ii)",
+        "(m)(5)",
+        "(m)(5)(i)",
+        "(m)(5)(ii)",
+        "(m)(6)",
+        "(m)(7)",
+        "(m)(8)"
+      ],
+      "effective_date": "2024-04-11",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "text": "AD 2024-05-11 | (l) Additional Information; (m) Material Incorporated by Reference\n(l)(1) For more information about this AD, contact Carol Nguyen, Aviation Safety Engineer, FAA, 2200 South 216th Street, Des Moines, WA 98198; phone: (781) 238-7655; email: [email protected].\n(l)(2) Service information identified in this AD that is not incorporated by reference is available at the address specified in paragraph (m)(6) of this AD.\n(m)(1) The Director of the Federal Register approved the incorporation by reference (IBR) of the service information listed in this paragraph under 5 U.S.C. 552(a) and 1 CFR part 51.\n(m)(2) You must use this service information as applicable to do the actions required by this AD, unless the AD specifies otherwise.\n(m)(3) The following service information was approved for IBR on April 11, 2024.\n(m)(3)(i) Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0224-00A-930A-D, Issue No: 001, dated November 3, 2023.\n(m)(3)(ii) Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002, dated December 12, 2023.\n(m)(3)(iii) Pratt & Whitney Special Instruction No. 198F-23, dated November 3, 2023.\n(m)(3)(iv) Pratt & Whitney Special Instruction No. 222F-23, Revision B, dated March 1, 2024.\n(m)(4) The following service information was approved for IBR on August 28, 2023 (88 FR 56999, August 22, 2023).\n(m)(4)(i) Pratt & Whitney Special Instruction No. 149F-23, dated August 4, 2023.\n(m)(4)(ii) [Reserved]\n(m)(5) The following service information was approved for IBR on November 7, 2022 (87 FR 59660, October 3, 2022; corrected October 24, 2022 (87 FR 64156)).\n(m)(5)(i) Pratt & Whitney Service Bulletin PW1000G-C-72-00-0188-00A-930A-D, Issue No: 002, dated July 8, 2022.\n(m)(5)(ii) [Reserved]\n(m)(6) For Pratt & Whitney service information that is incorporated by reference, contact International Aero Engines, LLC, 400 Main Street, East Hartford, CT 06118; phone: (860) 565-0140; email: [email protected]; website: connect.prattwhitney.com.\n(m)(7) You may view this service information that is incorporated by reference at the FAA, Airworthiness Products Section, Operational Safety Branch, 1200 District Avenue, Burlington, MA 01803. For information on the availability of this material at the FAA, call (817) 222-5110.\n(m)(8) You may view this material at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, visit www.archives.gov/federal-register/cfr/ibr-locations or email [email protected]."
+    },
+    {
+      "passage_id": "2025-26-04:(a)+(b)+(f)",
+      "ad_id": "2025-26-04",
+      "heading": "(a) Effective Date; (b) Affected ADs; (f) Compliance",
+      "evidence_ids": [
+        "(a)",
+        "(b)",
+        "(f)"
+      ],
+      "effective_date": "2026-02-17",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm",
+      "text": "AD 2025-26-04 | (a) Effective Date; (b) Affected ADs; (f) Compliance\n(a) This airworthiness directive (AD) is effective February 17, 2026.\n(b) None.\n(f) Comply with this AD within the compliance times specified, unless already done."
+    },
+    {
+      "passage_id": "2025-26-04:(c)",
+      "ad_id": "2025-26-04",
+      "heading": "(c) Applicability",
+      "evidence_ids": [
+        "(c)"
+      ],
+      "effective_date": "2026-02-17",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm",
+      "text": "AD 2025-26-04 | (c) Applicability\n(c) This AD applies to International Aero Engines, LLC Model PW1122G-JM, PW1124G-JM, PW1124G1-JM, PW1127G-JM, PW1127G1-JM, PW1127G1A-JM, PW1127G1B-JM, PW1127GA-JM, PW1129G-JM, PW1130G-JM, PW1133G-JM, PW1133GA-JM, PW1428G-JM, PW1428GA-JM, PW1428GH-JM, PW1431G-JM, PW1431GA-JM, and PW1431GH-JM engines."
+    },
+    {
+      "passage_id": "2025-26-04:(d)+(e)",
+      "ad_id": "2025-26-04",
+      "heading": "(d) Subject; (e) Unsafe Condition",
+      "evidence_ids": [
+        "(d)",
+        "(e)"
+      ],
+      "effective_date": "2026-02-17",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm",
+      "text": "AD 2025-26-04 | (d) Subject; (e) Unsafe Condition\n(d) Joint Aircraft System Component (JASC) Code 1400, Miscellaneous Hardware.\n(e) This AD was prompted by multiple reports of fan blade fracture events, three of which resulted in an engine under cowl fire or pool fire. The FAA is issuing this AD to prevent a fuel leak resulting from a fan blade fracture. The unsafe condition, if not addressed, could result in an uncontrolled engine fire and damage to the airplane."
+    },
+    {
+      "passage_id": "2025-26-04:(g)+(h)+(i)",
+      "ad_id": "2025-26-04",
+      "heading": "(g) Required Actions; (h) Terminating Action; (i) Definition",
+      "evidence_ids": [
+        "(g)",
+        "(g)(1)",
+        "(g)(2)",
+        "(h)",
+        "(i)"
+      ],
+      "effective_date": "2026-02-17",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm",
+      "text": "AD 2025-26-04 | (g) Required Actions; (h) Terminating Action; (i) Definition\n(g)(1) Within 30 days after the effective date of this AD or upon installation of an affected engine, whichever occurs later, remove one loop cushion clamp, part number ST1540-06, from the hydraulic fuel pressure fuel oil cooler fuel tube assembly (CP09 tube assembly) in accordance with the Accomplishment Instructions, For Engines Installed On Aircraft, paragraph C, or For Engines Not Installed On Aircraft, paragraph A, of Pratt & Whitney (PW) Alert Service Bulletin (ASB) PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024.\n(g)(2) At the next engine shop visit after the effective date of this AD, replace the thermal management system (TMS) clevis mount with redesigned TMS clevis mounts in accordance with paragraphs AI, AJ, AL through AN, and AZ(6) of the Accomplishment Instructions of PW ASB PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025.\n(h) The actions specified in paragraph (g)(2) of this AD constitute terminating action for the requirements of paragraph (g)(1) of this AD. This terminating action may be accomplished instead of the actions specified in paragraph (g)(1) of this AD.\n(i) For the purpose of this AD, an ``engine shop visit'' is the induction of an engine into the shop for maintenance."
+    },
+    {
+      "passage_id": "2025-26-04:(j)",
+      "ad_id": "2025-26-04",
+      "heading": "(j) Credit for Previous Actions",
+      "evidence_ids": [
+        "(j)",
+        "(j)(1)",
+        "(j)(1)(i)",
+        "(j)(1)(ii)",
+        "(j)(1)(iii)",
+        "(j)(1)(iv)",
+        "(j)(2)",
+        "(j)(2)(i)",
+        "(j)(2)(ii)",
+        "(j)(2)(iii)",
+        "(j)(2)(iv)",
+        "(j)(2)(v)"
+      ],
+      "effective_date": "2026-02-17",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm",
+      "text": "AD 2025-26-04 | (j) Credit for Previous Actions\n(j)(1) This paragraph provides credit for the actions specified in paragraph (g)(1) of this AD, if done before the effective date of this AD using any of the material specified in paragraph (j)(1)(i) through (iv) of this AD inclusive.\n(j)(1)(i) PW ASB PW1000G-C-73-00-0053-00A-930A-D, Issue No. 001, dated October 25, 2022.\n(j)(1)(ii) PW ASB PW1000G-C-73-00-0053-00A-930A-D, Issue No. 002, dated November 07, 2022.\n(j)(1)(iii) PW ASB PW1000G-C-73-00-0053-00A-930A-D, Issue No. 003, dated November 21, 2022.\n(j)(1)(iv) PW ASB PW1000G-C-73-00-0053-00A-930A-D, Issue No. 004, dated March 15, 2024.\n(j)(2) This paragraph provides credit for the actions specified in paragraph (g)(2) of this AD, if done before the effective date of this AD using any of the material specified in paragraph (j)(2)(i) through (v) of this AD inclusive.\n(j)(2)(i) PW ASB PW1000G-C-72-00-0214-00A-930A-D, Issue No. 001, dated July 19, 2023.\n(j)(2)(ii) PW ASB PW1000G-C-72-00-0214-00A-930A-D, Issue No. 002, dated March 15, 2024.\n(j)(2)(iii) PW ASB PW1000G-C-72-00-0214-00A-930A-D, Issue No. 003, dated May 16, 2024.\n(j)(2)(iv) PW ASB PW1000G-C-72-00-0214-00A-930A-D, Issue No. 004, dated September 18, 2024.\n(j)(2)(v) PW ASB PW1000G-C-72-00-0214-00A-930A-D, Issue No. 005, dated July 30, 2025."
+    },
+    {
+      "passage_id": "2025-26-04:(k)",
+      "ad_id": "2025-26-04",
+      "heading": "(k) Alternative Methods of Compliance (AMOCs)",
+      "evidence_ids": [
+        "(k)",
+        "(k)(1)",
+        "(k)(2)"
+      ],
+      "effective_date": "2026-02-17",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm",
+      "text": "AD 2025-26-04 | (k) Alternative Methods of Compliance (AMOCs)\n(k)(1) The Manager, AIR-520 Continued Operational Safety Branch, FAA, has the authority to approve AMOCs for this AD, if requested using the procedures found in 14 CFR 39.19. In accordance with 14 CFR 39.19, send your request to your principal inspector or local Flight Standards District Office, as appropriate. If sending information directly to the manager of AIR-520 Continued Operational Safety Branch, send it to the attention of the person identified in paragraph (l)(1) of this AD and email to: [email protected].\n(k)(2) Before using any approved AMOC, notify your appropriate principal inspector, or lacking a principal inspector, the manager of the local flight standards district office/certificate holding district office."
+    },
+    {
+      "passage_id": "2025-26-04:(l)+(m)",
+      "ad_id": "2025-26-04",
+      "heading": "(l) Additional Information; (m) Material Incorporated by Reference",
+      "evidence_ids": [
+        "(l)",
+        "(l)(1)",
+        "(l)(2)",
+        "(m)",
+        "(m)(1)",
+        "(m)(2)",
+        "(m)(2)(i)",
+        "(m)(2)(ii)",
+        "(m)(3)",
+        "(m)(4)",
+        "(m)(5)"
+      ],
+      "effective_date": "2026-02-17",
+      "status": "current",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm",
+      "text": "AD 2025-26-04 | (l) Additional Information; (m) Material Incorporated by Reference\n(l)(1) For more information about this AD, contact Carol Nguyen, Aviation Safety Engineer, FAA, 2200 South 216th Street, Des Moines, WA 98198; phone: (781) 238-7655; email: [email protected].\n(l)(2) Material identified in this AD that is not incorporated by reference is available at the address specified in paragraph (m)(3) of this AD.\n(m)(1) The Director of the Federal Register approved the incorporation by reference of the material listed in this paragraph under 5 U.S.C. 552(a) and 1 CFR part 51.\n(m)(2) You must use this material as applicable to do the actions required by this AD, unless the AD specifies otherwise.\n(m)(2)(i) Pratt & Whitney (PW) Alert Service Bulletin (ASB) PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025.\n(m)(2)(ii) PW ASB PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024.\n(m)(3) For PW material identified in this AD, contact International Aero Engines, LLC, 400 Main Street, East Hartford, CT 06118; phone: (860) 565-0140; email: [email protected]; website: connect.prattwhitney.com.\n(m)(4) You may view this material at the FAA, Airworthiness Products Section, Operational Safety Branch, 1200 District Avenue, Burlington, MA 01803. For information on the availability of this material at the FAA, call (817) 222-5110.\n(m)(5) You may view this material at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, visit www.archives.gov/federal-register/cfr/ibr-locations or email [email protected]."
+    }
+  ]
+}

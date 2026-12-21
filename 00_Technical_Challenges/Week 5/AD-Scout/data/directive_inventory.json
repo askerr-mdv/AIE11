@@ -1,0 +1,56 @@
+{
+  "corpus_version": "1.0",
+  "assessment_date": "2026-02-17",
+  "directives": [
+    {
+      "ad_id": "2023-20-11",
+      "topic": "HPC rear hub: hubs whose serial numbers are listed in a service bulletin, after worn knife edge coating was misjudged",
+      "status": "current",
+      "effective_date": "2023-11-01",
+      "fr_document": "2023-23929",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2023-10-30/html/2023-23929.htm",
+      "superseded_by": null,
+      "superseded_on": null
+    },
+    {
+      "ad_id": "2024-05-11",
+      "topic": "Powdered metal parts: HPC rotors, HPC rear hub and HPT hubs, with ultrasonic inspections and replacement limits",
+      "status": "current",
+      "effective_date": "2024-04-11",
+      "fr_document": "2024-06419",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm",
+      "superseded_by": null,
+      "superseded_on": null
+    },
+    {
+      "ad_id": "2025-26-04",
+      "topic": "Loop cushion clamp and thermal management clevis mounts: fuel leak and fire risk after a fan blade fracture",
+      "status": "current",
+      "effective_date": "2026-02-17",
+      "fr_document": "2026-00330",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm",
+      "superseded_by": null,
+      "superseded_on": null
+    },
+    {
+      "ad_id": "2022-19-15",
+      "topic": "Earlier rule replaced by the powdered metal directive",
+      "status": "historical",
+      "effective_date": "2022-11-07",
+      "fr_document": "2022-23168",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2022-10-24/html/2022-23168.htm",
+      "superseded_by": "2024-05-11",
+      "superseded_on": "2024-04-11"
+    },
+    {
+      "ad_id": "2023-16-07",
+      "topic": "Earlier rule replaced by the powdered metal directive",
+      "status": "historical",
+      "effective_date": "2023-08-28",
+      "fr_document": "2023-18114",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2023-08-22/pdf/2023-18114.pdf",
+      "superseded_by": "2024-05-11",
+      "superseded_on": "2024-04-11"
+    }
+  ]
+}

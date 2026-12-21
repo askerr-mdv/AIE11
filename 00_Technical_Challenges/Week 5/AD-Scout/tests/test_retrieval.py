@@ -1,0 +1,48 @@
+"""Offline checks for the passages and search index. No API key needed."""
+
+import json
+
+import pytest
+
+from agent_app.config import INVENTORY_PATH, PASSAGES_PATH, RAW_DIR
+from agent_app.search import DirectiveIndex
+from evaluation import check_evidence
+from evaluation.run_probes import recall
+from ingestion.passages import build_passages
+
+PASSAGES = json.loads(PASSAGES_PATH.read_text(encoding="utf-8"))["passages"]
+BY_ID = {p["passage_id"]: p for p in PASSAGES}
+
+
+def test_saved_passages_match_the_source_text():
+    current = [d for d in json.loads(INVENTORY_PATH.read_text())["directives"] if d["status"] == "current"]
+    rebuilt = [p for d in current for p in build_passages(d, (RAW_DIR / f"{d['ad_id']}.htm").read_text(encoding="utf-8"))]
+    assert rebuilt == PASSAGES
+
+
+def test_passages_cover_the_answer_key():
+    assert check_evidence.main() == 0
+
+
+def test_table_row_keeps_its_complete_deadline():
+    row = next(p for p in PASSAGES if "T3:30G4407:G2" in p["evidence_ids"])
+    assert "Engine group: 2; Part name: HPC IBR-7; Part No.: 30G2307 or 30G4407" in row["text"]
+    assert "5,000 CSN or within 100 FCs after the effective date of this AD, whichever occurs later." in row["text"]
+    assert "(h)(4) For Group 1 and Group 2 engines" in row["text"]
+
+
+def test_page_markers_are_removed():
+    assert not any("[[Page" in p["text"] for p in PASSAGES)
+
+
+def test_search_ranks_and_filters_by_directive():
+    passages = [BY_ID["2024-05-11:(c)"], BY_ID["2025-26-04:(c)"], BY_ID["2023-20-11:(c)"]]
+    index = DirectiveIndex(passages, [[1.0, 0.0], [0.8, 0.6], [0.0, 1.0]], lambda _: [1.0, 0.0])
+    assert [hit["ad_id"] for hit in index.search("any")] == ["2024-05-11", "2025-26-04", "2023-20-11"]
+    assert [hit["ad_id"] for hit in index.search("any", ad_id="2023-20-11")] == ["2023-20-11"]
+
+
+def test_recall_ignores_the_same_paragraph_in_another_directive():
+    hits = [{"ad_id": "2025-26-04", "evidence_ids": ["(c)"]}, {"ad_id": "2024-05-11", "evidence_ids": ["(a)"]}]
+    score, missed = recall(["(a)", "(c)"], "2024-05-11", hits)
+    assert score == pytest.approx(0.5) and missed == ["(c)"]

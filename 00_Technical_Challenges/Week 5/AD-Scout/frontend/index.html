@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AD Scout</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>AD Scout</h1>
+    <button id="new-session" class="quiet" type="button">New session</button>
+  </header>
+
+  <main>
+    <section id="intro">
+      <h2>Which FAA directives apply to this engine?</h2>
+      <p>Ask about one PW1100G-JM engine. AD Scout compares its installed parts with three Airworthiness Directives and cites the wording behind each finding.</p>
+      <p class="notice"><strong>Demo data only.</strong> These engines are fictional. Don’t enter real maintenance records or personal information.</p>
+
+      <h3>Try a question</h3>
+      <div id="examples" class="examples"></div>
+
+      <details>
+        <summary>See the demo engines and their parts</summary>
+        <div id="engines"></div>
+      </details>
+      <details>
+        <summary>See the directives in this collection</summary>
+        <ul id="directives"></ul>
+      </details>
+    </section>
+
+    <section id="thread" aria-live="polite"></section>
+  </main>
+
+  <form id="ask" class="composer">
+    <label for="question">Your question</label>
+    <div class="composer-row">
+      <textarea id="question" rows="2" maxlength="1000" placeholder="Example: Does the clamp directive apply to ENG-002?"></textarea>
+      <button id="send" type="submit">Ask</button>
+    </div>
+    <p id="form-error" class="form-error" role="alert"></p>
+  </form>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

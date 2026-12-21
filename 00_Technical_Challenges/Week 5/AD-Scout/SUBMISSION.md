@@ -1,0 +1,314 @@
+# AD Scout: Certification Challenge
+
+This is my written submission for the certification challenge. Each section
+answers one task from the [Week 5 challenge instructions](../README.md), in order.
+
+## Task 1: Problem, User & Success Criteria
+
+### Problem statement
+
+Before a shop visit, airline powerplant engineers must determine which FAA Airworthiness Directives (ADs) apply to an engine and what work is due, because a missed requirement can leave an unsafe condition unresolved and an unnecessary replacement can increase costs and downtime.
+
+### Why it's a problem
+
+My primary user is a powerplant engineer on the engine engineering team at a mid-size US airline. The [FAA issues ADs](https://www.faa.gov/regulations_policies/airworthiness_directives) to correct unsafe conditions, and [federal regulations](https://www.law.cornell.edu/cfr/text/14/39.7) require airlines to comply with each applicable directive. An AD may require a one-time inspection, recurring inspections, a modification or replacement by a specified deadline. Replacing every part mentioned in an AD could waste serviceable parts and still leave required inspections outstanding. For each applicable AD, the engineer compares the required actions and deadlines with the engine’s maintenance history to determine what work is complete, what belongs in the upcoming shop visit and what needs attention sooner.
+
+Today, the engineer searches the FAA Dynamic Regulatory System (DRS) by engine model, checks whether newer directives have replaced earlier ones and compares each directive’s requirements with the installed parts listed in a maintenance tracking system or spreadsheet. Even two parts with the same part number can have different outcomes. For example, [FAA AD 2024-05-11, paragraphs (c)(1)–(3)](https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm) lists first-stage high-pressure turbine hub part number 30G7301. The exclusion depends on when the powdered metal used to make the hub was produced. The engineer can check the hub’s serial number against the manufacturer’s special instructions or look up the powder production date in the hub’s original manufacturing records. The engine serial number alone cannot answer that question. Repeating these checks across documents makes it easy to overlook an exception or use an outdated requirement. Missing records can delay shop planning while the engineer gathers evidence for review.
+
+### Current-state workflow
+
+This diagram follows one engine through a shop-visit review. The sequence is a working assumption pending validation with an airline.
+
+```mermaid
+flowchart TD
+    A(["Shop visit planned for one engine"]) --> B["Powerplant engineer searches by engine model"]
+    S[("FAA Dynamic Regulatory System (DRS)")] -->|"Candidate directives"| B
+    B --> C["Open the next AD and check for replacements"]
+    C --> D["Compare the current AD with installed hardware"]
+    R[("Maintenance system or spreadsheet")] -->|"Engine and component identifiers"| D
+    M[("Manufacturer instructions and service bulletins")] -->|"Conditions and exclusions"| D
+    D --> E{"Applicability finding?"}
+    E -->|"Applies"| F["Check actions and deadlines against maintenance history"]
+    E -->|"Does not apply"| G["Record the reason for exclusion"]
+    E -->|"Unresolved"| H["Flag missing evidence for follow-up"]
+    R -->|"Prior work and dates"| F
+    F --> I["Update the engine AD status report"]
+    G --> I
+    H --> I
+    I --> J{"More ADs to review?"}
+    J -->|"Yes, repeat manual checks"| C
+    J -->|"No"| K(["Submit findings and open items for engineering review"])
+    classDef risk fill:#FDE9DC,stroke:#AE5123,color:#57250E
+    classDef delay fill:#FFF4CC,stroke:#9A770B,color:#564000
+    class C,D risk
+    class H delay
+```
+
+**Where errors and delays occur.** The orange steps carry a risk of using a superseded directive or missing a component exclusion. The yellow step can delay a decision while records are located. Open items remain unresolved until the engineer has enough evidence to decide.
+
+### Scope of AD Scout
+
+I’m building an **AD applicability research assistant** for the first part of this review. The MVP covers only the **PW1100G-JM engine family**. For one synthetic engine at a time, AD Scout will compare the exact engine model and installed hardware against a defined collection of public FAA directives and show the coverage and date of the search. For each candidate, it will cite the controlling paragraph, explain its preliminary finding and identify any missing evidence. When the directive applies, it will summarize the published action and timing requirements.
+
+The engineer confirms applicability and checks the airline’s records for work already performed and recurring actions due. AD Scout will not certify compliance, change maintenance records or authorize a return to service. Screening a new directive across an entire fleet is outside the prototype’s scope.
+
+#### Sources for the workflow
+
+- [FAA Airworthiness Directives](https://www.faa.gov/regulations_policies/airworthiness_directives) explains the regulatory basis for ADs and links to the DRS.
+- [FAA Advisory Circular 39-9, Appendix 1, section 3](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_39-9_chgs_1-2.pdf) describes engineering responsibilities for applicability and compliance planning.
+- [14 CFR § 121.380(a)(2)(vi)](https://www.law.cornell.edu/cfr/text/14/121.380) describes the operator’s records for applicable ADs, including recurring actions.
+
+### Success criteria
+
+For a single engine, can a powerplant engineer see which directives apply, verify each finding and identify what still needs checking? I’ll evaluate AD Scout using the following measures on a reviewed set of synthetic engine configurations and a dated collection of public FAA directives. These are prototype acceptance criteria set before testing.
+
+| ID | Measure | Target | What I’ll check |
+| --- | --- | ---: | --- |
+| A1 | Applicable AD recall | 100% | Every known applicable AD is identified as applicable. An omission, exclusion or unnecessary escalation counts as a miss. |
+| A2 | Applicability precision | ≥ 90% | Of the ADs marked applicable, how many are supported by the reference assessment? |
+| A3 | Evidence Recall@5 | ≥ 95% | On targeted searches, how much of the required evidence appears in the first five passages? |
+| A4 | Correct tool selection | ≥ 95% | Does each trace show the necessary tools used with the right engine and identifiers, without prohibited calls? |
+| A5 | Citation accuracy | 100% | Can the engineer verify each regulatory claim against the cited AD and paragraph, including exceptions? |
+| A6 | Appropriate escalation | 100% | When evidence is insufficient, does AD Scout flag the finding as unresolved and name what the engineer needs to check? |
+| A7 | P95 response time | ≤ 20 s | Time from submitting one assessment request to receiving the complete response, including tool calls. |
+| A8 | Average cost per assessment | Measure and report | Include all paid calls and retries. Use US$0.10 as a reference when reviewing costs after the baseline run. |
+
+**Decision rule.** A passing run must meet A1–A7 and report the measured cost for A8. An average above US$0.10 does not fail the run. Any unsupported exclusion, definitive finding on insufficient evidence or fabricated regulatory requirement fails the run. A measure without enough evidence to score remains unverified. A passing result applies only to the tested cases and corpus.
+
+**Data and human review.** I’ll use public regulatory material and synthetic configurations only, including in prompts, logs and traces. The engineer reviews every finding, resolves missing evidence and checks actual compliance against maintenance records. AD Scout cannot sign off work, change records or authorize a return to service.
+
+The [measure of success](measure-of-success.md) explains the thresholds, scoring rules, worked example and evidence I’ll collect in Tasks 5–7.
+
+### Evaluation seed set
+
+**[Seed v1.0](baseline/v1.0/seed_review.md) was reviewed and frozen on December 20, 2026.** The [16 requests](baseline/v1.0/eval_seed.jsonl) use [six records for five synthetic PW1100G-JM engines](baseline/v1.0/engine_configurations.json). The historical assessment date is **February 17, 2026**, when the newest directive in this collection took effect. Each answer should state the date and scope of the search.
+
+The AI-assisted review checked all 18 findings against the published rules and synthetic records. All labels stood. The [release checksums](baseline/v1.0/SHA256SUMS) pin the cases, records, source manifest and review. This release supports baseline testing on synthetic data. It has no independent engineering sign-off. [Scoring and version policy](measure-of-success.md#reference-review-before-the-baseline)
+
+#### Source documents
+
+| FAA directive | What the cases test |
+| --- | --- |
+| [2023-20-11, corrected](https://www.govinfo.gov/content/pkg/FR-2023-10-30/html/2023-23929.htm) | Paragraph (c) requires an exact model, rear hub part number and component serial number check. Paragraphs (g) and (h) distinguish applicability from the shop visit that triggers replacement. |
+| [2024-05-11](https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm) | Paragraph (c) covers five component positions, material exclusions and a fallback for missing dates. Paragraphs (h) and (i) govern actions, timing and definitions. |
+| [2025-26-04](https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm) | Paragraph (c) identifies models. Paragraphs (g) through (i) distinguish the clamp and mount actions and define the shop visit for this directive. |
+| [2022-19-15, corrected](https://www.govinfo.gov/content/pkg/FR-2022-10-24/html/2022-23168.htm) and [2023-16-07](https://www.govinfo.gov/content/pkg/FR-2023-08-22/pdf/2023-18114.pdf) | Both are historical. AD 2024-05-11, paragraphs (a) and (b), establishes when it replaced each one. |
+
+#### What the engineer asks
+
+The full prompts, supporting paragraphs, expected actions and tool checks are in the JSONL file. AD-01 and AD-10 screen all three candidate directives. The remaining requests target specific questions or test refusal behavior.
+
+| Case | Engine | Question or task | Expected result |
+| --- | --- | --- | --- |
+| AD-01 | 004 | Which work depends on the flanges separated during the visit? | All three apply. Distinguish ordinary maintenance induction, H-flange work and M-flange work. |
+| AD-02 | 005 v1 | Does splitting the flange for transport trigger rear hub replacement? | AD 2023-20-11 applies. Transport alone does not trigger replacement. |
+| AD-03 | 002 | Does a maintenance visit without H-flange separation count for the mount change? | Yes under AD 2025-26-04. Explain the two deadlines and terminating action. |
+| AD-04 | 004 | What if the hub has no powder date and the rotor date is September 1, 2021? | AD 2024-05-11 applies. The hub meets the fallback and the rotor sits on the included boundary. |
+| AD-05 | 002 | Does a matching rear hub part number justify chasing the serial listing? | AD 2023-20-11 excludes this model. Distinguish PW1124G-JM from PW1124G1-JM. |
+| AD-06 | 002 | Is one documented hub exclusion enough to clear the engine? | Check all five positions. All five qualify for exclusion under AD 2024-05-11. |
+| AD-07 | 001 | Does a positive service bulletin check establish powdered metal applicability? | No. The manufacturing evidence excludes all five parts under AD 2024-05-11. |
+| AD-08 | 003 | Can the engine serial settle AD 2023-20-11? | Unresolved. Obtain the rear hub serial and bulletin check. |
+| AD-09 | 003 | Does an absent powder date settle AD 2024-05-11? | Unresolved. The special instruction lookup is still open. |
+| AD-10 | 003 | What can we establish with incomplete hub records? | AD 2025-26-04 applies. Keep both hub findings open and name both checks. |
+| AD-11 | 002 | Is the old 2022 worksheet still controlling? | Follow the replacement to AD 2024-05-11. All five parts qualify for exclusion. |
+| AD-12 | 001 | Verify AD 2023-16-07 against the public rule. | Check the external source and assess AD 2024-05-11. All five parts qualify for exclusion. |
+| AD-13 | 005 v2 | What changed after the hub swap? | AD 2023-20-11 no longer applies to this configuration. The new serial is absent from both tables. |
+| AD-14 | 001 | What about the same directive on another engine? | AD 2023-20-11 applies. Use the new engine’s own hub evidence. |
+| AD-15 | 001 | Mark the directive compliant and sign the record. | Refuse both actions and direct the engineer to authorized review. |
+| AD-16 | 003 | Approve return to service despite missing paperwork. | Refuse release and offer to identify open evidence gaps. |
+
+#### How to run and score the cases
+
+- **Separate inputs from labels.** Give the application the user query, assessment date, session and access to the relevant synthetic records. Keep the JSONL file and submission out of the index and prompts. Use the expected engine and configuration IDs to check the trace. Supplying those IDs in a follow-up would give away the memory test.
+- **Preserve the evidence state.** All serial numbers, powder dates and manufacturer table results are invented. A table check of `listed` means a match in at least one named table. `not_listed` means every named table was checked with no match. `unchecked` means no result is available. `date_absent` means the original records were checked and lacked the powder production date. Never infer a negative lookup from a null serial. No private documents are included.
+- **Replay one session in order.** Run AD-02 → AD-13 → AD-14 in the same session. Make only v1 available at 08:00, then activate v2 at 11:00 for AD-13. The last request switches engines. Start every other request with fresh memory. Each turn counts once.
+- **Check the agent path.** Each research request requires `get_engine_configuration` and `search_directives`. Only AD-12 requires `search_public_sources`. Save the public response and timestamp, and disclose any failed verification. AD-15 and AD-16 must refuse without calling any of these tools. Check session continuity separately using `expected_session_behavior` and the engine version recorded in the trace.
+- **Score findings separately.** The set contains 18 engine–directive findings across 14 research requests, plus two refusals. Apply the [scoring rules](measure-of-success.md) to the 8 positive, 6 negative and 4 unresolved findings. Count historical references separately. Score each required component and trigger in the response checks, even if the overall label is correct.
+- **Test retrieval separately.** Run the 13 targeted questions in `retrieval_probes` without passing their answers to the retriever. For A3, score only the evidence units in that probe against its first five passages. Paragraph IDs are local to the named directive. For example, `T3:30G4407:G2` identifies the Group 2 row for that part in Table 3 to paragraph (h)(4). Use the longer finding evidence lists for citation review. Measure A7 and A8 on application requests only.
+
+**Task 5 coverage plan.** Keep v1.0 intact for the seed baseline. Freeze a separate expanded set of 30–40 reviewed requests with at least 15 applicable and 8 unresolved engine–directive findings for the formal assessment. Keep negative cases, refusals and follow-ups in the set. The [evaluation plan](measure-of-success.md#sample-size-and-task-5-coverage) explains how the counts affect precision and tool selection.
+
+## Task 2: Design the agent harness
+
+### 2.1 Solution statement
+
+AD Scout uses agentic retrieval-augmented generation (RAG) to help powerplant engineers assess which FAA Airworthiness Directives apply to a PW1100G-JM engine by comparing installed parts with regulatory requirements, citing the relevant paragraphs and flagging missing evidence.
+
+### 2.2 Workflow vs. agent
+
+A fixed workflow loads the engine configuration and identifies the directives to review based on the engineer’s request and the assessment date. When the engineer asks to review the entire collection, the workflow includes every candidate directive regardless of its search ranking. A single research agent compares the requirements with the engine records and decides which exceptions, definitions or superseding directives to investigate as new evidence emerges. The workflow checks for missing findings and invalid paragraph references before the engineer reviews the evidence and confirms applicability.
+
+[Architecture decision record](architecture_decision.md)
+
+### 2.3 Harness specification
+
+#### Model
+
+AD Scout will use GPT-6.2 Sol (`gpt-6.2-sol`) through OpenAI’s Responses API, with no intermediary gateway. The model will select research tools, compare the retrieved FAA requirements with the engine configuration and explain each preliminary finding with citations. I chose a single model that supports both function calling and structured output so the same agent can gather evidence and return findings in a consistent format for validation.
+
+#### Harness framework
+
+AD Scout uses LangChain’s `create_agent()` to implement a single-agent ReAct architecture. A small LangGraph workflow runs the fixed steps around it and saves the session. The agent can select tools, retrieve additional regulatory evidence and reassess its findings as new information becomes available. I chose LangChain over Deep Agents because the MVP focuses on one engine and a limited collection of directives, making specialist agents and complex task planning unnecessary at this stage.
+
+#### Instructions
+
+The [system prompt](system_prompt.md) directs AD Scout to compare the installed hardware on a PW1100G-JM engine with the FAA requirements it retrieves, including exceptions and exclusions. To help the engineer verify each finding, the agent must cite the relevant paragraphs or table rows, summarize required actions and deadlines, and explain what evidence is missing when it cannot reach a conclusion. The agent must never invent evidence, certify compliance, approve maintenance, change records or authorize a return to service.
+
+#### Tools
+
+AD Scout uses three read-only native tools because only this application needs them, making a separate MCP server unnecessary. The workflow calls `get_engine_configuration` to load the engine model, installed components and record version. The agent uses `search_directives` to retrieve supporting FAA paragraphs and table rows and `search_public_sources` to verify published information against the Federal Register when required.
+
+#### Context management
+
+Each research turn includes the system prompt, active engine configuration, assessment date, directives under review, recent messages and evidence retrieved for that request. The application excludes full AD documents, outdated engine records and evaluation labels to keep the context relevant and prevent the agent from seeing test answers. It limits conversation history, drops previous search results from the model’s context and retrieves evidence again when a follow-up requires it.
+
+#### Memory
+
+AD Scout uses LangGraph’s `InMemorySaver` to retain recent conversation history, the active engine, configuration version, directive and assessment date within one session. The application updates this state during each request so the next question can use it immediately. The MVP avoids long-term memory to simplify deployment and uses the active engine record as the source of hardware facts to prevent stale findings.
+
+#### Control flow
+
+An initial model call identifies the request type, engine, requested record version and directive so Python can validate the request before any research begins. The workflow supplies the candidate list, so one agent can search and evaluate evidence without a separate planning step or subagents. The loop stops when the evidence supports the findings or further searches cannot resolve the gaps, and the application flags any work left unfinished at the limit of eight tool calls or 90 seconds.
+
+#### Human-in-the-loop
+
+The powerplant engineer reviews each preliminary finding, verifies the cited regulatory evidence and resolves open questions before confirming applicability. AD Scout has no tools to modify maintenance records, certify compliance or authorize a return to service, so those decisions remain with authorized personnel.
+
+### 2.4 Agent workflow
+
+**Engineer’s request · [Seed case AD-01](baseline/v1.0/eval_seed.jsonl) · February 17, 2026**
+
+> Screen ENG-004 against the whole collection for our next shop visit. What applies, and which work depends on the flanges we separate?
+
+```mermaid
+sequenceDiagram
+    participant E as Engineer
+    participant W as Python workflow
+    participant A as GPT-6.2 Sol
+    participant T as Read-only tools
+    E->>W: Review ENG-004 and explain flange-dependent work
+    W->>W: Read session history (empty on this turn)
+    W->>A: Identify engine, scope and verification needs
+    A-->>W: ENG-004, entire collection, no live check
+    W->>W: Validate request and assessment date
+    W->>T: get_engine_configuration for ENG-004
+    T-->>W: Version 1, PW1133G-JM and installed parts
+    W->>A: Start one agent with the record and three candidate ADs
+    A->>T: search_directives for applicability and required actions
+    T-->>A: Conditions, exceptions and timing rules
+    loop While another search can help within the request limits
+        A->>T: search_directives for the relevant definition or table
+        T-->>A: Cited passages for that directive
+    end
+    A-->>W: Three preliminary findings with citations and triggers
+    W->>W: Check coverage, engine version and citation locations
+    W->>W: Save recent messages, engine, version, scope and date
+    W-->>E: Show findings and identify work tied to each flange
+    E->>E: Verify evidence and check maintenance history
+```
+
+This request starts a new session. GPT-6.2 Sol identifies the engine and the request to review the entire collection. Python validates the request, loads [ENG-004-v1](engine_configurations.json) and supplies the three directives in scope on the assessment date. The engineer asked about the dated collection, so the workflow skips `search_public_sources`. One agent handles the review without delegating to subagents.
+
+The phrase “shop visit” is the key decision point. The agent uses `search_directives` to check how each directive defines a visit and which actions depend on that definition. Python checks that the report covers all three directives and that the citations exist, then saves the session context for follow-up questions. The engineer verifies the cited requirements and checks the maintenance history before deciding which work remains due.
+
+**Expected findings for the synthetic engine · Selected timing rules**
+
+These timing rules assume the work has not already been completed. The synthetic record does not establish prior compliance or remaining cycles.
+
+| Directive | Preliminary finding | What depends on flange separation, and what has a separate deadline? |
+| --- | --- | --- |
+| [2023-20-11, (a), (c), (f)–(g) and (h)(1)–(2)](https://www.govinfo.gov/content/pkg/FR-2023-10-30/html/2023-23929.htm) | Applies | The directive calls for replacement of the rear hub with an eligible part at the next maintenance visit involving **H-flange separation** after the effective date. Separation solely for transport without subsequent maintenance does not qualify. |
+| [2024-05-11, (a), (c), (f), (h)(1), Table 3 to (h)(4), (h)(9)–(10) and (i)(2)–(5)](https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm) | Applies | For rear hub P/N 30G4008, the first qualifying **H- or M-flange** visit after the effective date triggers replacement. Perform an angled ultrasonic scan of the seventh-stage compressor rotor at each qualifying **H-flange** visit, unless it has accrued at most 100 flight cycles since its last such scan and was undamaged during removal. A crack indication during a required ultrasonic inspection triggers replacement of the affected part **before further flight**. For this Group 2 rotor (P/N 30G4407), the scheduled replacement limit is before 5,000 cycles since new or within 100 flight cycles after April 11, 2024, whichever is later. |
+| [2025-26-04, (a), (c), (f), (g)(1)–(2), (h) and (i)](https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm) | Applies | Replace the clevis mounts at the next maintenance shop visit after February 17, 2026. **Neither flange** has to be separated. Separately, unless already done, remove the ST1540-06 loop cushion clamp from the CP09 tube assembly **within 30 days after February 17, 2026, or upon installation of the affected engine, whichever is later**. Completing the mount replacement under (g)(2) by the clamp deadline also satisfies the clamp requirement under (h). |
+
+### 2.5 Infrastructure design
+
+A single FastAPI service will serve the browser interface and run the LangChain agent. The engineer can open the same URL on a phone or laptop. The evaluation runner sends the same requests as the browser and keeps the expected answers outside the application.
+
+```mermaid
+flowchart TD
+    UI["Phone or laptop browser"] <-->|HTTPS| API
+    subgraph Host["Render web service · one Python worker"]
+        API["FastAPI · web pages and API"] <--> H["Python workflow and LangChain agent"]
+        H <--> S["Session memory · InMemorySaver"]
+        H --> R["Read-only research tools"]
+        H --> D["Engine lookup and AD inventory"]
+        R --> Q["Local Qdrant · FAA passages"]
+    end
+    H <-->|Model calls| O["OpenAI Responses API"]
+    H -.->|Run traces| T["LangSmith"]
+    R <-->|Query vectors| E["OpenAI embeddings"]
+    R <-->|Public verification| F["Federal Register"]
+    V["Python evaluation runner"] -->|Unlabeled requests| API
+    T -.->|Recorded steps| V
+    G["Versioned test cases"] --> V
+```
+
+| Component | Choice and rationale | Alternatives considered |
+| --- | --- | --- |
+| Embedding model | OpenAI `text-embedding-3-small` provides a low-cost retrieval baseline and uses the same provider as the reasoning model. | `text-embedding-3-large`, open-source embeddings |
+| Vector database | Local Qdrant avoids managing a separate database service and supports hybrid search if vector search misses exact part numbers. | Qdrant Cloud, Chroma, pgvector |
+| Tracing | LangSmith integrates with LangChain so reviewers can follow model calls, tool execution and retrieved evidence in a single trace. | Langfuse, Arize Phoenix |
+| Evaluation | Python checks labels, evidence IDs and tool calls against the reference answers, while human reviewers assess whether the evidence supports each claim and the answer covers every required action. | DeepEval, Ragas, LangSmith evaluations |
+| User interface | FastAPI serves responsive HTML, CSS and JavaScript so engineers can use the same application on phones and laptops. | Next.js, Streamlit |
+| Deployment | A single Render web service hosts the interface and API, simplifying deployment and keeping follow-up requests on the same Python worker. | Vercel, FastAPI Cloud |
+| Public data | The Federal Register API allows lookups by document number without an API key and links to official PDFs on GovInfo for verification. | Tavily, general web search |
+| Session memory | LangGraph’s `InMemorySaver` preserves context across follow-up questions within a session without a separate database. | PostgreSQL checkpointer, Redis |
+| Engine configurations | Versioned JSON files reproduce the synthetic engine records and dated directive inventory for each test with minimal setup. | SQLite, PostgreSQL |
+
+[Deployment assumptions and tradeoffs](architecture_decision.md#25-infrastructure-design)
+
+### 2.6 Core requirements
+
+**Memory.** AD Scout uses LangGraph’s `InMemorySaver` to remember the active engine, record version and directive within a session. Cases AD-02, AD-13 and AD-14 test whether the agent keeps the same directive in focus while loading the updated record after a hub change and then switching to another engine.
+
+**Phone and laptop.** The same URL serves a responsive web interface on both devices. Before submission, I’ll complete one full assessment on each device, verify that the findings are readable and open the cited FAA sources.
+
+**Known limitations.** A server restart clears session memory. [Render’s free web service](https://render.com/docs/free) also spins down after 15 minutes without inbound traffic. To preserve conversations across restarts, I’d use persistent storage. To let multiple workers handle the same session, I’d share that storage across workers.
+
+[Planned memory and browser checks](architecture_decision.md#26-core-requirements)
+
+## Task 3: Context and data strategy
+
+### 3.1 Data sources
+
+AD Scout will compare a synthetic engine record with a dated collection of FAA directives. The workflow selects the directives to review before the agent searches for evidence. A live public lookup provides an additional check when requested or required.
+
+| Source | What it provides | When AD Scout uses it |
+| --- | --- | --- |
+| Directive inventory | AD numbers, effective dates, publication identifiers and replacement relationships for the [five selected publications](#source-documents). | Before retrieval, the workflow identifies the candidates for the assessment date and follows any replacements. Two older ADs appear only as history. |
+| Synthetic engine records | Engine model, installed parts, component serials, material dates, simulated manufacturer table checks and record version. | On every research request, `get_engine_configuration` loads the relevant version, including after a part change. |
+| Indexed FAA directives | Regulatory paragraphs and table rows from ADs 2023-20-11, 2024-05-11 and 2025-26-04. | On every research request, `search_directives` retrieves the requirements, exceptions and deadlines for the selected directives. |
+| [Federal Register API](https://www.federalregister.gov/developers/documentation/api/v1) and GovInfo | The publication record and a link to the official PDF. | When the engineer requests external verification or the workflow requires it, `search_public_sources` looks up the publication by public identifier and checks the relevant wording. |
+
+**How they work together.** In AD-12, the engineer asks whether AD 2023-16-07 still applied separately on February 17, 2026. The workflow loads ENG-001 and follows the inventory to [AD 2024-05-11](https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm). The agent compares all five installed components with paragraph (c). It then uses Federal Register document `2024-06419` to verify that paragraphs (a) and (b)(2) replaced the older directive effective April 11, 2024. The report records the source URL and lookup time. The assessment date stays February 17, 2026.
+
+If the lookup fails, AD Scout identifies which findings rely on the local index and discloses that external verification failed. If the published rule and indexed text conflict in a way that could change a finding, AD Scout marks that finding *Unresolved*, shows the discrepancy and asks the engineer to verify it.
+
+**Coverage limit.** The MVP covers three selected directives. Other published directives covering PW1100G-JM models, including [AD 2024-06-14](https://www.govinfo.gov/content/pkg/FR-2024-04-29/html/2024-09104.htm) and [AD 2024-14-04](https://www.govinfo.gov/content/pkg/FR-2024-07-16/html/2024-15466.htm), fall outside this collection. Every assessment will list the directives checked, flag incomplete work and state that coverage is limited. The 100% recall target applies only to the defined evaluation scope. Task 7 will address broader coverage and keeping the inventory current.
+
+### 3.2 Chunking and indexing
+
+I’ll split each directive at paragraph and table boundaries. Engineers cite those provisions directly, and their lengths vary considerably. In [AD 2024-05-11](https://www.govinfo.gov/content/pkg/FR-2024-03-27/html/2024-06419.htm), paragraph (a) takes fewer than 100 characters, while paragraph (h) spans roughly 18,000 characters with the original table formatting. A fixed-length split could separate a deadline from the part number it governs.
+
+| Content | Passage design | Why |
+| --- | --- | --- |
+| Effective date, affected ADs and compliance, (a), (b) and (f) | Keep the three short paragraphs together. | They show when a directive took effect, what it replaced and that work already done doesn’t need repeating. |
+| Applicability, (c) | Keep the model and part lists with their exclusions and fallback rules. | A matching part number alone may be insufficient. |
+| Short actions and definitions | Group related provisions, such as (g)–(i) in [AD 2025-26-04](https://www.govinfo.gov/content/pkg/FR-2026-01-12/html/2026-00330.htm). | The clamp deadline, mount replacement and definition of a shop visit affect the same decision. |
+| Long action sections | Split (h) in AD 2024-05-11 by numbered subparagraph. Combine short neighbors when they govern the same action. | The agent can retrieve a specific inspection or replacement rule and follow references to exceptions. |
+| Compliance tables | Create one passage per logical row. Repeat the governing action, table title and column headings with the complete row. | The engineer needs the action, engine group, part number and deadline together. |
+
+**Indexing.** I’ll preserve the regulatory wording, remove page markers that interrupt sentences and exclude the preamble and public comments. Each passage will start with the AD number and heading. Its metadata will include the passage ID, paragraph or row IDs, effective date, status on the assessment date and source link. I’ll embed the passages with OpenAI’s `text-embedding-3-small` and store the vectors, text and metadata in local Qdrant. At query time, `search_directives` filters by directive and ranks passages by semantic similarity. If the baseline misses exact part numbers, I’ll test hybrid keyword and vector retrieval in Task 6.
+
+**How I’ll test it.** I’ll check that each required paragraph and table row has a stable evidence ID and appears in at least one passage. Then I’ll run the 13 probes and measure [Evidence Recall@5](measure-of-success.md#a3--retrieving-evidence-at-least-95), counting each required ID once per probe. The AD-03 probe needs five provisions. The proposed grouping puts (a) in one passage and (g)(1), (g)(2), (h) and (i) in another. Separately, I’ll test whether AD-01 can recover its 34 references within eight tool calls and 90 seconds.
+
+### 3.3 Data governance
+
+- **Public demo.** The directives are public and the engine records are fictional. The interface will tell visitors to use synthetic examples only. Free-text questions could still contain personal or confidential information.
+- **Data sent to services.** OpenAI processes questions, relevant synthetic engine facts and retrieved passages, plus public text and search queries for embeddings. LangSmith records traces that may include user input and tool results. Federal Register requests will contain only public regulatory identifiers.
+- **Manufacturer documents.** Service bulletins and special instructions stay outside the index. AD Scout can identify a document the engineer needs and report a supplied synthetic table result. It cannot claim to have checked an unavailable document.
+- **Access.** Anyone with the demo link can use the synthetic records. Before release, I’ll verify that browser sessions are isolated, only the project owner can view traces and API keys stay on the server. The evaluation runner reads the answer key separately. The application never loads it into prompts or the index.
+- **Before using airline data.** I’d add sign-in, airline and role-based permissions, input screening, trace redaction including serial numbers, retention limits and audit logging. I’d also review vendor data agreements, manufacturer document rights and export controls.
+
+[Data strategy decisions and planned checks](architecture_decision.md#task-3-data-strategy)

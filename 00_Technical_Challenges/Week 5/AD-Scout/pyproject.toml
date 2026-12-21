@@ -1,0 +1,28 @@
+[project]
+name = "ad-scout"
+version = "0.1.0"
+description = "PW1100G-JM airworthiness directive research assistant"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    # Agent, OpenAI models, session memory and traces
+    "langchain>=1.5,<2",
+    "langchain-openai>=1.8,<2",
+    "langgraph>=1.2,<2",
+    "langsmith>=0.16,<1",
+    # GovInfo HTML, Federal Register requests and local retrieval
+    "beautifulsoup4>=4.15,<5",
+    "httpx[socks]>=0.28,<1",
+    "langchain-qdrant>=1.1,<2",
+    "qdrant-client>=1.20,<2",
+    # Web service, input validation and local settings
+    "fastapi>=0.165,<1",
+    "pydantic>=2.14,<3",
+    "python-dotenv>=1.2,<2",
+    "uvicorn>=0.54,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=9,<10"]
+
+[tool.uv]
+package = false

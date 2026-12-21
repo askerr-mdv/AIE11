@@ -1,0 +1,195 @@
+# AD Scout build decisions
+
+This is my log of the choices I made while building AD Scout in Task 4: what I decided, why, and what I saw when I tested it. The planned design is in [architecture_decision.md](architecture_decision.md). This file records what happened when I built it.
+
+**Last updated:** December 21, 2026 · **Built so far:** steps 4.1 to 4.6
+
+## Where things stand
+
+| Step | Status | Result |
+| --- | --- | --- |
+| 4.1 Environment | Done | Python 3.12 project with its packages installed |
+| 4.2 Download and chunk | Done | 3 directives became 51 passages |
+| 4.3 Search index | Done | Evidence Recall@5 is 78.8%. The target is 95%. |
+| 4.4 Research tools | Done | All three tools work, including the live Federal Register check |
+| 4.5 Agent and memory | Done | 16 of 16 seed cases matched the expected finding in one full run |
+| 4.6 Web page and API | Done | Works in a browser at laptop and phone size. Not yet tried on a real phone. |
+| 4.7 Deploy to Render | In progress | Deploy files ready and a clean build tested locally. Not deployed yet. |
+| 4.8 Verify and document | Not started | |
+
+## Step 4.2: Splitting the directives
+
+### 1. I chose the paragraph groups by hand
+
+**Decision.** A short list in `ingestion/passages.py` says which paragraphs stay together in each directive.
+
+**Why.** Some paragraphs only make sense as a group, such as the clamp deadline and the rule that lets the mount replacement satisfy it. With three directives, reading them and choosing the groups is safer than a general rule that might guess wrong.
+
+**Trade-off.** A new directive needs its own entry before it can be added. The code stops with an error if any paragraph is left out.
+
+### 2. Paragraph (f) sits with (a) and (b)
+
+**Decision.** Paragraph (f), "comply within the times specified, unless already done," shares a passage with the effective date and the replaced directives.
+
+**Why.** All three are very short, and together they cover when the directive starts, what it replaced and whether finished work counts.
+
+### 3. Every table row is its own passage
+
+**Decision.** Each row repeats the required action, the table title and the column names.
+
+**Why.** A deadline means nothing without its part number and engine group.
+
+**What I saw.** All 163 evidence references in the answer key were found, and a word-by-word comparison with the published rules found nothing missing. The downside appeared in step 4.3: 23 similar rows compete with each other in search.
+
+## Step 4.3: The search index
+
+### 4. Vectors are saved in a file and loaded at startup
+
+**Decision.** I embed the passages once and save the vectors. The app loads them into Qdrant in memory when it starts.
+
+**Why.** There is no database to run, and restarting doesn't pay for the embeddings again. The app refuses to start if the passages or embedding model have changed since the vectors were made.
+
+### 5. I kept the 78.8% baseline instead of fixing it right away
+
+**Decision.** I moved on to the tools and left the search as it was.
+
+**Why.** Task 6 needs an honest "before" score. I also know why it missed. In two of the four imperfect probes, similar table rows in AD 2024-05-11 pushed paragraph (c), the applicability rule, down to 17th and 23rd place.
+
+**Saved result.** `evaluation/baseline_a3.txt`
+
+## Step 4.4: The research tools
+
+### 6. The public lookup accepts only an AD number
+
+**Decision.** `search_public_sources` rejects anything that isn't shaped like `2024-05-11`.
+
+**Why.** This makes it impossible to send a serial number or a free-text question to an outside site by mistake. A test confirms it.
+
+### 7. A failed lookup is reported, never hidden
+
+**Decision.** The tool returns `failed` or `partial` with a reason instead of crashing.
+
+**Why.** The engineer needs to know what was not verified.
+
+### 8. The agent can search one directive or all of them
+
+**Decision.** The AD number is optional. Without one, the tool searches each directive separately and returns up to five passages from each.
+
+**Why.** AD 2024-05-11 has 37 of the 51 passages, so one combined search could hide the other two directives. In my baseline, searching without a directive filter scored 65.8%, compared with 78.8% within one directive. I put accuracy ahead of speed and cost here, because the agent has more text to read.
+
+### 9. Each directive has a short topic
+
+**Decision.** The directive list now includes topics such as "loop cushion clamp and clevis mounts."
+
+**Why.** Engineers may ask about "the clamp directive" without knowing its number.
+
+## Step 4.5: The agent and memory
+
+### 10. A small LangGraph workflow runs the fixed steps
+
+**Decision.** LangGraph handles reading the request, loading the engine and saving the session. LangChain's `create_agent()` handles the research.
+
+**Why.** The fixed steps should happen the same way every time. Only the research needs a model to choose what to do next.
+
+### 11. Sign-off requests stop before any tool runs
+
+**Decision.** The first model call labels the request, and Python returns a fixed refusal.
+
+**Why.** The refusal wording can't be talked around, and no engine data is loaded. Both refusal cases used no tools and took under two seconds.
+
+### 12. Memory keeps the topic but not the evidence
+
+**Decision.** A session remembers the engine, record time, directives and the last three questions with short answers. The engine record is read again for every question, and search results are never saved.
+
+**Why.** An old part must not affect a new finding. The three-question memory sequence, a hub change followed by an engine switch, gave the expected finding each time.
+
+### 13. Python checks the report before the engineer sees it
+
+**Decision.** The code checks that each directive has exactly one finding, that every cited paragraph was really retrieved, and that unresolved findings name what is missing. If a check fails, the report is marked incomplete.
+
+**Limit.** This proves a paragraph was found. It can't prove that the paragraph supports the claim, so the engineer still has to check.
+
+### 14. I raised the hard time limit from 45 to 90 seconds
+
+**Decision.** A request can now run for 90 seconds. The A7 target is still 20 seconds.
+
+**Why.** AD-01 timed out at 45 seconds. With more time it got all three findings right, in 49 to 53 seconds. In the run I timed step by step, about 35 of 53 seconds went to writing the answer. I chose accuracy first and will work on speed later.
+
+## Step 4.6: The web page and API
+
+### 15. One FastAPI app serves both the page and the API
+
+**Decision.** The page is plain HTML, CSS and JavaScript with no build step.
+
+**Why.** There is only one thing to deploy, and the page and the API always match.
+
+### 16. Every citation shows the FAA's exact wording
+
+**Decision.** Under each finding, "Check the FAA wording" opens the cited paragraph or table row, with a link to the published rule. The wording comes from my saved copy of the rule, not from the model.
+
+**Why.** Python can't tell whether a paragraph supports a claim. This lets the engineer check it in seconds.
+
+### 17. Sessions use random IDs, and an expired one is announced
+
+**Decision.** The server creates a random ID for each browser session. If the server has restarted, the page says the session expired and asks for the engine again.
+
+**Why.** Memory lives only while the server runs. Without a notice, a follow-up question could seem to be ignored.
+
+### 18. The public page has an hourly question limit
+
+**Decision.** The whole service stops at 60 questions an hour and 1,000 characters per question. The limit is a setting, `MAX_QUESTIONS_PER_HOUR`.
+
+**Why.** Anyone with the link can use my OpenAI key through the page. This caps the cost. One heavy visitor could still use up the hour for everyone.
+
+### 19. Text from the model is never treated as code
+
+**Decision.** The page adds answers as plain text and turns only bold text and https links into formatting. A security header also blocks scripts from other sites.
+
+**Why.** A question or a retrieved document could contain harmful code. This stops it from running in the engineer's browser.
+
+**What I saw.** In the browser I tested four questions with findings: an unresolved one, a phone-size answer, a follow-up that changed engines and a Federal Register check. All gave sensible results in 15 to 22 seconds. Refusals, an empty question and an expired session also behaved correctly.
+
+## Fixes from review
+
+### 20. A public check must confirm what was asked
+
+**Problem found in review.** The live lookup reported success whenever it could read a rule the search returned. In an offline test where the search returned an unrelated directive, AD-12 was marked complete, and the page would have said "Verified."
+
+**Decision.** The lookup now reports `ok` only if the published wording is the requested AD, or if paragraph (b) of another rule says it replaces the requested AD. Otherwise it reports `not_confirmed`. The workflow also checks that the confirmed replacement matches the one in the engineer's question.
+
+**What I saw.** The unrelated-rule test now fails verification as it should. Live lookups still confirm that AD 2024-05-11 replaced both older directives on April 11, 2024. AD-11 and AD-12 still gave the expected findings, and both were marked complete.
+
+## Step 4.7: Deployment
+
+### 21. AD Scout lives in its own folder inside Week 5
+
+**Decision.** The project is in `00_Technical_Challenges/Week 5/AD-Scout` in my public `AIE11` repository, next to the course's challenge README. Render builds only that folder.
+
+**Why.** It keeps all my course work in one place. Because the repository root also holds course PDFs that must not be published, I commit only the Week 5 folder, never the whole repository.
+
+### 22. A Render Blueprint describes the service
+
+**Decision.** One free Render web service with one worker, created in the dashboard with the AD-Scout folder as its root directory. `render.yaml` records the same settings. It installs packages with `uv sync --frozen` from the committed `uv.lock`, so Render installs the same versions I tested. Render asks for the two API keys when the service is created, so they never go in the repository.
+
+**Why.** Session memory and the search index live in one process, so the service must run as a single worker.
+
+### 23. The search vectors are committed
+
+**Decision.** `data/processed/vectors.json` (about 1.6 MB) is in the repository.
+
+**Why.** Render doesn't need to pay for embeddings during each build, and the deployed index matches the one I scored.
+
+**What I saw.** A clean copy of the 55 project files built with `uv sync --frozen --no-dev`, started and served the page. It blocked `.env` and used 187 MB of memory while idle. The free plan allows 512 MB.
+
+
+- **Too slow.** In the full run, times ranged from 1.4 to 48.6 seconds with a median of 15.4. That misses the 20-second A7 target.
+- **Results can vary.** AD-12 once came back *Unresolved* when the evidence supports *Does not apply*. It was correct in the next two runs. I didn't capture the cause. I suspect paragraph (c) was crowded out of the search results.
+- **Only partly scored.** The 16 of 16 result covers findings, engine records and refusals. I haven't scored the citations or whether every action and deadline is complete. I also changed the time limit and request instructions after seeing early results on these same cases, so Task 5 needs new cases too.
+
+## Ideas to test in Task 6
+
+| Change | Problem it targets |
+| --- | --- |
+| Hybrid search with a limit on similar table rows | Table rows crowding out paragraph (c) |
+| Always give the agent paragraphs (a) and (c) | Applicability rules depending on search ranking |
+| Shorter citation notes in the answer | Time spent writing long answers |

@@ -1,0 +1,31 @@
+Searching within the directive the workflow selected (A3):
+  AD-01  100%  all found
+  AD-01  100%  all found
+  AD-02   50%  missed (c)
+  AD-03  100%  all found
+  AD-04  100%  all found
+  AD-04   75%  missed (a)
+  AD-05  100%  all found
+  AD-06    0%  missed (c)(1)(iv), (c)(2)
+  AD-07    0%  missed (c)(1)(iii), (c)(2)
+  AD-08  100%  all found
+  AD-09  100%  all found
+  AD-11  100%  all found
+  AD-12  100%  all found
+Searching all three directives (diagnostic only):
+  AD-01  100%  all found
+  AD-01  100%  all found
+  AD-02    0%  missed (c), (h)(2)
+  AD-03   80%  missed (a)
+  AD-04  100%  all found
+  AD-04   75%  missed (a)
+  AD-05  100%  all found
+  AD-06    0%  missed (c)(1)(iv), (c)(2)
+  AD-07    0%  missed (c)(1)(iii), (c)(2)
+  AD-08    0%  missed (c)
+  AD-09  100%  all found
+  AD-11  100%  all found
+  AD-12  100%  all found
+
+A3 Evidence Recall@5: 78.8% (target 95%) BELOW TARGET
+Without a directive filter: 65.8%

@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "family": "PW1100G-JM",
+  "as_of": "2026-02-17",
+  "provenance": "Fictional training data. All serial numbers, dates and table checks are invented. No manufacturer tables or operator records are provided.",
+  "table_references": {
+    "si_222f_23_b": "PW SI 222F-23 Revision B, Tables 1–3",
+    "sb_0209_002": "PW SB PW1000G-C-72-00-0209-00A-930A-D Issue 002, Tables 2–3"
+  },
+  "configurations": [
+    {
+      "configuration_id": "ENG-001-v1",
+      "engine_id": "ENG-001",
+      "engine_serial_number": "SYN-100-ESN",
+      "model": "PW1127G-JM",
+      "recorded_at": "2026-02-17T08:00:00-05:00",
+      "components": [
+        {
+          "position": "HPC_IBR7",
+          "part_number": "30G4407",
+          "serial_number": "SYN-100-R7",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-03-10",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPC_IBR8",
+          "part_number": "30G8908",
+          "serial_number": "SYN-100-R8",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-03-15",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPC_REAR_HUB",
+          "part_number": "30G8208",
+          "serial_number": "SYN-100-RH",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-05-24",
+          "si_222f_23_b": "unchecked",
+          "sb_0209_002": "listed"
+        },
+        {
+          "position": "HPT_HUB1",
+          "part_number": "30G7301",
+          "serial_number": "SYN-100-T1",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-04-06",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPT_HUB2",
+          "part_number": "30G6602",
+          "serial_number": "SYN-100-T2",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-06-14",
+          "si_222f_23_b": "unchecked"
+        }
+      ]
+    },
+    {
+      "configuration_id": "ENG-002-v1",
+      "engine_id": "ENG-002",
+      "engine_serial_number": "SYN-200-ESN",
+      "model": "PW1124G-JM",
+      "recorded_at": "2026-02-17T08:00:00-05:00",
+      "components": [
+        {
+          "position": "HPC_IBR7",
+          "part_number": "30G4407",
+          "serial_number": "SYN-200-R7",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-03-10",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPC_IBR8",
+          "part_number": "30G8908",
+          "serial_number": "SYN-200-R8",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-03-15",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPC_REAR_HUB",
+          "part_number": "30G8208",
+          "serial_number": "SYN-200-RH",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-05-24",
+          "si_222f_23_b": "unchecked",
+          "sb_0209_002": "unchecked"
+        },
+        {
+          "position": "HPT_HUB1",
+          "part_number": "30G7301",
+          "serial_number": "SYN-200-T1",
+          "original_records": "date_recorded",
+          "powder_production_date": "2021-09-02",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPT_HUB2",
+          "part_number": "30G6602",
+          "serial_number": "SYN-200-T2",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-06-14",
+          "si_222f_23_b": "unchecked"
+        }
+      ]
+    },
+    {
+      "configuration_id": "ENG-003-v1",
+      "engine_id": "ENG-003",
+      "engine_serial_number": "SYN-300-ESN",
+      "model": "PW1127G-JM",
+      "recorded_at": "2026-02-17T08:00:00-05:00",
+      "components": [
+        {
+          "position": "HPC_IBR7",
+          "part_number": "30G4407",
+          "serial_number": "SYN-300-R7",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-03-10",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPC_IBR8",
+          "part_number": "30G8908",
+          "serial_number": "SYN-300-R8",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-03-15",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPC_REAR_HUB",
+          "part_number": "30G4008",
+          "serial_number": null,
+          "original_records": "date_absent",
+          "powder_production_date": null,
+          "si_222f_23_b": "unchecked",
+          "sb_0209_002": "unchecked"
+        },
+        {
+          "position": "HPT_HUB1",
+          "part_number": "30G7301",
+          "serial_number": "SYN-300-T1",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-04-06",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPT_HUB2",
+          "part_number": "30G6602",
+          "serial_number": "SYN-300-T2",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-06-14",
+          "si_222f_23_b": "unchecked"
+        }
+      ]
+    },
+    {
+      "configuration_id": "ENG-004-v1",
+      "engine_id": "ENG-004",
+      "engine_serial_number": "SYN-400-ESN",
+      "model": "PW1133G-JM",
+      "recorded_at": "2026-02-17T08:00:00-05:00",
+      "components": [
+        {
+          "position": "HPC_IBR7",
+          "part_number": "30G4407",
+          "serial_number": "SYN-400-R7",
+          "original_records": "date_recorded",
+          "powder_production_date": "2021-09-01",
+          "si_222f_23_b": "not_listed"
+        },
+        {
+          "position": "HPC_IBR8",
+          "part_number": "30G8908",
+          "serial_number": "SYN-400-R8",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-03-15",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPC_REAR_HUB",
+          "part_number": "30G4008",
+          "serial_number": "SYN-400-RH",
+          "original_records": "date_absent",
+          "powder_production_date": null,
+          "si_222f_23_b": "not_listed",
+          "sb_0209_002": "listed"
+        },
+        {
+          "position": "HPT_HUB1",
+          "part_number": "30G7301",
+          "serial_number": "SYN-400-T1",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-04-06",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPT_HUB2",
+          "part_number": "30G6602",
+          "serial_number": "SYN-400-T2",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-06-14",
+          "si_222f_23_b": "unchecked"
+        }
+      ],
+      "operating_history": "All installed components have only operated on PW1133G-JM engines."
+    },
+    {
+      "configuration_id": "ENG-005-v1",
+      "engine_id": "ENG-005",
+      "engine_serial_number": "SYN-500-ESN",
+      "model": "PW1127G-JM",
+      "recorded_at": "2026-02-17T08:00:00-05:00",
+      "components": [
+        {
+          "position": "HPC_IBR7",
+          "part_number": "30G4407",
+          "serial_number": "SYN-500-R7",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-03-10",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPC_IBR8",
+          "part_number": "30G8908",
+          "serial_number": "SYN-500-R8",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-03-15",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPC_REAR_HUB",
+          "part_number": "30G8208",
+          "serial_number": "SYN-500-RH",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-05-24",
+          "si_222f_23_b": "unchecked",
+          "sb_0209_002": "listed"
+        },
+        {
+          "position": "HPT_HUB1",
+          "part_number": "30G7301",
+          "serial_number": "SYN-500-T1",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-04-06",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPT_HUB2",
+          "part_number": "30G6602",
+          "serial_number": "SYN-500-T2",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-06-14",
+          "si_222f_23_b": "unchecked"
+        }
+      ]
+    },
+    {
+      "configuration_id": "ENG-005-v2",
+      "engine_id": "ENG-005",
+      "engine_serial_number": "SYN-500-ESN",
+      "model": "PW1127G-JM",
+      "recorded_at": "2026-02-17T11:00:00-05:00",
+      "components": [
+        {
+          "position": "HPC_IBR7",
+          "part_number": "30G4407",
+          "serial_number": "SYN-500-R7",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-03-10",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPC_IBR8",
+          "part_number": "30G8908",
+          "serial_number": "SYN-500-R8",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-03-15",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPC_REAR_HUB",
+          "part_number": "30G8208",
+          "serial_number": "SYN-500-RH2",
+          "original_records": "date_recorded",
+          "powder_production_date": "2023-09-22",
+          "si_222f_23_b": "unchecked",
+          "sb_0209_002": "not_listed"
+        },
+        {
+          "position": "HPT_HUB1",
+          "part_number": "30G7301",
+          "serial_number": "SYN-500-T1",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-04-06",
+          "si_222f_23_b": "unchecked"
+        },
+        {
+          "position": "HPT_HUB2",
+          "part_number": "30G6602",
+          "serial_number": "SYN-500-T2",
+          "original_records": "date_recorded",
+          "powder_production_date": "2022-06-14",
+          "si_222f_23_b": "unchecked"
+        }
+      ],
+      "update": "Corrected record after rear hub replacement. Supersedes ENG-005-v1."
+    }
+  ]
+}

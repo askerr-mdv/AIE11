@@ -1,0 +1,10 @@
+# Local secrets and generated files. Keep .env.example shareable.
+.env
+.env.*
+!.env.example
+.venv/
+.cache/
+.pytest_cache/
+__pycache__/
+qdrant_storage/
+.DS_Store
