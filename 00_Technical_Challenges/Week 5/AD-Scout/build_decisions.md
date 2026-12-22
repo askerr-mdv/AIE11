@@ -2,7 +2,7 @@
 
 This is my log of the choices I made while building AD Scout in Task 4: what I decided, why, and what I saw when I tested it. The planned design is in [architecture_decision.md](architecture_decision.md). This file records what happened when I built it.
 
-**Last updated:** December 21, 2026 · **Built so far:** steps 4.1 to 4.6
+**Last updated:** December 21, 2026 · **Built so far:** steps 4.1 to 4.7
 
 ## Where things stand
 
@@ -14,8 +14,8 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 | 4.4 Research tools | Done | All three tools work, including the live Federal Register check |
 | 4.5 Agent and memory | Done | 16 of 16 seed cases matched the expected finding in one full run |
 | 4.6 Web page and API | Done | Works in a browser at laptop and phone size. Not yet tried on a real phone. |
-| 4.7 Deploy to Render | In progress | Deploy files ready and a clean build tested locally. Not deployed yet. |
-| 4.8 Verify and document | Not started | |
+| 4.7 Deploy to Render | Done | Live at https://ad-scout.onrender.com |
+| 4.8 Verify and document | In progress | AGENTS.md and the Task 4 write-up are drafted. The phone test and trace link are still needed. |
 
 ## Step 4.2: Splitting the directives
 
@@ -149,6 +149,30 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 
 **What I saw.** In the browser I tested four questions with findings: an unresolved one, a phone-size answer, a follow-up that changed engines and a Federal Register check. All gave sensible results in 15 to 22 seconds. Refusals, an empty question and an expired session also behaved correctly.
 
+## Step 4.8: Documentation
+
+### 24. AGENTS.md lists the rules that protect the project
+
+**Decision.** The project `AGENTS.md` starts with the rules a coding agent must never break: read-only tools, no answer key in the app, a frozen baseline, synthetic data only and no secrets. Architecture, data and commands come after.
+
+**Why.** A coding agent could quietly break the safety design with a helpful-looking change, such as adding a "mark compliant" tool. Putting the rules first makes them hard to miss.
+
+## Fixes from the phone test
+
+### 25. The page wakes the server before the first question
+
+**Problem.** On my phone, the first question failed with "AD Scout couldn't be reached. Check your connection." My best explanation is that the free Render server was asleep and still starting. The second try worked.
+
+**Decision.** When the page opens, it checks the server and shows "Waking up AD Scout" until the server answers. Ask stays disabled for up to 90 seconds while it waits. If a question still fails, the message says the server may be waking up instead of blaming the connection.
+
+### 26. Reaching the search limit is a note, not a failure
+
+**Problem.** The full ENG-004 screen used its last search and tried one more. The code counted the blocked search as a failure, marked the whole review incomplete and showed the internal error text.
+
+**Decision.** A blocked extra search now adds a plain note: "AD Scout reached its search limit for this question. The findings use the evidence it had already found." The review is marked incomplete only if a real check fails: a missing finding, a citation that wasn't retrieved, a missing action or an unconfirmed public check. Other tool errors still count as problems.
+
+**What I saw.** Two new tests cover both cases. A blocked search with complete findings is marked complete with the note. A blocked search with a missing finding is still marked incomplete. All 33 tests pass. In the browser, the banner appeared while the server was made to fail twice, then cleared.
+
 ## Fixes from review
 
 ### 20. A public check must confirm what was asked
@@ -180,6 +204,8 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 **Why.** Render doesn't need to pay for embeddings during each build, and the deployed index matches the one I scored.
 
 **What I saw.** A clean copy of the 55 project files built with `uv sync --frozen --no-dev`, started and served the page. It blocked `.env` and used 187 MB of memory while idle. The free plan allows 512 MB.
+
+**Deployed.** The service is live at https://ad-scout.onrender.com. On the live site, a research question about ENG-002 gave the expected finding in 19.3 seconds, and a sign-off request was refused in 3.4 seconds. The private `.env` path returns "not found."
 
 
 - **Too slow.** In the full run, times ranged from 1.4 to 48.6 seconds with a median of 15.4. That misses the 20-second A7 target.

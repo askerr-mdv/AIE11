@@ -42,6 +42,9 @@ def run(monkeypatch):
         ads = [d["ad_id"] for d in context["directives_under_review"]]
         return assessment(ads), [passages(ads)]
 
+    # Set here, before go() runs, so a test can replace it.
+    monkeypatch.setattr(workflow, "run_research", fake_research)
+
     def go(*requests):
         replies = iter(requests)
 
@@ -52,7 +55,6 @@ def run(monkeypatch):
             return [await workflow.ask("q", "s") for _ in requests]
 
         monkeypatch.setattr(workflow, "read_request", fake_read)
-        monkeypatch.setattr(workflow, "run_research", fake_research)
         monkeypatch.setattr(workflow, "WORKFLOW", workflow.build_workflow())
         return asyncio.run(session()), contexts
 
@@ -109,6 +111,29 @@ def test_public_check_must_confirm_the_requested_replacement():
     assert workflow.check_public_verification([], targets, [])
 
 
+def test_search_limit_is_a_note_not_a_failure(run, monkeypatch):
+    async def research_at_limit(context):
+        ads = [d["ad_id"] for d in context["directives_under_review"]]
+        blocked = ToolMessage("Tool call limit exceeded. Do not make additional tool calls.",
+                              name="search_directives", tool_call_id="2", status="error")
+        return assessment(ads), [passages(ads), blocked]
+
+    monkeypatch.setattr(workflow, "run_research", research_at_limit)
+    [report], _ = run(request(engine="ENG-004"))
+    assert report.status == "complete" and report.problems == []
+    assert report.notes == [workflow.LIMIT_NOTE] and report.tool_calls == ["get_engine_configuration", "search_directives"]
+
+
+def test_search_limit_still_fails_when_evidence_is_missing(run, monkeypatch):
+    async def research_missing_a_finding(context):
+        blocked = ToolMessage("Tool call limit exceeded.", name="search_directives", tool_call_id="2", status="error")
+        return assessment(["2023-20-11"]), [passages(["2023-20-11"]), blocked]
+
+    monkeypatch.setattr(workflow, "run_research", research_missing_a_finding)
+    [report], _ = run(request(engine="ENG-004"))
+    assert report.status == "incomplete" and report.notes == [workflow.LIMIT_NOTE]
+
+
 def test_timeout_makes_no_finding(run, monkeypatch):
     monkeypatch.setattr(workflow, "TIMEOUT_SECONDS", 0)
     [report], _ = run(request(engine="ENG-004"))
@@ -116,7 +141,7 @@ def test_timeout_makes_no_finding(run, monkeypatch):
 
 
 def test_report_check_catches_missing_findings_and_unretrieved_citations():
-    evidence, _, _ = read_tool_results([passages(["2023-20-11"])])
+    evidence, _, _, _ = read_tool_results([passages(["2023-20-11"])])
     problems = find_problems(assessment(["2023-20-11"], "(z)", "Applies"), ["2023-20-11", "2024-05-11"], evidence)
     assert any("2024-05-11 has 0 findings" in p for p in problems)
     assert any("(z) was not retrieved" in p for p in problems)

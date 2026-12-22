@@ -34,6 +34,7 @@ OUT_OF_SCOPE = (
     "Which engine would you like to check, such as ENG-004?"
 )
 COVERAGE = "This collection has three directives. Other FAA directives may apply to this engine."
+LIMIT_NOTE = "AD Scout reached its search limit for this question. The findings use the evidence it had already found."
 
 
 class State(TypedDict, total=False):
@@ -151,7 +152,7 @@ async def research(state: State) -> dict:
         "recent_conversation_not_evidence": state.get("turns", []),
     }
     assessment, messages = await run_research(context)
-    evidence, checks, errors = read_tool_results(messages)
+    evidence, checks, errors, limit_reached = read_tool_results(messages)
 
     problems = find_problems(assessment, targets, evidence) + errors
     if state["public_check"]:
@@ -171,9 +172,10 @@ async def research(state: State) -> dict:
         configuration_id=record["configuration_id"],
         directives_checked=targets,
         problems=problems,
+        notes=[LIMIT_NOTE] if limit_reached else [],
         public_checks=checks,
         sources=sources,
-        tool_calls=["get_engine_configuration", *(m.name for m in messages)],
+        tool_calls=["get_engine_configuration", *(m.name for m in messages if m.status != "error")],
     )
     return {"report": report.model_dump(), "turns": remember(state, f"{record['configuration_id']}: {labels}")}
 

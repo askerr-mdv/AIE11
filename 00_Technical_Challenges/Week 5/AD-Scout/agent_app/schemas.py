@@ -81,6 +81,7 @@ class Report(BaseModel):
     assessment_date: str
     directives_checked: list[str] = []
     problems: list[str] = []
+    notes: list[str] = []
     public_checks: list[PublicCheck] = []
     sources: list[SourceText] = []
     tool_calls: list[str] = []

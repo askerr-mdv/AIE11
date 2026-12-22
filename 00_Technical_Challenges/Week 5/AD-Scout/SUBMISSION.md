@@ -312,3 +312,52 @@ I’ll split each directive at paragraph and table boundaries. Engineers cite th
 - **Before using airline data.** I’d add sign-in, airline and role-based permissions, input screening, trace redaction including serial numbers, retention limits and audit logging. I’d also review vendor data agreements, manufacturer document rights and export controls.
 
 [Data strategy decisions and planned checks](architecture_decision.md#task-3-data-strategy)
+
+## Task 4: Build an end-to-end prototype
+
+### 4.1 What I built
+
+AD Scout is live at **https://ad-scout.onrender.com**. An engineer asks about one fictional PW1100G-JM engine, and AD Scout returns one finding per directive, the required work and deadlines, and the exact FAA wording behind each claim.
+
+| Requirement | How AD Scout meets it |
+| --- | --- |
+| Agentic RAG | A LangChain agent decides which directives, definitions and table rows to search, and searches again when a rule refers to another paragraph. |
+| Commercial model | OpenAI GPT-6.2 Sol reads each request and does the research. OpenAI `text-embedding-3-small` powers the search. |
+| Memory | LangGraph's `InMemorySaver` remembers the engine, record version and directives within a session, so a follow-up such as "recheck the same directive" works. |
+| External tool | `search_public_sources` checks the live Federal Register and the official GovInfo text. |
+| Production stack | FastAPI, Qdrant, LangSmith tracing and Render hosting. |
+
+[Build decisions and test results](build_decisions.md)
+
+### 4.2 Public deployment
+
+The app runs as one free Render web service. Before deploying, I tested it locally in a browser at laptop and phone screen sizes, including a follow-up question, a refusal and a Federal Register check. On the live site, a research question about ENG-002 returned the expected finding in 19.3 seconds, and a sign-off request was refused in 3.4 seconds.
+
+**Phone test.** On my phone, the live page displayed correctly and completed a full ENG-004 screen in 40.9 seconds. The first attempt failed while the free server was waking up, and that review was wrongly marked incomplete when it reached the search limit. I fixed both, as decisions 25 and 26 in the build log describe.
+
+A free Render service sleeps after 15 minutes without visitors and takes about a minute to wake. A restart also clears session memory.
+
+### 4.3 Tracing
+
+LangSmith records every request in the project `ad-scout-week-5`.
+
+**[Representative trace: full ENG-004 screen on the live site](https://smith.langchain.com/public/77d09e37-b944-442b-b63a-56959cf0b201/r/01a29ab0-007d-76d5-96cd-942c79d8820d)**
+
+This trace is the first question in a session and took 47.9 seconds. It shows each step:
+
+- **Request reading.** The first model call identifies ENG-004 and a review of the whole collection.
+- **Tool calls.** `get_engine_configuration` loads ENG-004-v1, then the agent makes five `search_directives` calls.
+- **Retrieval.** Each search returns cited paragraphs and table rows from the directives.
+- **Finding.** All three directives come back as *Applies*, which matches the answer key for this case.
+- **Memory.** The run saves the session: engine ENG-004, the three directives and a one-line summary of the answer. The next question in the same session reads this, which is how a follow-up such as "and what about ENG-003?" keeps the directives.
+
+### 4.4 An agent-ready repository
+
+- **[README.md](README.md)** gets a new user from cloning to a working page in a few commands. The search index is already built.
+- **[AGENTS.md](AGENTS.md)** tells coding agents how a request flows, where the data lives, which commands to run and which rules protect the project.
+- **No secrets.** API keys live in `.env`, which Git ignores, and in Render's settings. [.env.example](.env.example) lists every setting with blank keys.
+
+### 4.5 Results so far
+
+In a development run of all 16 seed requests, every finding, engine record and refusal matched the answer key. This doesn't yet count as an evaluation. I haven't scored the citations or whether each answer lists every required action, and I adjusted the time limit and request instructions after seeing early results on these same cases. Response times ranged from 1.4 to 48.6 seconds, so the 20-second target is not met. Retrieval scored 78.8% Evidence Recall@5 against a 95% target. Task 5 covers the full evaluation.
+

@@ -35,14 +35,23 @@ async def run_research(context: dict) -> tuple[Assessment, list[ToolMessage]]:
     return result["structured_response"], [m for m in result["messages"] if isinstance(m, ToolMessage)]
 
 
-def read_tool_results(messages: list[ToolMessage]) -> tuple[set[tuple[str, str]], list[PublicCheck], list[str]]:
-    """Collect the evidence that was really retrieved, the public checks and any tool errors."""
+# The message ToolCallLimitMiddleware returns when it blocks a call.
+LIMIT_MESSAGE = "Tool call limit exceeded"
+
+
+def read_tool_results(messages: list[ToolMessage]) -> tuple[set[tuple[str, str]], list[PublicCheck], list[str], bool]:
+    """Collect the evidence really retrieved, the public checks, any tool errors and whether the limit was hit."""
     evidence: set[tuple[str, str]] = set()
     checks: list[PublicCheck] = []
     errors: list[str] = []
+    limit_reached = False
     for message in messages:
         if message.status == "error":
-            errors.append(f"{message.name}: {message.content}")
+            # A blocked extra search is expected at the limit. The report checks decide if evidence is missing.
+            if LIMIT_MESSAGE in str(message.content):
+                limit_reached = True
+            else:
+                errors.append(f"A {message.name} call failed: {message.content}")
             continue
         result = json.loads(message.content)
         for passage in result.get("passages", []):
@@ -62,7 +71,7 @@ def read_tool_results(messages: list[ToolMessage]) -> tuple[set[tuple[str, str]]
                     source_urls=[p["html_url"] for p in publications],
                 )
             )
-    return evidence, checks, errors
+    return evidence, checks, errors, limit_reached
 
 
 def find_problems(assessment: Assessment, targets: list[str], evidence: set[tuple[str, str]]) -> list[str]:

@@ -107,6 +107,7 @@ function showReport(report) {
     box.append(notice);
   }
   for (const paragraph of report.message.split("\n\n")) box.append(richText("p", paragraph));
+  for (const note of report.notes) box.append(make("p", { className: "meta", text: note }));
   if (!assessment) return box;
 
   for (const finding of assessment.findings) box.append(showFinding(finding, report.sources));
@@ -177,7 +178,9 @@ async function ask(question) {
     waiting.replaceWith(showReport(body.report));
     input.value = "";
   } catch (error) {
-    const message = error instanceof TypeError ? "AD Scout couldn’t be reached. Check your connection and try again." : error.message;
+    const message = error instanceof TypeError
+      ? "AD Scout couldn’t be reached. The server may be waking up, which takes about a minute. Please try again shortly."
+      : error.message;
     waiting.replaceWith(make("p", { className: "notice", text: message }));
     input.value = question;
   } finally {
@@ -199,6 +202,26 @@ function showEngines(records) {
       make("div", { className: "table-scroll", children: [make("table", { children: [make("thead", { children: [head] }), make("tbody", { children: rows })] })] }),
     );
   }
+}
+
+/** Wake the server when the page opens. Asking waits until it answers or a minute and a half passes. */
+async function wakeServer() {
+  const deadline = Date.now() + 90_000;
+  const banner = byId("waking");
+  const slow = setTimeout(() => { banner.hidden = false; }, 1500);
+  busy = send.disabled = true;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch("/api/health", { cache: "no-store", signal: AbortSignal.timeout(15_000) });
+      if (response.ok) break;
+    } catch {
+      // Still starting. Try again after a short pause.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+  }
+  clearTimeout(slow);
+  banner.hidden = true;
+  busy = send.disabled = false;
 }
 
 async function start() {
@@ -225,6 +248,7 @@ async function start() {
     location.reload();
   });
 
+  await wakeServer();
   const response = await fetch("/api/collection");
   if (!response.ok) return;
   const collection = await response.json();

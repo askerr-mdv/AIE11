@@ -68,6 +68,7 @@ button:disabled { opacity: 0.6; cursor: progress; }
 .examples { display: grid; gap: 8px; margin-bottom: 16px; }
 .examples button { background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 10px 14px; text-align: left; }
 .examples button:hover { border-color: var(--accent); }
+#waking { margin-top: 12px; }
 
 details { border-top: 1px solid var(--line); }
 summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
