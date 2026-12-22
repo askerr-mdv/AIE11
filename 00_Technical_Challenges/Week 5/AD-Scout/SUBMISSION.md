@@ -372,3 +372,15 @@ The evaluation set, [v1.1](baseline/v1.1/README.md), has **34 requests and 43 en
 - **How labels were made.** A rule checker encodes paragraph (c) of each directive and computes every expected label. Before using it, I confirmed it reproduces all 18 reviewed seed labels. I wrote the questions by hand. I chose this over DeepEval's Synthesizer because a generator can write plausible questions but can't guarantee an exact label for a specific engine record.
 - **How it was reviewed.** I reviewed every new label against the rule text. A check confirms all 350 cited paragraph and table references exist in the indexed directives. On December 22, 2026, I spot-checked five new cases as an engineer: AD-17, AD-20, AD-21, AD-26 and AD-27. All five labels were correct.
 
+### 5.2 Error analysis
+
+I ran all 34 requests through AD Scout and read **all 34 full traces** in LangSmith: tool calls, retrieved passages, findings, actions and citations. [Full notes for each failing trace](evaluation/error_analysis.md)
+
+Every research request got the right label for every directive, and every refusal and clarification behaved as expected. 17 traces still had problems, and all involve AD 2024-05-11, the powdered metal directive.
+
+| Failure type | Frequency | Why it happens |
+| --- | --- | --- |
+| **F1. Missing required action.** A required inspection or replacement limit is left out. | 3 of 7 requests where AD 2024-05-11 applies | The paragraph or table row stating it was never retrieved. |
+| **F2. Imprecise part-number citation.** The parent paragraph (c)(1) is cited instead of the subparagraph listing the part. | 15 of 18 AD 2024-05-11 findings | The agent cites the paragraph it reasons from, not the line that holds the part number. |
+| **F3. Too slow.** The request takes more than 20 seconds. | 14 of 34 requests | Crowded search results lead to more searches, an average of 5.4 compared with 2.2, and longer answers. |
+

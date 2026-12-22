@@ -203,6 +203,12 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 
 **Limit.** The runner calls the workflow directly, not the web page. So it doesn't test the page's habit of adding the selected engine to a question.
 
+### 30. Error analysis reads every trace
+
+**Decision.** I read all 34 traces from the first full run, not the minimum of 20. I compared each answer with its expected actions and evidence and grouped the problems into three failure types.
+
+**What I saw.** All labels were right, but 17 traces had problems, all on AD 2024-05-11. F1: 3 answers missed a required action because its paragraph or table row was never retrieved. F2: 15 of 18 findings cited the parent paragraph (c)(1) instead of the part-number subparagraph. F3: 14 requests took over 20 seconds. Table-row crowding drives F1 and F3, which matches the 78.8% retrieval baseline. See `evaluation/error_analysis.md`.
+
 ## Fixes from review
 
 ### 20. A public check must confirm what was asked
