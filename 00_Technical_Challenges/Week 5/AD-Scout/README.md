@@ -46,6 +46,7 @@ Open http://localhost:8000 and click an example question. Press Ctrl+C to stop.
 uv run python -m pytest -q                  # offline tests, no key needed
 uv run python -m agent_app "Does AD 2023-20-11 cover the rear hub on ENG-005 at 08:00?" "What about the 11:00 record?"
 uv run python -m evaluation.run_probes      # retrieval score, Evidence Recall@5
+uv run python -m evaluation.run_eval        # all 34 evaluation requests, about 15 minutes and $1
 ```
 
 To rebuild the search index after changing the passages, run `uv run python -m ingestion.build_corpus`, then `uv run python -m ingestion.build_index`. The second command makes a small paid call to OpenAI.

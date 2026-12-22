@@ -2,7 +2,7 @@
 
 This is my log of the choices I made while building AD Scout in Task 4: what I decided, why, and what I saw when I tested it. The planned design is in [architecture_decision.md](architecture_decision.md). This file records what happened when I built it.
 
-**Last updated:** December 21, 2026 · **Built so far:** steps 4.1 to 4.7
+**Last updated:** December 21, 2026 · **Built so far:** steps 4.1 to 4.8
 
 ## Where things stand
 
@@ -15,7 +15,7 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 | 4.5 Agent and memory | Done | 16 of 16 seed cases matched the expected finding in one full run |
 | 4.6 Web page and API | Done | The redesigned interface passed local checks at laptop and phone widths. |
 | 4.7 Deploy to Render | Done | Live at https://ad-scout.onrender.com. The new interface was tested locally. |
-| 4.8 Verify and document | In progress | AGENTS.md and the Task 4 write-up are drafted. The original phone test is recorded below. The trace link is in the submission. The new interface still needs a phone test on the live site. |
+| 4.8 Verify and document | Done | AGENTS.md, the Task 4 write-up and the trace link are in place. The new interface passed a phone test on the live site. |
 
 ## Step 4.2: Splitting the directives
 
@@ -182,6 +182,26 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 **Why.** An engineer can compare a finding with the installed part and cited FAA wording without losing the report. Prior answers stay visible in the tab until a refresh or reset. Opening an earlier answer leaves the current engine selection and agent memory alone. The workflow still determines applicability. The interface has no answer key or simulated findings.
 
 **Local checks.** All 35 offline tests passed. I checked the interface in a browser at 1366 × 880 and 390 × 844 using FastAPI, the workflow and offline substitutes for the model calls. I opened a cited paragraph, switched ENG-005 from 08:00 to 11:00, checked a refusal and an incomplete outside check, and reset the session. These checks cover presentation and request handling. They do not measure model accuracy or live service latency.
+
+## Task 5: Evaluation
+
+### 28. A rule checker labels the expanded test set
+
+**Decision.** I grew the test set from 16 to 34 requests (v1.1) with eight new synthetic engines. A rule checker in `evaluation/reference_rules.py` computes every label from paragraph (c) of each directive. I wrote the questions by hand.
+
+**Why.** Labels must be exact for each engine record. A question generator such as DeepEval's Synthesizer can't guarantee that. The checker first had to reproduce all 18 reviewed v1.0 labels, and it did.
+
+**What I saw.** v1.1 has 43 findings: 22 *Applies*, 13 *Does not apply* and 8 *Unresolved*. That meets the plan of at least 15 and 8. All 350 evidence references exist in the passages, and 39 tests pass. I spot-checked five new cases as an engineer on December 22, 2026, covering both window boundaries, the SI listing and the (c)(3) fallback. All five were correct.
+
+### 29. One runner records every evaluation request
+
+**Decision.** `evaluation/run_eval.py` sends each request through the same `ask()` function the web page uses. It runs one session at a time and keeps follow-ups in order. For each request it saves the full report, every tool call with its arguments and time, token counts, cost and the LangSmith trace ID. `ask()` gained optional arguments so the runner can attach this tracking. The app itself is unchanged.
+
+**Why.** Every Task 5 score needs the same raw material. Running one request at a time keeps the timing fair, because parallel requests would slow each other down. Cost uses OpenAI's published prices as of December 22, 2026: $2.00 per million input tokens, $0.10 cached and $10.00 output for GPT-6.2 Sol, and $0.02 per million for embeddings.
+
+**First full run, December 22, 2026.** All 29 research requests got the expected label for every directive, and all 5 refusals and clarifications behaved as expected. Average time was 18.3 seconds, P95 was 40.5 seconds against a 20-second target, and the average cost was $0.027 per request ($0.92 for all 34). Labels are only the first check. Step 5.3 reads the traces for citation, action and timing problems.
+
+**Limit.** The runner calls the workflow directly, not the web page. So it doesn't test the page's habit of adding the selected engine to a question.
 
 ## Fixes from review
 

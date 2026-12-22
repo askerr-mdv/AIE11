@@ -333,7 +333,7 @@ AD Scout is live at **https://ad-scout.onrender.com**. An engineer asks about on
 
 The app runs as one free Render web service. Before deploying, I tested it locally in a browser at laptop and phone screen sizes, including a follow-up question, a refusal and a Federal Register check. On the live site, a research question about ENG-002 returned the expected finding in 19.3 seconds, and a sign-off request was refused in 3.4 seconds.
 
-**Phone test.** On my phone, the live page displayed correctly and completed a full ENG-004 screen in 40.9 seconds. The first attempt failed while the free server was waking up, and that review was wrongly marked incomplete when it reached the search limit. I fixed both, as decisions 25 and 26 in the build log describe.
+**Phone test.** On my phone, the live page displayed correctly and completed a full ENG-004 screen in 40.9 seconds. The first attempt failed while the free server was waking up, and that review was wrongly marked incomplete when it reached the search limit. I fixed both, as decisions 25 and 26 in the build log describe. After redesigning the interface, I repeated the phone test on the live site, and it passed. [This trace](https://smith.langchain.com/public/88855232-3c60-46d0-acb7-7107938be519/r/01a29c0f-79a0-7715-8ec9-019b61eebc32) is the clamp question I asked from my phone: AD 2025-26-04 applies to ENG-002, answered in 16.6 seconds.
 
 A free Render service sleeps after 15 minutes without visitors and takes about a minute to wake. A restart also clears session memory.
 
@@ -360,4 +360,15 @@ This trace is the first question in a session and took 47.9 seconds. It shows ea
 ### 4.5 Results so far
 
 In a development run of all 16 seed requests, every finding, engine record and refusal matched the answer key. This doesn't yet count as an evaluation. I haven't scored the citations or whether each answer lists every required action, and I adjusted the time limit and request instructions after seeing early results on these same cases. Response times ranged from 1.4 to 48.6 seconds, so the 20-second target is not met. Retrieval scored 78.8% Evidence Recall@5 against a 95% target. Task 5 covers the full evaluation.
+
+## Task 5: Evaluate
+
+### 5.1 Test dataset
+
+The evaluation set, [v1.1](baseline/v1.1/README.md), has **34 requests and 43 engine–directive findings**: 22 *Applies*, 13 *Does not apply* and 8 *Unresolved*, plus 5 requests that should be refused or need a clarifying question.
+
+- **Seed set.** The 16 Task 1 requests are unchanged.
+- **Synthetic additions.** I added 18 requests on eight new fictional engines. Each engine tests one edge of the rules: a powder date on each boundary of the affected window, a model listed in one directive but not another, a missing serial, an unchecked table check, an SI listing that excludes a part and the (c)(3) fallback. Three requests test memory across a session, and three test refusal or clarification.
+- **How labels were made.** A rule checker encodes paragraph (c) of each directive and computes every expected label. Before using it, I confirmed it reproduces all 18 reviewed seed labels. I wrote the questions by hand. I chose this over DeepEval's Synthesizer because a generator can write plausible questions but can't guarantee an exact label for a specific engine record.
+- **How it was reviewed.** I reviewed every new label against the rule text. A check confirms all 350 cited paragraph and table references exist in the indexed directives. On December 22, 2026, I spot-checked five new cases as an engineer: AD-17, AD-20, AD-21, AD-26 and AD-27. All five labels were correct.
 

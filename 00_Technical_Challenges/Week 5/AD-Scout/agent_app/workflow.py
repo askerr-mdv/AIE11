@@ -9,6 +9,7 @@ import asyncio
 import json
 import re
 import time
+import uuid
 from typing import TypedDict
 
 from langgraph.checkpoint.memory import InMemorySaver
@@ -196,10 +197,19 @@ def build_workflow():
 WORKFLOW = build_workflow()
 
 
-async def ask(question: str, session_id: str) -> Report:
-    """Answer one question. Always return a report, even if a service fails or time runs out."""
+async def ask(question: str, session_id: str, *, callbacks: list | None = None, metadata: dict | None = None,
+              run_id: uuid.UUID | None = None) -> Report:
+    """Answer one question. Always return a report, even if a service fails or time runs out.
+
+    The evaluation runner passes callbacks, metadata and a run ID to measure and find each trace.
+    """
     started = time.monotonic()
-    config = {"configurable": {"thread_id": session_id}, "metadata": {"session_id": session_id}}
+    config = {
+        "configurable": {"thread_id": session_id},
+        "metadata": {"session_id": session_id, **(metadata or {})},
+        "callbacks": callbacks or [],
+        "run_id": run_id,
+    }
     try:
         async with asyncio.timeout(TIMEOUT_SECONDS):
             state = await WORKFLOW.ainvoke({"question": question, "report": None}, config)

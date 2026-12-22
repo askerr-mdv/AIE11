@@ -9,19 +9,21 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 from agent_app.config import PASSAGES_PATH, PROJECT_ROOT
 
 ANSWER_KEY = PROJECT_ROOT / "baseline" / "v1.0" / "eval_seed.jsonl"
+CURRENT_SET = PROJECT_ROOT / "baseline" / "v1.1" / "eval_set.jsonl"
 
 
-def main() -> int:
+def main(answer_key: Path = CURRENT_SET) -> int:
     passages = json.loads(PASSAGES_PATH.read_text(encoding="utf-8"))["passages"]
     available = {(p["ad_id"], evidence_id) for p in passages for evidence_id in p["evidence_ids"]}
 
     checked = 0
     missing: list[str] = []
-    for line in ANSWER_KEY.read_text(encoding="utf-8").splitlines():
+    for line in answer_key.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         case = json.loads(line)
@@ -33,7 +35,7 @@ def main() -> int:
                 if (ad_id, evidence_id) not in available:
                     missing.append(f"{case['case_id']}: AD {ad_id} {evidence_id}")
 
-    print(f"{checked - len(missing)} of {checked} evidence references found in the passages")
+    print(f"{answer_key.parent.name}: {checked - len(missing)} of {checked} evidence references found in the passages")
     for entry in missing:
         print("  missing", entry)
     return 1 if missing else 0

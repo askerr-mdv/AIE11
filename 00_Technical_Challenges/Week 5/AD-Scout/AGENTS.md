@@ -50,6 +50,7 @@ uv run uvicorn agent_app.api:app --reload         # web page at http://localhost
 uv run python -m agent_app "question" "follow-up" # ask from the terminal, one session
 uv run python -m evaluation.check_evidence        # passages cover the answer key
 uv run python -m evaluation.run_probes            # retrieval score, paid embedding calls
+uv run python -m evaluation.run_eval              # run the evaluation set, paid; results in evaluation/results/
 ```
 
 ## Conventions
