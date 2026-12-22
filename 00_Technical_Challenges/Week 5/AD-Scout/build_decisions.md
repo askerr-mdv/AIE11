@@ -13,9 +13,9 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 | 4.3 Search index | Done | Evidence Recall@5 is 78.8%. The target is 95%. |
 | 4.4 Research tools | Done | All three tools work, including the live Federal Register check |
 | 4.5 Agent and memory | Done | 16 of 16 seed cases matched the expected finding in one full run |
-| 4.6 Web page and API | Done | Works in a browser at laptop and phone size. Not yet tried on a real phone. |
-| 4.7 Deploy to Render | Done | Live at https://ad-scout.onrender.com |
-| 4.8 Verify and document | In progress | AGENTS.md and the Task 4 write-up are drafted. The phone test and trace link are still needed. |
+| 4.6 Web page and API | Done | The redesigned interface passed local checks at laptop and phone widths. |
+| 4.7 Deploy to Render | Done | Live at https://ad-scout.onrender.com. The new interface was tested locally. |
+| 4.8 Verify and document | In progress | AGENTS.md and the Task 4 write-up are drafted. The original phone test is recorded below. The trace link is in the submission. The new interface still needs a phone test on the live site. |
 
 ## Step 4.2: Splitting the directives
 
@@ -172,6 +172,16 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 **Decision.** A blocked extra search now adds a plain note: "AD Scout reached its search limit for this question. The findings use the evidence it had already found." The review is marked incomplete only if a real check fails: a missing finding, a citation that wasn't retrieved, a missing action or an unconfirmed public check. Other tool errors still count as problems.
 
 **What I saw.** Two new tests cover both cases. A blocked search with complete findings is marked complete with the note. A blocked search with a missing finding is still marked incomplete. All 33 tests pass. In the browser, the banner appeared while the server was made to fail twice, then cleared.
+
+## Research workspace
+
+### 27. Keep the record and the evidence accessible throughout the session
+
+**Decision.** The engine picker, record viewer and directive list stay available after a question. The collection endpoint returns the synthetic engine serial number, each current directive’s applicability paragraph and a separate list of historical rules. The page sends the selected engine and record time with the question when needed. A question that names a different engine or time can switch records. The report shows the configuration the workflow actually used.
+
+**Why.** An engineer can compare a finding with the installed part and cited FAA wording without losing the report. Prior answers stay visible in the tab until a refresh or reset. Opening an earlier answer leaves the current engine selection and agent memory alone. The workflow still determines applicability. The interface has no answer key or simulated findings.
+
+**Local checks.** All 35 offline tests passed. I checked the interface in a browser at 1366 × 880 and 390 × 844 using FastAPI, the workflow and offline substitutes for the model calls. I opened a cited paragraph, switched ENG-005 from 08:00 to 11:00, checked a refusal and an incomplete outside check, and reset the session. These checks cover presentation and request handling. They do not measure model accuracy or live service latency.
 
 ## Fixes from review
 

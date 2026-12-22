@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field
 
 from agent_app import workflow
 from agent_app.config import FRONTEND_DIR, MAX_QUESTION_CHARACTERS, MAX_QUESTIONS_PER_HOUR, MAX_SESSIONS
-from agent_app.records import all_engine_records, current_directives
+from agent_app.records import all_directives, all_engine_records, current_directives, published_wording
 from agent_app.schemas import Report
 from agent_app.tools import ASSESSMENT_DATE, get_index
 
@@ -95,15 +95,23 @@ async def ask_question(body: Question) -> Answer:
 @app.get("/api/collection")
 def collection() -> dict:
     """What the demo covers: the directives and the synthetic engine records."""
+    record_fields = ("configuration_id", "engine_id", "engine_serial_number", "model", "recorded_at", "components")
     return {
         "assessment_date": ASSESSMENT_DATE,
         "directives": [
-            {key: d[key] for key in ("ad_id", "topic", "effective_date", "source_url")}
+            {
+                **{key: d[key] for key in ("ad_id", "topic", "effective_date", "source_url")},
+                "applicability": published_wording(d["ad_id"], "(c)"),
+            }
             for d in current_directives(ASSESSMENT_DATE)
         ],
+        "history": [
+            {key: d[key] for key in ("ad_id", "superseded_by", "superseded_on", "source_url")}
+            for d in all_directives()
+            if d["superseded_on"] and d["superseded_on"] <= ASSESSMENT_DATE
+        ],
         "engine_records": [
-            {key: r[key] for key in ("configuration_id", "engine_id", "model", "recorded_at", "components")}
-            for r in all_engine_records()
+            {key: record[key] for key in record_fields} for record in all_engine_records()
         ],
     }
 

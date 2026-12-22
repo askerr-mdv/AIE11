@@ -66,3 +66,22 @@ def test_citation_wording_is_exact():
     assert "Group 2" not in row and "Engine group: 2; Part name: HPC IBR-7" in row
     assert len(published_wording("2024-05-11", "(c)(1)")["wording"].split("\n")) == 6
     assert published_wording("2024-05-11", "(z)") is None
+
+
+def test_collection_keeps_history_separate_from_research_targets(client):
+    collection = client.get("/api/collection").json()
+    current = {rule["ad_id"]: rule for rule in collection["directives"]}
+    history = {rule["ad_id"]: rule for rule in collection["history"]}
+    assert len(current) == 3 and len(history) == 2
+    assert not current.keys() & history.keys()
+    assert history["2023-16-07"]["superseded_by"] == "2024-05-11"
+    for ad_id, rule in current.items():
+        assert rule["applicability"] == published_wording(ad_id, "(c)")
+        assert rule["applicability"]["wording"]
+
+
+def test_engine_picker_gets_both_record_times(client):
+    records = client.get("/api/collection").json()["engine_records"]
+    times = {r["configuration_id"]: r["recorded_at"][11:16] for r in records if r["engine_id"] == "ENG-005"}
+    assert times == {"ENG-005-v1": "08:00", "ENG-005-v2": "11:00"}
+    assert all(r["engine_serial_number"].startswith("SYN-") for r in records)

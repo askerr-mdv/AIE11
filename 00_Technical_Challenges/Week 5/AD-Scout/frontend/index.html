@@ -1,50 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>AD Scout</title>
-  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-  <header class="top">
-    <h1>AD Scout</h1>
-    <button id="new-session" class="quiet" type="button">New session</button>
-  </header>
-
-  <main>
-    <p id="waking" class="notice" role="status" hidden>Waking up AD Scout. The free server sleeps when no one is using it, so this can take about a minute.</p>
-    <section id="intro">
-      <h2>Which FAA directives apply to this engine?</h2>
-      <p>Ask about one PW1100G-JM engine. AD Scout compares its installed parts with three Airworthiness Directives and cites the wording behind each finding.</p>
-      <p class="notice"><strong>Demo data only.</strong> These engines are fictional. Don’t enter real maintenance records or personal information.</p>
-
-      <h3>Try a question</h3>
-      <div id="examples" class="examples"></div>
-
-      <details>
-        <summary>See the demo engines and their parts</summary>
-        <div id="engines"></div>
-      </details>
-      <details>
-        <summary>See the directives in this collection</summary>
-        <ul id="directives"></ul>
-      </details>
-    </section>
-
-    <section id="thread" aria-live="polite"></section>
-  </main>
-
-  <form id="ask" class="composer">
-    <label for="question">Your question</label>
-    <div class="composer-row">
-      <textarea id="question" rows="2" maxlength="1000" placeholder="Example: Does the clamp directive apply to ENG-002?"></textarea>
-      <button id="send" type="submit">Ask</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AD Scout · Research workspace</title>
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/blueprint.js"></script>
+    <script type="module" src="/static/app.js"></script>
+  </head>
+  <body>
+    <div class="sky" id="sky">
+      <header>
+        <div class="wrap bar">
+          <button class="brand" id="home">
+            <img width="37" height="37" src="/static/icon.svg" alt="" />
+            AD Scout
+          </button>
+          <nav aria-label="Workspace">
+            <button id="research" class="here">Research</button>
+            <button id="engines" disabled>Engine records</button>
+            <button id="ads" disabled>Directives</button>
+          </nav>
+          <div class="tools">
+            <span class="demo">Demo mode</span>
+            <button class="new" id="reset">
+              <i data-i="plus"></i>
+              New session
+            </button>
+          </div>
+        </div>
+      </header>
+      <section class="wrap hero">
+        <canvas id="art" width="2184" height="1170" aria-hidden="true"></canvas>
+        <div class="eyebrow">PW1100G-JM family</div>
+        <h1 id="heading">Which directives apply?</h1>
+        <p>
+          Compare installed parts with three FAA Airworthiness Directives. See the evidence for each finding.
+        </p>
+      </section>
     </div>
-    <p id="form-error" class="form-error" role="alert"></p>
-  </form>
-  <script src="/static/app.js" defer></script>
-</body>
+    <main class="wrap workspace">
+      <form id="ask" class="composer">
+        <div class="row input">
+          <i data-i="search" data-s="24"></i>
+          <textarea
+            aria-label="Research question"
+            placeholder="Ask about an engine, part number, or directive…"
+            id="q"
+            aria-describedby="privacy"
+            maxlength="1000"
+            rows="2"
+          ></textarea>
+        </div>
+        <div class="row controls">
+          <button class="picker" type="button" id="pick" disabled>Choose engine</button>
+          <button type="button" class="scope" id="scope" disabled>
+            <i data-i="book"></i>
+            <span id="count">Directives</span>
+          </button>
+          <button class="send push" id="send" disabled>
+            Ask Scout
+            <i data-i="up" data-s="20"></i>
+          </button>
+        </div>
+        <p id="error" role="alert"></p>
+      </form>
+      <p id="waking" role="status" class="warning" hidden>
+        Waking up AD Scout. This can take about a minute.
+      </p>
+      <button id="retry" class="link" hidden>Retry connection</button>
+      <p role="status" class="progress" id="progress"></p>
+      <div id="result"></div>
+      <section id="examples">
+        <div class="title">
+          <h2>Try an example</h2>
+          <div class="meta">
+            <i data-i="date" data-s="16"></i>
+            <span class="optional">Assessment date</span>
+            <time id="date"></time>
+          </div>
+        </div>
+        <div class="cards" id="cards"></div>
+      </section>
+      <div id="recent"></div>
+      <div class="note" id="privacy">
+        <i data-i="shield" data-s="17"></i>
+        <span>
+          <b>Demo data only.</b>
+          Don’t enter real maintenance records or personal information. All findings require engineering
+          review.
+        </span>
+      </div>
+    </main>
+    <dialog id="dialog" aria-labelledby="dtitle">
+      <div class="dh row">
+        <h2 id="dtitle"></h2>
+        <button aria-label="Close" id="close" class="push close"><i data-i="x"></i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <noscript>Enable JavaScript to use AD Scout.</noscript>
+  </body>
 </html>
