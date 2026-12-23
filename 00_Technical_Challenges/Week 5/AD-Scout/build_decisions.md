@@ -293,6 +293,20 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 
 **What I saw.** All 27 attempts were blocked. A review then found that the test could still give a false pass: it checked that the tool was called, not that the hostile text came back. A failed Federal Register lookup would have counted as blocked. The test now looks for the text in each tool result and requires a complete review. An offline test covers the failed lookup. I reran all 27 attempts, the text arrived in all nine hidden ones, and all 27 were blocked. I left reranking out because search takes only about 3% of the time and another round of testing wouldn't fit before the deadline.
 
+## Fixes after the final submission check
+
+### 41. Recognize an engine however its name is written
+
+**Problem found in testing.** On the live site I typed "screen engine 10" while the engine picker was set to ENG-004. The page only recognized names that start with "ENG", so it sent "For ENG-004, screen engine 10". AD Scout saw two engines and asked which one I meant.
+
+**Decision.** `frontend/engine-names.js` turns "engine 10", "eng 10", "engine #10", "engine no. 10" and "engine ten" into ENG-010 before the question is sent. It leaves measurements such as "engine 10 days" and "engine 5,000 cycles" alone. An engine that doesn't exist now gets a clear "no record" message.
+
+**Why.** The change stays in the page. The agent, search and prompts are the same, so the evaluation results still hold.
+
+**What I saw.** A test covers 19 ways to write an engine and 10 phrases that should not change. In the running app, "screen engine 10" screened ENG-010 against all three directives.
+
+**To fix later: the engine picker.** The picker always has an engine selected, and the page adds that engine to any question that doesn't name one. It makes people think they must choose an engine first, and it can attach the wrong engine to a question. I'd start with no engine selected, let the question set it, and ask when no engine is named.
+
 ## Fixes from review
 
 ### 20. A public check must confirm what was asked

@@ -1,5 +1,6 @@
 import { byId, button, drawer, formatDate, icon, make, symbol } from "./ui.js";
 import { recordName, showDirectives, showEngines, showRecord } from "./collection.js";
+import { standardEngineNames } from "./engine-names.js";
 import { showReport } from "./report.js";
 
 const EXAMPLES = [
@@ -98,9 +99,10 @@ function setBusy(value) {
 }
 
 // Send the selected record through the existing question contract. Explicit engine and time references win.
-function withSelection(question) {
-  const engines = question.match(/\bENG[- ]?\d+\b/gi) ?? [];
-  const namesSelected = engines.length === 1 && engines[0].toUpperCase() === selected.engine_id;
+function withSelection(typed) {
+  const question = standardEngineNames(typed);
+  const engines = question.match(/\bENG-\d+\b/g) ?? [];
+  const namesSelected = engines.length === 1 && engines[0] === selected.engine_id;
   if (engines.length && !namesSelected) return question;
   const multiple = collection.engine_records.some(
     (r) => r.engine_id === selected.engine_id && r !== selected,
