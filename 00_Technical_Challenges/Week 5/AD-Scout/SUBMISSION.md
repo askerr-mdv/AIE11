@@ -358,6 +358,14 @@ This trace is the first question in a session and took 47.9 seconds. It shows ea
 - **Finding.** All three directives come back as *Applies*, which matches the answer key for this case.
 - **Memory.** The run saves the session: engine ENG-004, the three directives and a one-line summary of the answer. The next question in the same session reads this, which is how a follow-up such as "and what about ENG-003?" keeps the directives.
 
+**Retrieval and tool calls.** This view of the same trace shows `get_engine_configuration`, the model calls and the first `search_directives` call. On the right are the agent's query and the FAA paragraphs it returned.
+
+![LangSmith trace showing the search_directives call, its query and the FAA paragraphs returned](images/trace-retrieval.jpg)
+
+**Memory.** This is a follow-up in a later session on the live site. LangSmith groups both questions into one thread because they share a session. Turn 1 screened ENG-013. Turn 2 asked about ENG-010, so the workflow loaded that engine's own record and saved it with AD 2024-05-11 as the session's active engine and directive.
+
+![LangSmith thread with two turns in one session, showing the engine and directive saved after the second question](images/trace-memory.png)
+
 ### 4.4 An agent-ready repository
 
 - **[README.md](README.md)** gets a new user from cloning to a working page in a few commands. The search index is already built.
