@@ -319,6 +319,14 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 
 **Decision.** I corrected the diagram and table in `SUBMISSION.md` and `architecture_decision.md`. The evaluation runs a local copy of the workflow on my computer and records its own results. Public lookups use the AD number, then read the official text on GovInfo. Search combines Qdrant with exact-word search in Python. No technology choice or alternative changed.
 
+### 44. Update the 2.4 diagram to match the final build
+
+**Problem found in review.** The 2.4 diagram in the submission said Python checks the engine version in the finished report. I never built that check. The diagram also left out the key wording lookup and the powder date comparison from Task 6, and it listed the wrong items as saved. Section 6.2 said the Task 2 diagrams showed my original design, but 2.5 already showed the final version.
+
+**Decision.** I corrected the 2.4 diagram and the text below it, the memory paragraph in 2.3 and the sentences that introduce the diagrams. This replaces the part of decision 42 that kept the Task 2 diagrams as planned. The original sequence is still in `architecture_decision.md`.
+
+**Why.** A reader should be able to compare 2.4, 2.5 and 6.2 and see the same application. The app itself didn't change.
+
 ## Fixes from review
 
 ### 20. A public check must confirm what was asked

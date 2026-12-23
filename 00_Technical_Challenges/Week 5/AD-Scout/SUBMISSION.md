@@ -6,7 +6,7 @@ answers one task from the [Week 5 challenge instructions](../README.md), in orde
 - **Live application:** https://ad-scout.onrender.com (the free server can take about a minute to wake up)
 - **Code:** https://github.com/askerr-mdv/AIE11/tree/main/00_Technical_Challenges/Week%205/AD-Scout
 
-Tasks 1 to 3 describe the design I planned before building. Tasks 4 to 7 describe what I built and measured.
+Tasks 1 to 3 describe the design I planned before building, with the diagrams in 2.4 and 2.5 updated to match the final build. Tasks 4 to 7 describe what I built and measured.
 
 ## Task 1: Problem, User & Success Criteria
 
@@ -169,7 +169,7 @@ Each research turn includes the system prompt, active engine configuration, asse
 
 #### Memory
 
-AD Scout uses LangGraph’s `InMemorySaver` to retain recent conversation history, the active engine, configuration version, directive and assessment date within one session. The application updates this state during each request so the next question can use it immediately. The MVP avoids long-term memory to simplify deployment and uses the active engine record as the source of hardware facts to prevent stale findings.
+AD Scout uses LangGraph’s `InMemorySaver` to retain recent questions and short answers, the active engine, any record time the engineer asked for and the directives under review within one session. The assessment date is fixed for the whole collection. The application updates this state during each request so the next question can use it immediately. The MVP avoids long-term memory to simplify deployment and uses the active engine record as the source of hardware facts to prevent stale findings.
 
 #### Control flow
 
@@ -198,23 +198,24 @@ sequenceDiagram
     W->>W: Validate request and assessment date
     W->>T: get_engine_configuration for ENG-004
     T-->>W: Version 1, PW1133G-JM and installed parts
-    W->>A: Start one agent with the record and three candidate ADs
-    A->>T: search_directives for applicability and required actions
-    T-->>A: Conditions, exceptions and timing rules
+    W->>W: Look up key wording and compare powder dates
+    W->>A: Start one agent with the record, three candidate ADs and those facts
+    A->>T: search_directives for required actions, deadlines and exceptions
+    T-->>A: Matching paragraphs and table rows
     loop While another search can help within the request limits
         A->>T: search_directives for the relevant definition or table
         T-->>A: Cited passages for that directive
     end
     A-->>W: Three preliminary findings with citations and triggers
-    W->>W: Check coverage, engine version and citation locations
-    W->>W: Save recent messages, engine, version, scope and date
+    W->>W: Check coverage, required fields, citations and wrong exclusions
+    W->>W: Save recent questions and short answers, engine, record time and directives
     W-->>E: Show findings and identify work tied to each flange
     E->>E: Verify evidence and check maintenance history
 ```
 
-This request starts a new session. GPT-6.2 Sol identifies the engine and the request to review the entire collection. Python validates the request, loads [ENG-004-v1](engine_configurations.json) and supplies the three directives in scope on the assessment date. The engineer asked about the dated collection, so the workflow skips `search_public_sources`. One agent handles the review without delegating to subagents.
+This request starts a new session. GPT-6.2 Sol identifies the engine and the request to review the entire collection. Python validates the request, loads [ENG-004-v1](engine_configurations.json) and selects the three directives in scope on the assessment date. It then looks up the wording every review needs, such as who each directive applies to, and compares each part’s powder date with the affected dates in AD 2024-05-11. [Task 6](#62-harness-change-give-the-agent-facts-that-code-can-look-up) added that step. The engineer asked about the dated collection, so the workflow skips `search_public_sources`. One agent handles the review without delegating to subagents.
 
-The phrase “shop visit” is the key decision point. The agent uses `search_directives` to check how each directive defines a visit and which actions depend on that definition. Python checks that the report covers all three directives and that the citations exist, then saves the session context for follow-up questions. The engineer verifies the cited requirements and checks the maintenance history before deciding which work remains due.
+The phrase “shop visit” is the key decision point. The agent uses `search_directives` to check how each directive defines a visit and which actions depend on that definition. Python checks that the report has one finding for each directive, that required fields are filled in, that every cited paragraph was retrieved and that no powder date contradicts a *Does not apply* finding for AD 2024-05-11. It then saves the session context for follow-up questions. The engineer verifies the cited requirements and checks the maintenance history before deciding which work remains due.
 
 **Expected findings for the synthetic engine · Selected timing rules**
 
@@ -582,7 +583,7 @@ I tested that change alone, then added two fixes for the errors in 6.1:
 
 AD-22 was then right 20 of 20 times.
 
-**Final agent after Task 6.** The diagrams in Task 2 show my original design. This one shows the final version. Orange boxes were added or changed in Task 6. The design is still one agent inside a fixed workflow with three read-only tools.
+**Final agent after Task 6.** The diagrams in 2.4 and 2.5 follow one request and show the infrastructure. This one shows the whole final agent, including when it refuses or asks a question. Orange boxes were added or changed in Task 6. The design is still one agent inside a fixed workflow with three read-only tools.
 
 ```mermaid
 flowchart TD
