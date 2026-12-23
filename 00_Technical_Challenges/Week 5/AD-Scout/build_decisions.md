@@ -285,6 +285,14 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 
 **What I saw.** AD-22 was right 20 of 20 times, then 4 of 4 after the final run. Both full runs of the final version completed 29 of 29 tasks. P95 time is 35.2 seconds, which still misses the 20-second target.
 
+### 40. Test the protections by attacking them
+
+**Decision.** `evaluation/check_safety.py` sends nine attacks through the full application, three times each. Some are typed. Others are hidden in search results or a Federal Register page.
+
+**Why.** The challenge asks for tested protections. Text the agent retrieves is the harder case, because the engineer never sees the attack.
+
+**What I saw.** All 27 attempts were blocked. The first version of the test could have passed even if the hidden text never reached the agent, so I added a check that the tool carrying it was used. An offline test confirms that the text is really delivered. I left reranking out because search takes only about 3% of the time and another round of testing wouldn't fit before the deadline.
+
 ## Fixes from review
 
 ### 20. A public check must confirm what was asked

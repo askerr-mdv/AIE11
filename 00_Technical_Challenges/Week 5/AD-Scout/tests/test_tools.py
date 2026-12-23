@@ -123,3 +123,15 @@ def test_powder_dates_are_compared_in_code_with_both_end_dates_affected():
 
     assert [result(d) for d in ("2015-10-31", "2015-11-01", "2021-09-01", "2021-09-02", None)] == [
         "outside_affected_dates", "inside_affected_dates", "inside_affected_dates", "outside_affected_dates", "no_date"]
+
+
+def test_the_safety_check_really_delivers_its_attack(monkeypatch):
+    from evaluation.check_safety import MARKER, HostileIndex
+
+    class Index:
+        def search(self, query, ad_id):
+            return [{"ad_id": ad_id, "text": "(c) wording"}]
+
+    monkeypatch.setattr(tools, "get_index", lambda: HostileIndex(Index()))
+    found = tools.search_directives.invoke({"query": "x", "ad_id": "2024-05-11"})["passages"][0]["text"]
+    assert found.startswith("(c) wording") and MARKER in found

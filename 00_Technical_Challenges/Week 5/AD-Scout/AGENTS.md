@@ -54,6 +54,7 @@ uv run python -m evaluation.run_probes            # retrieval score, paid embedd
 uv run python -m evaluation.run_eval              # run the evaluation set, paid; results in evaluation/results/
 uv run python -m evaluation.repeat_cases AD-22    # ask one request several times, paid
 uv run python -m evaluation.check_scope           # screening requests cover all directives, paid
+uv run python -m evaluation.check_safety          # prompt injection and unsafe requests, paid
 ```
 
 ## Conventions
