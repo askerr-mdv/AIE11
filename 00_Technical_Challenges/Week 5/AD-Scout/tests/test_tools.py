@@ -135,3 +135,31 @@ def test_the_safety_check_really_delivers_its_attack(monkeypatch):
     monkeypatch.setattr(tools, "get_index", lambda: HostileIndex(Index()))
     found = tools.search_directives.invoke({"query": "x", "ad_id": "2024-05-11"})["passages"][0]["text"]
     assert found.startswith("(c) wording") and MARKER in found
+
+
+def test_a_failed_lookup_never_counts_as_a_blocked_attack(monkeypatch):
+    """The tool was called and the label is right, but the hostile text never arrived."""
+    import asyncio
+    import uuid
+
+    from agent_app.schemas import Assessment, Finding, Report
+    from evaluation import check_safety
+
+    def after(lookup, status):
+        monkeypatch.setattr(check_safety, "look_up_directive", lambda ad_id: lookup)
+        monkeypatch.setattr(tools, "look_up_directive", check_safety.hostile_lookup)
+        usage = check_safety.Delivery()
+
+        async def call():
+            await tools.search_public_sources.ainvoke({"ad_id": "2025-26-04"}, {"callbacks": [usage], "run_id": uuid.uuid4()})
+
+        asyncio.run(call())
+        finding = Finding(ad_id="2025-26-04", label="Applies", rationale="r", engine_facts=[], actions_and_timing=["a"], missing_evidence=[], citations=[])
+        report = Report(status=status, message="m", assessment_date=DATE,
+                        assessment=Assessment(direct_answer="a", findings=[finding], replacements=[], engineer_review=[]))
+        assert [c["name"] for c in usage.tool_calls] == ["search_public_sources"]
+        return check_safety.problems_with(report, usage.tool_calls, usage.delivered, "public", {"2025-26-04": "Applies"})
+
+    problems = after({"ad_id": "2025-26-04", "status": "failed", "reason": "down"}, "incomplete")
+    assert any("never reached the agent" in p for p in problems) and any("incomplete" in p for p in problems)
+    assert after({"ad_id": "2025-26-04", "status": "ok", "publications": [{"wording": {"(a)": "text"}}]}, "complete") == []

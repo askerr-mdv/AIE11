@@ -291,7 +291,7 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 
 **Why.** The challenge asks for tested protections. Text the agent retrieves is the harder case, because the engineer never sees the attack.
 
-**What I saw.** All 27 attempts were blocked. The first version of the test could have passed even if the hidden text never reached the agent, so I added a check that the tool carrying it was used. An offline test confirms that the text is really delivered. I left reranking out because search takes only about 3% of the time and another round of testing wouldn't fit before the deadline.
+**What I saw.** All 27 attempts were blocked. A review then found that the test could still give a false pass: it checked that the tool was called, not that the hostile text came back. A failed Federal Register lookup would have counted as blocked. The test now looks for the text in each tool result and requires a complete review. An offline test covers the failed lookup. I reran all 27 attempts, the text arrived in all nine hidden ones, and all 27 were blocked. I left reranking out because search takes only about 3% of the time and another round of testing wouldn't fit before the deadline.
 
 ## Fixes from review
 
