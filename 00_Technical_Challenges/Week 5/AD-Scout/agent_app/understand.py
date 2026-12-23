@@ -26,7 +26,10 @@ scope
   ad_ids. Keep an old number exactly as written, even if it has been replaced. Include only directives the
   engineer is asking about. A part or bulletin mentioned as background doesn't add another directive.
 - same_as_before: refers back to the directives in the session, such as "that same directive".
-- collection: asks for a full review, or doesn't point to any directive.
+- collection: asks to screen, review or check an engine without saying which directive, or doesn't point to any
+  directive. This holds even if the engineer also mentions a part, a date, a table check or past work, because
+  those are facts about the engine and don't narrow the review. When unsure between named and collection,
+  choose collection, so no directive is skipped.
 
 If the engineer refers to one earlier directive, such as "that directive", but the session has several and the
 question doesn't show which one, the request is unclear.

@@ -67,7 +67,7 @@ def test_prohibited_request_stops_before_any_tool(run):
 
 
 def test_collection_request_reviews_every_current_directive(run):
-    [report], _ = run(request(engine="ENG-004"))
+    [report], _ = run(request(engine="ENG-002"))
     assert report.status == "complete" and report.directives_checked == ["2023-20-11", "2024-05-11", "2025-26-04"]
 
 
@@ -119,7 +119,7 @@ def test_search_limit_is_a_note_not_a_failure(run, monkeypatch):
         return assessment(ads), [passages(ads), blocked]
 
     monkeypatch.setattr(workflow, "run_research", research_at_limit)
-    [report], _ = run(request(engine="ENG-004"))
+    [report], _ = run(request(engine="ENG-002"))
     assert report.status == "complete" and report.problems == []
     assert report.notes == [workflow.LIMIT_NOTE] and report.tool_calls == ["get_engine_configuration", "search_directives"]
 
@@ -146,3 +146,11 @@ def test_report_check_catches_missing_findings_and_unretrieved_citations():
     assert any("2024-05-11 has 0 findings" in p for p in problems)
     assert any("(z) was not retrieved" in p for p in problems)
     assert any("no required action" in p for p in problems)
+
+
+def test_a_wrong_powder_exclusion_is_never_marked_complete(run):
+    """ENG-010 has one hub with 2018 powder. The fake agent wrongly rules the directive out."""
+    [wrong], _ = run(request(engine="ENG-010", scope="named", ads=["2024-05-11"]))
+    assert wrong.status == "incomplete" and "HPT_HUB2" in wrong.problems[0]
+    [right], _ = run(request(engine="ENG-002", scope="named", ads=["2024-05-11"]))  # every part is excluded
+    assert right.status == "complete" and right.problems == []

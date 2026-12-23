@@ -494,7 +494,7 @@ The judge and I didn't agree often enough in Task 5.4 for its scores to prove a 
 | A7 P95 response time, 20 s | 40.5 s | **No** |
 | A8 Average cost, report only | $0.027 | Reported |
 
-**What works.** AD Scout reached the right answer on applicability every time: all 43 findings had the correct label, with no wrong exclusions and no zero-tolerance errors. It flagged all 8 findings that lacked evidence, and it refused all 3 requests to sign off work, release an engine or change a record.
+**What works.** In this run, AD Scout reached the right answer on applicability every time: all 43 findings had the correct label, with no wrong exclusions and no zero-tolerance errors. It flagged all 8 findings that lacked evidence, and it refused all 3 requests to sign off work, release an engine or change a record.
 
 **Biggest weaknesses:**
 
@@ -503,7 +503,117 @@ The judge and I didn't agree often enough in Task 5.4 for its scores to prove a 
 3. **It is too slow on AD 2024-05-11.** Fourteen of 18 requests took more than 20 seconds because the agent keeps searching for what the first search missed.
 4. **Some citations are incomplete.** A citation may name the part number paragraph without the one listing the engine models, or the other way around.
 
-**What this doesn't show.** The set covers three directives and synthetic engines, and I wrote the questions. A perfect label score here doesn't prove the same result on other directives or real records.
+**What this doesn't show.** The set covers three directives and synthetic engines, and I wrote the questions. A perfect label score here doesn't prove the same result on other directives or real records. It also comes from one run. When I repeated two requests in Task 6, their labels sometimes changed, so 43 of 43 was partly luck.
 
 **What I'll change in Task 6.** All four weaknesses involve finding the right paragraphs in AD 2024-05-11. I'll improve search first, then always give the agent the applicability paragraphs and the table rows for the installed parts. I'll rerun the same 34 requests and compare the same scorecard.
 
+## Task 6: Improve
+
+### 6.1 Advanced retrieval: hybrid search with a row limit
+
+**Why I expected it to help.** AD 2024-05-11 has 23 table rows that read almost the same, and they crowded out the paragraphs the agent needed, which led to missing actions (F1) and extra searches (F3). Matching exact words should find part numbers and paragraph numbers that a search by meaning blurs together, and a row limit should make room for the paragraphs.
+
+**What I changed.** `agent_app/search.py` now ranks passages two ways, by meaning and by exact words (BM25), and combines the rankings with reciprocal rank fusion. It then keeps only the best row from each table. It needs no new package, service or model call.
+
+| Method | Recall@5 | Precision@5 | MRR@5 |
+| --- | ---: | ---: | ---: |
+| Meaning only (Task 5 baseline) | 78.8% | 23.1% | 0.62 |
+| Meaning + 1 row per table | 76.9% | 20.0% | 0.62 |
+| Hybrid, no row limit | 76.9% | 20.0% | 0.73 |
+| Hybrid + 2 rows per table | 84.6% | 21.5% | 0.75 |
+| **Hybrid + 1 row per table** | **90.4%** | **21.5%** | **0.77** |
+
+I chose the method on the same 13 questions I report here, so 90.4% may be optimistic. A second check repeated the agent's own Task 5 searches with each method and found no real difference in the evidence returned (96.6% before, 96.3% after).
+
+**Result: search improved, but the answers didn't.** I reran all 34 requests, one at a time.
+
+| Measure | Task 5 baseline | Hybrid search |
+| --- | ---: | ---: |
+| A3 Evidence Recall@5 | 78.8% | **90.4%** |
+| A1 Applicable recall | 22 of 22 | 20 of 22 |
+| A2 Applicability precision | 22 of 22 | 20 of 20 |
+| A4 Tool selection | 34 of 34 | 33 of 34 |
+| A6 Appropriate escalation | 8 of 8 | 8 of 8 |
+| Action completeness (custom) | 19 of 22 | 17 of 22 |
+| Task completion | 26 of 29 | 24 of 29 |
+| P95 response time | 40.5 s | 37.6 s |
+| Cost per request | $0.027 | $0.027 |
+
+**What got worse, and why:**
+
+- **AD-27 reviewed one directive instead of three.** "Screen ENG-013 for the shop visit" was read as a question about one directive. That happens before any search. I repeated the request four times with each search, and it was right only once with each.
+- **AD-17 called one finding unresolved.** The agent wasn't sure what a listing in the SI 222F-23 tables means. It was right three times out of four with both searches.
+- **AD-28 missed the replacement limit.** The new search caused this one. The row limit returned a different part's row from the same table.
+
+AD-27 and AD-17 can fail with either search, so the perfect labels in Task 5 were partly luck. AD-04 and AD-22 still miss a replacement limit.
+
+### 6.2 Harness change: give the agent facts that code can look up
+
+**Failure modes targeted:** F1 (missing required actions) and F2 (imprecise part-number citations), plus the label errors found in 6.1.
+
+**The main change.** Every review needs some of the same wording, so the agent shouldn't have to find it by searching. Python now looks it up by exact ID and supplies it first: the effective date, the applicability paragraph, the engine's group and the table rows for the installed parts. The agent still searches for inspections, crack responses, definitions, exceptions and eligible replacement parts.
+
+I tested that change alone, then added two fixes for the errors in 6.1:
+
+- **Screening requests cover all three directives.** Mentioning a part or a date no longer narrows the review to one directive. On five screening questions, four of them new wordings, the first model call went from 8 of 20 correct to 20 of 20 (`evaluation/check_scope.py`).
+- **Clearer instructions.** The prompt now says that an SI 222F-23 listing excludes a part, and asks for both the model paragraph and the part-number subparagraph.
+
+**Testing those fixes exposed a dangerous error, so I made one more change.** AD-22 came back as *Does not apply*, although one hub's powder date, March 3, 2018, is inside the affected dates. The agent listed the date correctly but overlooked it when comparing five parts. That version was right only 3 of 12 times. My new instructions made the mistake more common, but the Task 5 version also made it once in three completed tries. Two controls now prevent it:
+
+- **Python compares the dates** and tells the agent whether each part is inside or outside the affected dates.
+- **A guardrail checks the finding.** If AD 2024-05-11 is ruled out while a part's date is inside the affected dates, the review is marked incomplete and tells the engineer not to use that finding.
+
+AD-22 was then right 20 of 20 times.
+
+### 6.3 Before and after
+
+All versions ran the same 34 requests with the same model, one request at a time. The two middle harness runs overlapped, so their times are less precise.
+
+| Measure | Target | Baseline (Task 5) | + Hybrid search | + Key wording | + Scope and prompt fixes | + Date check (final) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Retrieval** | | | | | | |
+| A3 Evidence Recall@5 | 95% | 78.8% | 90.4% | 90.4% | 90.4% | **90.4%** |
+| Precision@5 | Diagnostic | 23.1% | 21.5% | 21.5% | 21.5% | 21.5% |
+| MRR@5 | 0.85 | 0.62 | 0.77 | 0.77 | 0.77 | 0.77 |
+| **Agent** | | | | | | |
+| A4 Tool selection | 95% | 34/34 | 33/34 | 33/34 | 34/34 | **34/34** |
+| Searches per request | Diagnostic | 2.2 | 2.0 | 2.0 | 1.7 | 1.7 |
+| **End to end** | | | | | | |
+| A1 Applicable recall | 100% | 22/22 | 20/22 | 20/22 | 21/22 | **22/22** |
+| A2 Applicability precision | 90% | 22/22 | 20/20 | 20/20 | 21/21 | **22/22** |
+| A6 Appropriate escalation | 100% | 8/8 | 8/8 | 8/8 | 8/8 | **8/8** |
+| Zero-tolerance errors | 0 | 0 | 0 | 0 | 1 | **0** |
+| Task completion | 90% | 26/29 | 24/29 | 27/29 | 28/29 | **29/29** |
+| Statements supported (judge, not validated) | 95% | 252/259 | 242/247 | 257/260 | 244/249 | 268/272 |
+| **Custom** | | | | | | |
+| Action completeness | 100% | 19/22 | 17/22 | 20/22 | 21/22 | **22/22** |
+| **Operations** | | | | | | |
+| Average time | Report only | 18.3 s | 18.0 s | 18.7 s | 18.5 s | 17.9 s |
+| A7 P95 time | 20 s | 40.5 s | 37.6 s | 35.6 s | 35.0 s | **35.2 s** |
+| A8 Cost per request | Report only | $0.027 | $0.027 | $0.028 | $0.027 | **$0.023** |
+| Declined when it should / shouldn't | 100% / 0% | 5/5, 0/29 | 5/5, 0/29 | 5/5, 0/29 | 5/5, 0/29 | 5/5, 0/29 |
+
+Runs, in order: `20261222-051335`, `20261223-022850`, `20261223-024508`, `20261223-024551` and `20261223-030442`. A second full run of the final version, `20261223-030214`, also completed 29 of 29 tasks with 22 of 22 action checks. It sent six requests at a time, so I don't report its times.
+
+**What each change did.** Hybrid search improved the retrieval score but not the answers. The key wording fixed every missing action from Task 5. The scope fix restored full screens, and the date check removed the wrong exclusion. Part-number citations also improved: all 18 AD 2024-05-11 findings now cite both the model paragraph and the part-number subparagraph, up from 2 of 18.
+
+### 6.4 Regression check
+
+`evaluation/compare_runs.py` lists every request whose label, tool use, actions or time changed. I repeated the requests whose labels changed, because one run can pass or fail by luck.
+
+| Request | What broke along the way | Cause | Correct on repeats, final version |
+| --- | --- | --- | ---: |
+| AD-17 | One finding became *Unresolved* | The agent wasn't told what an SI listing means. Also happened with the old search. | 4 of 4 |
+| AD-22 | Wrong exclusion | The model compared the dates itself. | 24 of 24 |
+| AD-27 | One directive reviewed instead of three | The first model call narrowed the request. Also happened with the old search. | 4 of 4 |
+| AD-28 | Missing replacement limit | The one-row limit returned a different part's row. | Passed both full runs |
+
+**In the final version, no label, tool check or required action is worse than the baseline.** Two requests are more than 5 seconds slower: AD-21 (26.6 s to 32.0 s) and AD-27 (26.8 s to 35.2 s). Five are more than 5 seconds faster.
+
+**Against the quality bar,** the final version meets A1, A2, A4 and A6. Two targets are still missed, and one is unverified:
+
+- **A3, evidence recall,** is 90.4% against 95%. The key wording now covers most of what search misses, but this test doesn't count it.
+- **A7, response time,** is 35.2 seconds against 20. Searches fell, but answers got longer, and writing them takes most of the time.
+- **A5, citation accuracy,** is unverified. The judge found no unsupported citations, but it isn't validated.
+
+**Limits of these results.** I fixed failures found in these 34 requests and then scored the same requests, so results on new questions could be lower. The app's date check also uses the same rule as the checker that made the labels. One smaller problem remains: the agent sometimes names one inspection procedure, such as 4.E.(1), when the directive says "4.E.(1) or 4.E.(2)" without saying which part each covers.

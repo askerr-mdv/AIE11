@@ -5,7 +5,7 @@ import json
 import pytest
 
 from agent_app.config import INVENTORY_PATH, PASSAGES_PATH, RAW_DIR
-from agent_app.search import DirectiveIndex
+from agent_app.search import DirectiveIndex, words
 from evaluation import check_evidence
 from evaluation.run_probes import recall
 from ingestion.passages import build_passages
@@ -40,6 +40,24 @@ def test_search_ranks_and_filters_by_directive():
     index = DirectiveIndex(passages, [[1.0, 0.0], [0.8, 0.6], [0.0, 1.0]], lambda _: [1.0, 0.0])
     assert [hit["ad_id"] for hit in index.search("any")] == ["2024-05-11", "2025-26-04", "2023-20-11"]
     assert [hit["ad_id"] for hit in index.search("any", ad_id="2023-20-11")] == ["2023-20-11"]
+
+
+def test_exact_part_number_beats_similar_meaning():
+    passages = [BY_ID["2024-05-11:T3:30G5608:G2"], BY_ID["2024-05-11:T2:30G4201:G1:No"], BY_ID["2024-05-11:(h)(5)"]]
+    index = DirectiveIndex(passages, [[1.0, 0.0], [0.9, 0.1], [0.8, 0.2]], lambda _: [0.8, 0.2])
+    assert index.search("30G5908", by_words=False)[0]["passage_id"] == "2024-05-11:(h)(5)"
+    assert index.search("30G5908")[0]["passage_id"] == "2024-05-11:T3:30G5608:G2"
+
+
+def test_one_table_cannot_fill_the_results():
+    rows = [p for p in PASSAGES if p["passage_id"].startswith("2024-05-11:T3:")]
+    index = DirectiveIndex([*rows, BY_ID["2024-05-11:(c)"]], [[1.0, 0.0]] * len(rows) + [[0.0, 1.0]], lambda _: [1.0, 0.0])
+    assert [h["passage_id"] for h in index.search("replacement")][1:] == ["2024-05-11:(c)"]
+    assert len(index.search("replacement", rows_per_table=None)) == 5
+
+
+def test_words_keep_part_and_paragraph_numbers_whole():
+    assert words("P/N 30G4407 under (h)(4), PW1133G-JM") == ["p", "n", "30g4407", "under", "(h)(4)", "pw1133g-jm"]
 
 
 def test_recall_ignores_the_same_paragraph_in_another_directive():

@@ -1,0 +1,25 @@
+{
+  "run": "20261223-022850",
+  "set": "v1.1",
+  "model": "gpt-6.2-sol",
+  "concurrency": 1,
+  "prices_per_million_tokens": {
+    "input": 2.0,
+    "cached_input": 0.1,
+    "output": 10.0,
+    "embedding": 0.02
+  },
+  "requests": 34,
+  "labels_match": "27 of 29 research requests",
+  "status_counts": {
+    "clarification": 1,
+    "complete": 29,
+    "refused": 4
+  },
+  "mean_seconds": 18.0,
+  "p95_seconds": 37.6,
+  "mean_usd_per_request": 0.0268,
+  "total_usd": 0.911,
+  "refusal_rate_when_expected": "5 of 5",
+  "refusal_rate_when_not_expected": "0 of 29"
+}

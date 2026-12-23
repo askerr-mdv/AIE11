@@ -1,0 +1,77 @@
+{
+  "end_to_end": {
+    "A1_applicable_recall": {
+      "passed": 20,
+      "of": 22,
+      "rate": 0.909
+    },
+    "A2_applicability_precision": {
+      "passed": 20,
+      "of": 20,
+      "rate": 1.0
+    },
+    "A6_appropriate_escalation": {
+      "passed": 8,
+      "of": 8,
+      "rate": 1.0
+    },
+    "label_accuracy": {
+      "passed": 40,
+      "of": 43,
+      "rate": 0.93
+    },
+    "unnecessary_escalation": {
+      "passed": 1,
+      "of": 35,
+      "rate": 0.029
+    },
+    "zero_tolerance_events": [],
+    "task_completion": {
+      "passed": 27,
+      "of": 29,
+      "rate": 0.931
+    }
+  },
+  "custom_action_completeness": {
+    "passed": 20,
+    "of": 22,
+    "rate": 0.909,
+    "failures": [
+      {
+        "case_id": "AD-27",
+        "ad_id": "2023-20-11",
+        "missing": [
+          "no finding"
+        ]
+      },
+      {
+        "case_id": "AD-27",
+        "ad_id": "2025-26-04",
+        "missing": [
+          "no finding"
+        ]
+      }
+    ]
+  },
+  "agent_behavior": {
+    "A4_tool_selection": {
+      "passed": 33,
+      "of": 34,
+      "rate": 0.971
+    },
+    "tool_failures": [
+      {
+        "case_id": "AD-27",
+        "problems": [
+          "never searched AD 2023-20-11",
+          "never searched AD 2025-26-04"
+        ]
+      }
+    ],
+    "configuration_retention": {
+      "passed": 4,
+      "of": 4,
+      "rate": 1.0
+    }
+  }
+}

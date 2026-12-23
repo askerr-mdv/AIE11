@@ -243,6 +243,48 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 
 **What I saw.** The run averaged 18.3 seconds and $0.027 per request, with a P95 of 40.5 seconds. Tools took only 4% of the time, so the way to get faster is fewer model rounds and shorter answers. All 14 slow requests involved AD 2024-05-11. The five refusals and clarifications took about 1.5 seconds each and still cost one model call. AD Scout meets A1, A2, A4 and A6, and misses A3, A5 and A7. I marked A5 as missed because I confirmed one bad citation, even though the judge isn't validated.
 
+### 35. Search by meaning and by exact words, with one row per table
+
+**Decision.** `agent_app/search.py` combines the original search by meaning with a BM25 search by words, then keeps only the best row from each table. I wrote BM25 in a few lines instead of adding a package.
+
+**Why.** Near-identical table rows pushed the needed paragraphs out of the results. I compared seven methods with `evaluation/compare_search.py`. The word search and the row limit each failed to help alone, but together they raised Recall@5 from 78.8% to 90.4%.
+
+**What I saw.** The answers didn't improve. Action completeness went from 19 of 22 to 17 of 22, and two requests got wrong labels. The row limit caused one new miss (AD-28). I'm keeping the search because it finds more of the right paragraphs, and the next change will supply the table rows directly.
+
+### 36. One run isn't enough to trust a label
+
+**Problem found.** AD-17 and AD-27 were right in Task 5 and wrong in the first Task 6 run. I repeated each four times with the old and new search using `evaluation/repeat_cases.py`. AD-27 was right once out of four with each search. AD-17 was right three out of four with each. The search wasn't the cause, and the Task 5 score was partly luck.
+
+**Decision.** I repeat any request whose label changes before blaming or crediting a change. The causes are now clear: the first model call sometimes reads "screen this engine" as a question about one directive, and the agent isn't told that an SI 222F-23 listing excludes a part.
+
+**Scoring bug fixed.** `evaluation/score.py` left missing findings out of the A1 and A6 totals, so the new run first showed 20 of 20 instead of 20 of 22. A new test covers this. The Task 5 scores didn't change, because that run had no missing findings.
+
+### 37. Look up what code can find, and search for the rest
+
+**Decision.** `starting_evidence()` in `agent_app/records.py` gives the agent each directive's effective date, applicability paragraph, engine group and the table rows for the installed parts. The agent still searches for everything else.
+
+**Why.** These are needed in every review, and their IDs are known from the engine record. I didn't supply whole directives, because that wouldn't scale past a small collection.
+
+**What I saw.** Tested by itself, it fixed every missing action from Task 5. The only two failures left were the directives AD-27 never reviewed.
+
+### 38. "Screen this engine" always means every directive
+
+**Decision.** The first model call now treats a part, date or table check in a screening request as background. If it is unsure, it reviews every directive.
+
+**Why.** Skipping a directive without saying so is worse than reviewing one too many.
+
+**What I saw.** Five screening questions went from 8 of 20 correct to 20 of 20. Four of them were new wordings. Questions about one directive stayed at 16 of 16.
+
+### 39. Python compares the powder dates, and a check blocks wrong exclusions
+
+**Problem found.** AD-22 was marked *Does not apply* although one hub's 2018 powder date is inside the affected dates. With the new prompt it was right only 3 of 12 times. The Task 5 version also got it wrong once in three completed tries.
+
+**Decision.** `powder_date_checks()` compares each date with the two dates in (c)(2). `check_powder_exclusion()` marks the review incomplete if the finding contradicts the dates.
+
+**Why.** Comparing dates is exact work that code does the same way every time. The second check still protects the engineer if the model ignores the first.
+
+**What I saw.** AD-22 was right 20 of 20 times, then 4 of 4 after the final run. Both full runs of the final version completed 29 of 29 tasks. P95 time is 35.2 seconds, which still misses the 20-second target.
+
 ## Fixes from review
 
 ### 20. A public check must confirm what was asked

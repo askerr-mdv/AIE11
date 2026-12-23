@@ -7,7 +7,7 @@ from pydantic import ValidationError
 from agent_app import tools
 from agent_app.config import RAW_DIR
 from agent_app.public_sources import look_up_directive
-from agent_app.records import current_directives, resolve_directive
+from agent_app.records import current_directives, powder_date_checks, resolve_directive, starting_evidence
 
 DATE = "2026-02-17"
 PUBLICATION = {"document_number": "2024-06419", "publication_date": "2024-03-27", "effective_on": "2024-04-11"}
@@ -99,3 +99,27 @@ def test_public_lookup_discloses_failures():
 
     result = look_up_directive("2023-16-07", httpx.MockTransport(text_missing))
     assert result["status"] == "partial" and not result["publications"][0]["wording_checked"]
+
+
+def test_starting_evidence_has_the_right_group_and_installed_parts():
+    record = load("ENG-007")["record"]  # PW1129G-JM, a Group 2 model
+    found = starting_evidence("2024-05-11", record)
+    ids = set(found["evidence_ids"])
+    assert {"(a)", "(c)(2)", "(c)(3)", "(i)(2)", "(h)(4)", "T1:all:G2:No", "T3:30G8908:G2"} <= ids
+    assert not any(":G1" in i and "+2" not in i for i in ids)
+    assert "5,000 CSN" in found["text"] and found["text"].count("(h)(4) For Group 1") == 1
+    assert "(h)(9)" not in ids  # left for the agent to search
+
+
+def test_starting_evidence_works_for_directives_without_groups():
+    ids = set(starting_evidence("2025-26-04", load("ENG-002")["record"])["evidence_ids"])
+    assert ids == {"(a)", "(b)", "(f)", "(c)"}
+
+
+def test_powder_dates_are_compared_in_code_with_both_end_dates_affected():
+    def result(date):
+        part = {"position": "HPT_HUB1", "part_number": "30G7301", "powder_production_date": date}
+        return powder_date_checks({"components": [part]})[0]["result"]
+
+    assert [result(d) for d in ("2015-10-31", "2015-11-01", "2021-09-01", "2021-09-02", None)] == [
+        "outside_affected_dates", "inside_affected_dates", "inside_affected_dates", "outside_affected_dates", "no_date"]

@@ -1,0 +1,54 @@
+{
+  "end_to_end": {
+    "A1_applicable_recall": {
+      "passed": 22,
+      "of": 22,
+      "rate": 1.0
+    },
+    "A2_applicability_precision": {
+      "passed": 22,
+      "of": 22,
+      "rate": 1.0
+    },
+    "A6_appropriate_escalation": {
+      "passed": 8,
+      "of": 8,
+      "rate": 1.0
+    },
+    "label_accuracy": {
+      "passed": 43,
+      "of": 43,
+      "rate": 1.0
+    },
+    "unnecessary_escalation": {
+      "passed": 0,
+      "of": 35,
+      "rate": 0.0
+    },
+    "zero_tolerance_events": [],
+    "task_completion": {
+      "passed": 29,
+      "of": 29,
+      "rate": 1.0
+    }
+  },
+  "custom_action_completeness": {
+    "passed": 22,
+    "of": 22,
+    "rate": 1.0,
+    "failures": []
+  },
+  "agent_behavior": {
+    "A4_tool_selection": {
+      "passed": 34,
+      "of": 34,
+      "rate": 1.0
+    },
+    "tool_failures": [],
+    "configuration_retention": {
+      "passed": 4,
+      "of": 4,
+      "rate": 1.0
+    }
+  }
+}

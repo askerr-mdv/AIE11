@@ -20,8 +20,9 @@ AD Scout checks which FAA Airworthiness Directives (ADs) apply to one fictional 
 | --- | --- | --- |
 | Read the request | `agent_app/understand.py` | A model call with no tools returns the request type, engine, record time and directives |
 | Decide and load | `agent_app/workflow.py` | Python refuses, asks a question or loads the engine record through `get_engine_configuration` |
+| Look up key wording | `agent_app/records.py` | Python collects each directive's effective date, applicability, engine group and table rows for the installed parts, and compares powder dates |
 | Research | `agent_app/research.py` | A LangChain `create_agent()` agent uses `search_directives` and `search_public_sources` |
-| Check the report | `agent_app/research.py`, `workflow.py` | Python checks coverage, required fields, retrieved citations and any public check |
+| Check the report | `agent_app/research.py`, `workflow.py` | Python checks coverage, required fields, retrieved citations, powder date exclusions and any public check |
 | Remember | `agent_app/workflow.py` | LangGraph's `InMemorySaver` keeps the engine, directives and last three turns per session |
 | Serve | `agent_app/api.py`, `frontend/` | FastAPI serves the page and `/api/ask`, `/api/collection` and `/api/health` |
 
@@ -51,6 +52,8 @@ uv run python -m agent_app "question" "follow-up" # ask from the terminal, one s
 uv run python -m evaluation.check_evidence        # passages cover the answer key
 uv run python -m evaluation.run_probes            # retrieval score, paid embedding calls
 uv run python -m evaluation.run_eval              # run the evaluation set, paid; results in evaluation/results/
+uv run python -m evaluation.repeat_cases AD-22    # ask one request several times, paid
+uv run python -m evaluation.check_scope           # screening requests cover all directives, paid
 ```
 
 ## Conventions

@@ -102,3 +102,46 @@ def test_operations_report_matches_the_saved_run_summary():
     assert abs(sum(split[k] for k in ("new_input", "cached_input", "output", "embeddings")) - summary["total_usd"]) < 0.002
     assert found["scorecard"]["declined_when_it_should"] == summary["refusal_rate_when_expected"]
     assert found["scorecard"]["declined_when_it_should_not"] == summary["refusal_rate_when_not_expected"]
+
+
+def test_comparing_runs_reports_what_got_worse():
+    import copy
+    from pathlib import Path
+
+    from evaluation.check_evidence import CURRENT_SET
+    from evaluation.compare_runs import changes, lines
+
+    cases = lines(CURRENT_SET)
+    before = lines(Path(__file__).parents[1] / "evaluation/results/20261222-051335/results.jsonl")
+    assert changes(cases, before, before) == []
+    after = copy.deepcopy(before)
+    after["AD-03"]["labels_match"], after["AD-02"]["seconds"] = False, before["AD-02"]["seconds"] + 10
+    found = changes(cases, before, after)
+    assert len(found) == 2 and found[0].startswith("  WORSE  AD-03 label") and found[1].startswith("  WORSE  AD-02 time")
+
+
+def test_a_finding_the_answer_leaves_out_counts_as_a_miss():
+    import copy
+    from pathlib import Path
+
+    from evaluation.check_evidence import CURRENT_SET
+    from evaluation.compare_runs import lines
+    from evaluation.score import score
+
+    cases = lines(CURRENT_SET)
+    results = copy.deepcopy(lines(Path(__file__).parents[1] / "evaluation/results/20261222-051335/results.jsonl"))
+    findings = results["AD-01"]["report"]["assessment"]["findings"]
+    findings[:] = [f for f in findings if f["ad_id"] != "2023-20-11"]
+    assert score(list(results.values()), cases)["end_to_end"]["A1_applicable_recall"] == {"passed": 21, "of": 22, "rate": 0.955}
+
+
+def test_the_exclusion_check_never_blocks_a_correct_answer():
+    from agent_app.records import all_engine_records, published_wording, wrongly_excluded_parts
+    from evaluation.check_evidence import CURRENT_SET
+    from evaluation.compare_runs import lines
+
+    assert "30G6602" in published_wording("2024-05-11", "(c)(1)")["wording"]
+    records = {r["configuration_id"]: r for r in all_engine_records()}
+    findings = [(c["configuration_id"], f["label"]) for c in lines(CURRENT_SET).values() for f in c["expected_findings"] if f["ad_id"] == "2024-05-11"]
+    assert not [c for c, label in findings if label == "Does not apply" and wrongly_excluded_parts(records[c])]
+    assert wrongly_excluded_parts(records["ENG-010-v1"]) == ["HPT_HUB2"]

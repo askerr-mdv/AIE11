@@ -1,0 +1,105 @@
+{
+  "evidence_recall_at_5": 0.904,
+  "precision_at_5": 0.215,
+  "mrr_at_5": 0.765,
+  "evidence_recall_at_5_without_filter": 0.85,
+  "probes": [
+    {
+      "case_id": "AD-01",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    },
+    {
+      "case_id": "AD-01",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    },
+    {
+      "case_id": "AD-02",
+      "recall": 0.5,
+      "precision": 0.2,
+      "reciprocal_rank": 0.5,
+      "missed": [
+        "(c)"
+      ]
+    },
+    {
+      "case_id": "AD-03",
+      "recall": 1.0,
+      "precision": 0.4,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    },
+    {
+      "case_id": "AD-04",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 0.5,
+      "missed": []
+    },
+    {
+      "case_id": "AD-04",
+      "recall": 0.25,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": [
+        "(a)",
+        "(i)(2)",
+        "T3:30G4407:G2"
+      ]
+    },
+    {
+      "case_id": "AD-05",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    },
+    {
+      "case_id": "AD-06",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 0.25,
+      "missed": []
+    },
+    {
+      "case_id": "AD-07",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 0.2,
+      "missed": []
+    },
+    {
+      "case_id": "AD-08",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    },
+    {
+      "case_id": "AD-09",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 0.5,
+      "missed": []
+    },
+    {
+      "case_id": "AD-11",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    },
+    {
+      "case_id": "AD-12",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    }
+  ]
+}

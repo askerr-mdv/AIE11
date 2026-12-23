@@ -14,12 +14,12 @@ This is my certification project for The AI Engineering Bootcamp. The [challenge
 ## How it works
 
 1. A short model call reads the question and finds the engine and directives. Requests to sign off work are refused here.
-2. Python loads the engine record and lists the directives in effect on the assessment date, February 17, 2026.
+2. Python loads the engine record and lists the directives in effect on the assessment date, February 17, 2026. It looks up the wording every review needs and compares the powder dates.
 3. A research agent searches the directives and writes one finding per directive: *Applies*, *Does not apply* or *Unresolved*.
-4. Python checks that every directive has a finding and every cited paragraph was really retrieved.
+4. Python checks that every directive has a finding, every cited paragraph was really retrieved and no powdered metal exclusion contradicts the recorded dates.
 5. The page shows each finding with the FAA's exact wording.
 
-The stack is GPT-6.2 Sol, LangChain and LangGraph, OpenAI embeddings with Qdrant in memory, FastAPI and LangSmith tracing.
+The stack is GPT-6.2 Sol, LangChain and LangGraph, hybrid search with OpenAI embeddings, BM25 and Qdrant in memory, FastAPI and LangSmith tracing.
 
 ## Run it locally
 

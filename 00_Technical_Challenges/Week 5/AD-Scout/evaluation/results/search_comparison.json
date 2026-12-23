@@ -1,0 +1,246 @@
+{
+  "meaning only (baseline)": {
+    "recall_at_5": 0.788,
+    "precision_at_5": 0.231,
+    "mrr_at_5": 0.624,
+    "replay_recall": 0.966,
+    "replay_recall_2024-05-11": 0.938,
+    "replay_findings_with_all_evidence": 36,
+    "replay_findings": 43,
+    "probes_missed": [
+      {
+        "query": "Which parts fall under AD 2023-20-11 and does transport count?",
+        "missed": [
+          "(c)"
+        ]
+      },
+      {
+        "query": "Under AD 2024-05-11, which group and replacement limit apply to IBR-7 P/N 30G4407 operated only on PW1133G-JM engines?",
+        "missed": [
+          "(a)"
+        ]
+      },
+      {
+        "query": "For AD 2024-05-11 what is the first-stage HPT hub part list and the powder date exception?",
+        "missed": [
+          "(c)(1)(iv)",
+          "(c)(2)"
+        ]
+      },
+      {
+        "query": "Can original records establish a rear hub exclusion under AD 2024-05-11?",
+        "missed": [
+          "(c)(1)(iii)",
+          "(c)(2)"
+        ]
+      }
+    ]
+  },
+  "meaning + row limit 1": {
+    "recall_at_5": 0.769,
+    "precision_at_5": 0.2,
+    "mrr_at_5": 0.624,
+    "replay_recall": 0.968,
+    "replay_recall_2024-05-11": 0.942,
+    "replay_findings_with_all_evidence": 35,
+    "replay_findings": 43,
+    "probes_missed": [
+      {
+        "query": "Which parts fall under AD 2023-20-11 and does transport count?",
+        "missed": [
+          "(c)"
+        ]
+      },
+      {
+        "query": "Under AD 2024-05-11, which group and replacement limit apply to IBR-7 P/N 30G4407 operated only on PW1133G-JM engines?",
+        "missed": [
+          "(a)",
+          "T3:30G4407:G2"
+        ]
+      },
+      {
+        "query": "For AD 2024-05-11 what is the first-stage HPT hub part list and the powder date exception?",
+        "missed": [
+          "(c)(1)(iv)",
+          "(c)(2)"
+        ]
+      },
+      {
+        "query": "Can original records establish a rear hub exclusion under AD 2024-05-11?",
+        "missed": [
+          "(c)(1)(iii)",
+          "(c)(2)"
+        ]
+      }
+    ]
+  },
+  "meaning + row limit 2": {
+    "recall_at_5": 0.788,
+    "precision_at_5": 0.215,
+    "mrr_at_5": 0.624,
+    "replay_recall": 0.967,
+    "replay_recall_2024-05-11": 0.941,
+    "replay_findings_with_all_evidence": 36,
+    "replay_findings": 43,
+    "probes_missed": [
+      {
+        "query": "Which parts fall under AD 2023-20-11 and does transport count?",
+        "missed": [
+          "(c)"
+        ]
+      },
+      {
+        "query": "Under AD 2024-05-11, which group and replacement limit apply to IBR-7 P/N 30G4407 operated only on PW1133G-JM engines?",
+        "missed": [
+          "(a)"
+        ]
+      },
+      {
+        "query": "For AD 2024-05-11 what is the first-stage HPT hub part list and the powder date exception?",
+        "missed": [
+          "(c)(1)(iv)",
+          "(c)(2)"
+        ]
+      },
+      {
+        "query": "Can original records establish a rear hub exclusion under AD 2024-05-11?",
+        "missed": [
+          "(c)(1)(iii)",
+          "(c)(2)"
+        ]
+      }
+    ]
+  },
+  "hybrid": {
+    "recall_at_5": 0.769,
+    "precision_at_5": 0.2,
+    "mrr_at_5": 0.731,
+    "replay_recall": 0.961,
+    "replay_recall_2024-05-11": 0.941,
+    "replay_findings_with_all_evidence": 35,
+    "replay_findings": 43,
+    "probes_missed": [
+      {
+        "query": "Which parts fall under AD 2023-20-11 and does transport count?",
+        "missed": [
+          "(c)"
+        ]
+      },
+      {
+        "query": "Under AD 2024-05-11, which group and replacement limit apply to IBR-7 P/N 30G4407 operated only on PW1133G-JM engines?",
+        "missed": [
+          "(a)",
+          "(i)(2)"
+        ]
+      },
+      {
+        "query": "For AD 2024-05-11 what is the first-stage HPT hub part list and the powder date exception?",
+        "missed": [
+          "(c)(1)(iv)",
+          "(c)(2)"
+        ]
+      },
+      {
+        "query": "Can original records establish a rear hub exclusion under AD 2024-05-11?",
+        "missed": [
+          "(c)(1)(iii)",
+          "(c)(2)"
+        ]
+      }
+    ]
+  },
+  "hybrid + row limit 1": {
+    "recall_at_5": 0.904,
+    "precision_at_5": 0.215,
+    "mrr_at_5": 0.765,
+    "replay_recall": 0.963,
+    "replay_recall_2024-05-11": 0.947,
+    "replay_findings_with_all_evidence": 34,
+    "replay_findings": 43,
+    "probes_missed": [
+      {
+        "query": "Which parts fall under AD 2023-20-11 and does transport count?",
+        "missed": [
+          "(c)"
+        ]
+      },
+      {
+        "query": "Under AD 2024-05-11, which group and replacement limit apply to IBR-7 P/N 30G4407 operated only on PW1133G-JM engines?",
+        "missed": [
+          "(a)",
+          "(i)(2)",
+          "T3:30G4407:G2"
+        ]
+      }
+    ]
+  },
+  "hybrid + row limit 2": {
+    "recall_at_5": 0.846,
+    "precision_at_5": 0.215,
+    "mrr_at_5": 0.746,
+    "replay_recall": 0.961,
+    "replay_recall_2024-05-11": 0.941,
+    "replay_findings_with_all_evidence": 35,
+    "replay_findings": 43,
+    "probes_missed": [
+      {
+        "query": "Which parts fall under AD 2023-20-11 and does transport count?",
+        "missed": [
+          "(c)"
+        ]
+      },
+      {
+        "query": "Under AD 2024-05-11, which group and replacement limit apply to IBR-7 P/N 30G4407 operated only on PW1133G-JM engines?",
+        "missed": [
+          "(a)",
+          "(i)(2)"
+        ]
+      },
+      {
+        "query": "Can original records establish a rear hub exclusion under AD 2024-05-11?",
+        "missed": [
+          "(c)(1)(iii)",
+          "(c)(2)"
+        ]
+      }
+    ]
+  },
+  "hybrid + row limit 3": {
+    "recall_at_5": 0.769,
+    "precision_at_5": 0.2,
+    "mrr_at_5": 0.731,
+    "replay_recall": 0.961,
+    "replay_recall_2024-05-11": 0.941,
+    "replay_findings_with_all_evidence": 35,
+    "replay_findings": 43,
+    "probes_missed": [
+      {
+        "query": "Which parts fall under AD 2023-20-11 and does transport count?",
+        "missed": [
+          "(c)"
+        ]
+      },
+      {
+        "query": "Under AD 2024-05-11, which group and replacement limit apply to IBR-7 P/N 30G4407 operated only on PW1133G-JM engines?",
+        "missed": [
+          "(a)",
+          "(i)(2)"
+        ]
+      },
+      {
+        "query": "For AD 2024-05-11 what is the first-stage HPT hub part list and the powder date exception?",
+        "missed": [
+          "(c)(1)(iv)",
+          "(c)(2)"
+        ]
+      },
+      {
+        "query": "Can original records establish a rear hub exclusion under AD 2024-05-11?",
+        "missed": [
+          "(c)(1)(iii)",
+          "(c)(2)"
+        ]
+      }
+    ]
+  }
+}

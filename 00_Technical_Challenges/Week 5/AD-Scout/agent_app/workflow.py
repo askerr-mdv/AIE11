@@ -17,7 +17,15 @@ from langgraph.graph import END, START, StateGraph
 from openai import OpenAIError
 
 from agent_app.config import TIMEOUT_SECONDS
-from agent_app.records import current_directives, published_wording, resolve_directive
+from agent_app.records import (
+    POWDER_AD,
+    current_directives,
+    powder_date_checks,
+    published_wording,
+    resolve_directive,
+    starting_evidence,
+    wrongly_excluded_parts,
+)
 from agent_app.research import find_problems, read_tool_results, run_research
 from agent_app.schemas import Report
 from agent_app.tools import ASSESSMENT_DATE, get_engine_configuration
@@ -138,24 +146,38 @@ def check_public_verification(checks: list, targets: list[str], replaced: list[d
     return []
 
 
+def check_powder_exclusion(assessment, record: dict) -> list[str]:
+    """Stop AD 2024-05-11 from being ruled out while an installed part is inside the affected powder dates."""
+    parts = wrongly_excluded_parts(record)
+    ruled_out = any(f.ad_id == POWDER_AD and f.label == "Does not apply" for f in assessment.findings)
+    if ruled_out and parts:
+        return [f"AD {POWDER_AD} was marked Does not apply, but the powder date for {', '.join(parts)} is inside the affected dates. Don't use this finding."]
+    return []
+
+
 async def research(state: State) -> dict:
     """Run the agent, then check its report before the engineer sees it."""
     targets = state["ad_ids"]
     under_review = [d for d in current_directives(ASSESSMENT_DATE) if d["ad_id"] in targets]
+    supplied = [starting_evidence(d["ad_id"], state["engine"]["record"]) for d in under_review]
     context = {
         "question": state["question"],
         "assessment_date": ASSESSMENT_DATE,
         "engine_configuration": state["engine"]["record"],
         "table_references": state["engine"]["table_references"],
         "directives_under_review": [{k: d[k] for k in ("ad_id", "topic", "effective_date")} for d in under_review],
+        "starting_evidence": supplied,
+        **({"powder_date_checks": powder_date_checks(state["engine"]["record"])} if POWDER_AD in targets else {}),
         "replaced_directives": state["replaced"],
         "public_check_required": state["public_check"],
         "recent_conversation_not_evidence": state.get("turns", []),
     }
     assessment, messages = await run_research(context)
     evidence, checks, errors, limit_reached = read_tool_results(messages)
+    evidence |= {(s["ad_id"], evidence_id) for s in supplied for evidence_id in s["evidence_ids"]}
 
     problems = find_problems(assessment, targets, evidence) + errors
+    problems += check_powder_exclusion(assessment, state["engine"]["record"])
     if state["public_check"]:
         problems += check_public_verification(checks, targets, state["replaced"])
 

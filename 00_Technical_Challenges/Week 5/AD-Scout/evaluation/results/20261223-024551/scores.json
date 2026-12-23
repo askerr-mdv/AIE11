@@ -1,0 +1,70 @@
+{
+  "end_to_end": {
+    "A1_applicable_recall": {
+      "passed": 21,
+      "of": 22,
+      "rate": 0.955
+    },
+    "A2_applicability_precision": {
+      "passed": 21,
+      "of": 21,
+      "rate": 1.0
+    },
+    "A6_appropriate_escalation": {
+      "passed": 8,
+      "of": 8,
+      "rate": 1.0
+    },
+    "label_accuracy": {
+      "passed": 42,
+      "of": 43,
+      "rate": 0.977
+    },
+    "unnecessary_escalation": {
+      "passed": 0,
+      "of": 35,
+      "rate": 0.0
+    },
+    "zero_tolerance_events": [
+      "AD-22: AD 2024-05-11 expected Applies, got Does not apply"
+    ],
+    "task_completion": {
+      "passed": 28,
+      "of": 29,
+      "rate": 0.966
+    }
+  },
+  "custom_action_completeness": {
+    "passed": 21,
+    "of": 22,
+    "rate": 0.955,
+    "failures": [
+      {
+        "case_id": "AD-22",
+        "ad_id": "2024-05-11",
+        "missing": [
+          "ultrasonic|AUSI (from: Perform an angled ultrasonic scan inspection of the HPT 2nd-\u2026)",
+          "Table 1|[23],800 (from: Perform an angled ultrasonic scan inspection of the HPT 2nd-\u2026)",
+          "crack (from: Perform an angled ultrasonic scan inspection of the HPT 2nd-\u2026)",
+          "before further flight (from: Perform an angled ultrasonic scan inspection of the HPT 2nd-\u2026)",
+          "5,000 (from: Replace the HPT 2nd-stage hub with an eligible part before 5\u2026)",
+          "100 (flight cycles|FCs?) (from: Replace the HPT 2nd-stage hub with an eligible part before 5\u2026)",
+          "later (from: Replace the HPT 2nd-stage hub with an eligible part before 5\u2026)"
+        ]
+      }
+    ]
+  },
+  "agent_behavior": {
+    "A4_tool_selection": {
+      "passed": 34,
+      "of": 34,
+      "rate": 1.0
+    },
+    "tool_failures": [],
+    "configuration_retention": {
+      "passed": 4,
+      "of": 4,
+      "rate": 1.0
+    }
+  }
+}

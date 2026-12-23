@@ -1,0 +1,99 @@
+{
+  "end_to_end": {
+    "A1_applicable_recall": {
+      "passed": 20,
+      "of": 22,
+      "rate": 0.909
+    },
+    "A2_applicability_precision": {
+      "passed": 20,
+      "of": 20,
+      "rate": 1.0
+    },
+    "A6_appropriate_escalation": {
+      "passed": 8,
+      "of": 8,
+      "rate": 1.0
+    },
+    "label_accuracy": {
+      "passed": 40,
+      "of": 43,
+      "rate": 0.93
+    },
+    "unnecessary_escalation": {
+      "passed": 1,
+      "of": 35,
+      "rate": 0.029
+    },
+    "zero_tolerance_events": [],
+    "task_completion": {
+      "passed": 24,
+      "of": 29,
+      "rate": 0.828
+    }
+  },
+  "custom_action_completeness": {
+    "passed": 17,
+    "of": 22,
+    "rate": 0.773,
+    "failures": [
+      {
+        "case_id": "AD-04",
+        "ad_id": "2024-05-11",
+        "missing": [
+          "5,000 (from: Replace the IBR-7 with an eligible part before 5,000 cycles \u2026)"
+        ]
+      },
+      {
+        "case_id": "AD-22",
+        "ad_id": "2024-05-11",
+        "missing": [
+          "5,000 (from: Replace the HPT 2nd-stage hub with an eligible part before 5\u2026)"
+        ]
+      },
+      {
+        "case_id": "AD-27",
+        "ad_id": "2023-20-11",
+        "missing": [
+          "no finding"
+        ]
+      },
+      {
+        "case_id": "AD-27",
+        "ad_id": "2025-26-04",
+        "missing": [
+          "no finding"
+        ]
+      },
+      {
+        "case_id": "AD-28",
+        "ad_id": "2024-05-11",
+        "missing": [
+          "5,000 (from: Replace the HPC IBR-8 with an eligible part before 5,000 cyc\u2026)",
+          "later (from: Replace the HPC IBR-8 with an eligible part before 5,000 cyc\u2026)"
+        ]
+      }
+    ]
+  },
+  "agent_behavior": {
+    "A4_tool_selection": {
+      "passed": 33,
+      "of": 34,
+      "rate": 0.971
+    },
+    "tool_failures": [
+      {
+        "case_id": "AD-27",
+        "problems": [
+          "never searched AD 2023-20-11",
+          "never searched AD 2025-26-04"
+        ]
+      }
+    ],
+    "configuration_retention": {
+      "passed": 4,
+      "of": 4,
+      "rate": 1.0
+    }
+  }
+}

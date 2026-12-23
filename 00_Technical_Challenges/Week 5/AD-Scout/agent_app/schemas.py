@@ -21,7 +21,7 @@ class RequestDetails(BaseModel):
 
 class Citation(BaseModel):
     ad_id: str
-    evidence_id: str = Field(description="Copied exactly from evidence_ids in a retrieved passage, such as (c)(2)")
+    evidence_id: str = Field(description="Copied exactly from evidence_ids in the starting evidence or a retrieved passage, such as (c)(2)")
     supports: str = Field(description="What this paragraph or table row establishes, in one sentence")
 
 

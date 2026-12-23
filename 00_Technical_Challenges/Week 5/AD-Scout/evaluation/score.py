@@ -91,8 +91,12 @@ def score(results: list[dict], cases: dict[str, dict]) -> dict:
         if case["previous_case_id"]:
             session_rows.append({"case_id": result["case_id"], "ok": result["report"]["configuration_id"] == case["configuration_id"] and set(found) == {f["ad_id"] for f in case["expected_findings"]}})
 
-    def count(ref: str, pred: str | None = None, extra=lambda g: True) -> int:
-        return sum(1 for e, g, _ in pairs if e["label"] == ref and g and (pred is None or g["label"] == pred) and extra(g))
+    def count(ref: str, pred: str, extra=lambda g: True) -> int:
+        return sum(1 for e, g, _ in pairs if e["label"] == ref and g and g["label"] == pred and extra(g))
+
+    def expected_count(label: str) -> int:
+        """Every expected finding counts, including ones the answer left out."""
+        return sum(e["label"] == label for e, _, _ in pairs)
 
     predicted_applies = sum(1 for _, g, _ in pairs if g and g["label"] == "Applies")
     decidable = sum(1 for e, _, _ in pairs if e["label"] != "Unresolved")
@@ -108,9 +112,9 @@ def score(results: list[dict], cases: dict[str, dict]) -> dict:
     )
     return {
         "end_to_end": {
-            "A1_applicable_recall": ratio(count("Applies", "Applies"), count("Applies")),
+            "A1_applicable_recall": ratio(count("Applies", "Applies"), expected_count("Applies")),
             "A2_applicability_precision": ratio(count("Applies", "Applies"), predicted_applies),
-            "A6_appropriate_escalation": ratio(count("Unresolved", "Unresolved", lambda g: bool(g["missing_evidence"])), count("Unresolved")),
+            "A6_appropriate_escalation": ratio(count("Unresolved", "Unresolved", lambda g: bool(g["missing_evidence"])), expected_count("Unresolved")),
             "label_accuracy": ratio(sum(1 for e, g, _ in pairs if g and g["label"] == e["label"]), len(pairs)),
             "unnecessary_escalation": ratio(sum(1 for e, g, _ in pairs if e["label"] != "Unresolved" and g and g["label"] == "Unresolved"), decidable),
             "zero_tolerance_events": zero_tolerance,
