@@ -513,7 +513,7 @@ The judge and I didn't agree often enough in Task 5.4 for its scores to prove a 
 
 **Why I expected it to help.** AD 2024-05-11 has 23 table rows that read almost the same, and they crowded out the paragraphs the agent needed, which led to missing actions (F1) and extra searches (F3). Matching exact words should find part numbers and paragraph numbers that a search by meaning blurs together, and a row limit should make room for the paragraphs.
 
-**What I changed.** `agent_app/search.py` now ranks passages two ways, by meaning and by exact words (BM25), and combines the rankings with reciprocal rank fusion. It then keeps only the best row from each table. It needs no new package, service or model call.
+**What I changed.** `agent_app/search.py` now ranks passages two ways, by meaning and by exact words (BM25), and combines the rankings with reciprocal rank fusion. It then keeps only the best row from each table. It needs no new package, service or model call. Rank fusion combines two rankings. It isn't reranking, where a second model rescores the results, and I didn't use a reranker.
 
 | Method | Recall@5 | Precision@5 | MRR@5 |
 | --- | ---: | ---: | ---: |
@@ -595,6 +595,8 @@ All versions ran the same 34 requests with the same model, one request at a time
 
 Runs, in order: `20261222-051335`, `20261223-022850`, `20261223-024508`, `20261223-024551` and `20261223-030442`. A second full run of the final version, `20261223-030214`, also completed 29 of 29 tasks with 22 of 22 action checks. It sent six requests at a time, so I don't report its times.
 
+**A better retrieval score didn't mean better answers.** With hybrid search alone, Recall@5 rose from 78.8% to 90.4%, while task completion fell from 89.7% to 82.8% and action completeness from 86.4% to 77.3%. Only one of the three new failures, AD-28, came from the new search. The other two also happened with the old search when I repeated them. The gains came from giving the agent the right facts and moving exact comparisons into code, which brought both measures to 100% on this set.
+
 **What each change did.** Hybrid search improved the retrieval score but not the answers. The key wording fixed every missing action from Task 5. The scope fix restored full screens, and the date check removed the wrong exclusion. Part-number citations also improved: all 18 AD 2024-05-11 findings now cite both the model paragraph and the part-number subparagraph, up from 2 of 18.
 
 ### 6.4 Regression check
@@ -608,7 +610,14 @@ Runs, in order: `20261222-051335`, `20261223-022850`, `20261223-024508`, `202612
 | AD-27 | One directive reviewed instead of three | The first model call narrowed the request. Also happened with the old search. | 4 of 4 |
 | AD-28 | Missing replacement limit | The one-row limit returned a different part's row. | Passed both full runs |
 
-**In the final version, no label, tool check or required action is worse than the baseline.** Two requests are more than 5 seconds slower: AD-21 (26.6 s to 32.0 s) and AD-27 (26.8 s to 35.2 s). Five are more than 5 seconds faster.
+**In the final version, no label, tool check or required action is worse than the baseline.** Two requests are more than 5 seconds slower, and five are more than 5 seconds faster.
+
+| Slower request | Time | Searches | Output tokens |
+| --- | ---: | ---: | ---: |
+| AD-21 | 26.6 s to 32.0 s | 2 to 4 | 1,921 to 2,500 |
+| AD-27 | 26.8 s to 35.2 s | 3 to 4 | 2,127 to 2,736 |
+
+Both ran more searches and wrote about 30% more, which likely explains the extra time. The five faster requests show the opposite: together they went from 30 searches to 14, with answers about the same length or shorter.
 
 **Against the quality bar,** the final version meets A1, A2, A4 and A6. Two targets are still missed, and one is unverified:
 

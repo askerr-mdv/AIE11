@@ -36,7 +36,7 @@ The research instructions are in `system_prompt.md`. Settings and limits are in 
 | `data/raw/*.htm` | Saved Federal Register pages for the three current directives | Downloaded once by `ingestion.build_corpus` |
 | `data/processed/passages.json` | 51 citable passages | Rebuilt by `ingestion.build_corpus` |
 | `data/processed/vectors.json` | Embeddings for the passages | Rebuilt by `ingestion.build_index`, a paid call |
-| `engine_configurations.json` | Six fictional engine records | Edited by hand |
+| `engine_configurations.json` | 14 fictional records for 13 engines | `evaluation/build_v1_1.py` |
 
 Paragraph groups for each directive are set by hand in `PASSAGE_PLAN` in `ingestion/passages.py`. A new directive needs an entry there. After changing passages, run `build_corpus`, then `build_index`, then commit both files. The app refuses to start if the vectors don't match the passages.
 
