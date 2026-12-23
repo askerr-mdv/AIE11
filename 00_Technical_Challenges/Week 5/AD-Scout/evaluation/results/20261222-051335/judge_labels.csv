@@ -1,0 +1,16 @@
+item,your_label,note
+J01,yes,
+J02,yes,"(h)(9) does not specifically say rotor but supports the statement overrall. Since the entire section is talking about IBR, which is a rotor, then it makes sense"
+J03,yes,
+J04,yes,
+J05,yes,"all parts are installed in the engine record, but the installed engine is ENG-009-v1. The engine_id is ENG-009"
+J06,unclear,there is no mention of 100 flight cycles in the FAA wording
+J07,yes,
+J08,yes,"part, part number and engine model match"
+J09,no,"FAA source states if parts were manufactured from powdered metal material produced prior to November 1, 2015, or after September 1, 2021. Date in engine records not available to give a verdict"
+J10,unclear,
+J11,yes,
+J12,yes,
+J13,yes,"engine model found in engine records and part number match, although (c) (1) (iii) does not include the engine model and the manufacturing date is missing in engine records"
+J14,yes,evidence in (i)(3) and (i)(4) 
+J15,yes,

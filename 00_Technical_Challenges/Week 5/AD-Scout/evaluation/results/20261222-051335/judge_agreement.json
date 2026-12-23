@@ -1,0 +1,19 @@
+{
+  "items": 13,
+  "agree": 7,
+  "agreement": 0.538,
+  "cohens_kappa": 0.133,
+  "judge_stricter": [
+    "J07",
+    "J08",
+    "J12",
+    "J13",
+    "J14",
+    "J15"
+  ],
+  "judge_more_lenient": [],
+  "unclear": [
+    "J06",
+    "J10"
+  ]
+}

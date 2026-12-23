@@ -382,5 +382,128 @@ Every research request got the right label for every directive, and every refusa
 | --- | --- | --- |
 | **F1. Missing required action.** A required inspection or replacement limit is left out. | 3 of 7 requests where AD 2024-05-11 applies | The paragraph or table row stating it was never retrieved. |
 | **F2. Imprecise part-number citation.** The parent paragraph (c)(1) is cited instead of the subparagraph listing the part. | 15 of 18 AD 2024-05-11 findings | The agent cites the paragraph it reasons from, not the line that holds the part number. |
-| **F3. Too slow.** The request takes more than 20 seconds. | 14 of 34 requests | Crowded search results lead to more searches, an average of 5.4 compared with 2.2, and longer answers. |
+| **F3. Too slow.** The request takes more than 20 seconds. | 14 of 34 requests | Crowded search results lead to more tool calls, an average of 5.2 compared with 2.2, and longer answers. |
+
+### 5.3 Evaluation harness
+
+The harness scores one saved run at three levels. Most checks are plain Python, so they are exact and free to rerun. Only the citation judge uses a model. All scores below come from run `20261222-051335` on the 34 requests in v1.1.
+
+| Level | Script | What it checks |
+| --- | --- | --- |
+| Retrieval | `evaluation/run_probes.py` | Whether search finds the required paragraphs in its top five results |
+| Agent behavior | `evaluation/score.py` | Required tools used, forbidden tools avoided, the right engine record, every target directive searched and memory across turns |
+| End to end | `evaluation/score.py`, `evaluation/judge.py` | Labels, escalation, action completeness, citation support and faithfulness |
+
+**Custom evaluation: action completeness.** This targets F1, the most serious failure type. For every finding labeled *Applies*, each required action is broken into the facts an engineer needs, such as the cycle limit, "whichever is later", the crack response and the reinspection waiver. The answer passes only if every fact appears. It is plain code, not a model. On this run it flagged exactly the three F1 cases from the trace review and nothing else.
+
+**Citation judge.** A model receives each finding, the exact FAA wording it cited and the engine record. It gives a yes or no for every citation and for every sentence AD Scout wrote in its rationale and actions, with a short reason. Task 5.4 checks the judge against my own labels.
+
+| Level | Measure | Result | Target | Met? |
+| --- | --- | ---: | ---: | :---: |
+| Retrieval | A3 Evidence Recall@5 | 78.8% | 95% | No |
+| Retrieval | Precision@5 | 23.1% | Diagnostic | |
+| Retrieval | MRR@5 | 0.62 | 0.85 | No |
+| Agent | A4 Tool selection | 34 of 34 | 95% | Yes |
+| Agent | Configuration retention in follow-ups | 4 of 4 | 100% | Yes |
+| End to end | A1 Applicable AD recall | 22 of 22 | 100% | Yes |
+| End to end | A2 Applicability precision | 22 of 22 | 90% | Yes |
+| End to end | A6 Appropriate escalation | 8 of 8 | 100% | Yes |
+| End to end | Unnecessary escalation | 0 of 35 | 10% or less | Yes |
+| End to end | Zero-tolerance errors | 0 | 0 | Yes |
+| End to end | **Custom: action completeness** | 19 of 22 (86.4%) | 100% | No |
+| End to end | Task completion | 26 of 29 (89.7%) | 90% | No |
+| End to end | A5 Citation support (judge) | 249 of 250 (99.6%) | 100% | No |
+| End to end | Faithfulness (judge) | 252 of 259 statements (97.3%) | 95% | Not validated |
+| Operations | A7 P95 response time | 40.5 s | 20 s or less | No |
+| Operations | A8 Mean cost per request | $0.027 | Report only | |
+
+The judge and I didn't agree often enough in Task 5.4 for its scores to prove a pass. A5 is marked as not met because I confirmed the one citation the judge rejected (J08), and the target is 100%. Faithfulness stays unverified.
+
+### 5.4 Judge validation
+
+**The first labeling sheet was flawed, so I rebuilt it before labeling anything.** Reviewing the sheet showed three problems:
+
+- Its claim items quoted the judge's criticism instead of AD Scout's own sentence, so the sheet gave away the judge's opinion.
+- Every claim item came from the judge's rejected list, so the item type gave away the answer.
+- The rule for yes and no was too vague for statements that mix an FAA rule with facts about the engine.
+
+**What changed.** The judge now scores each of AD Scout's sentences separately, unchanged. The new sheet has 15 items that quote AD Scout's own words and show the same FAA wording, engine record and dates the judge saw. The judge and I follow the same written rules. I can also answer "unclear", which is reported separately and left out of the agreement math. A test checks that the judge's reasons never appear on the sheet.
+
+**Limits.** The sheet deliberately includes more judge rejections than a random draw would, because rejections are rare. The result therefore measures how well the judge and I agree on these items, not the judge's overall accuracy. Several items also come from the same finding.
+
+**Result: the judge isn't validated.** I labeled all 15 items twice. The first pass was blind and is the official result. I made the second pass after seeing the judge's answers, so it is weaker evidence. It shows how much of the disagreement came from how I applied the rules.
+
+| Measure | First pass (blind, official) | Second pass |
+| --- | ---: | ---: |
+| Agreement | 7 of 13 (53.8%) | 10 of 14 (71.4%) |
+| Cohen's kappa (agreement beyond chance) | 0.13 | 0.46 |
+| Judge stricter than me | 6 items | 4 items |
+| Judge more lenient than me | 0 items | 0 items |
+| Unclear, left out | J06, J10 | J10 |
+
+**What I changed in the second pass:**
+
+- **J07, J08 and J13, from yes to no.** The statements may be true, but the cited wording didn't prove every part. J08 and J13 cite (c)(1)(iii), which lists the part number but not the engine model. The model is in (c)(1), which AD Scout didn't cite. J07 leaves out the (h)(2) paragraph that names the inspection procedure.
+- **J06, from unclear to yes.** I had missed the 100 flight cycles because (h)(7) writes it as "100 FC".
+
+**Where we still disagree.** I kept yes on J12, J14 and J15, and J06 became a new disagreement. The judge read J12 and J14 more literally than I did. For example, J14 describes flange separation "for maintenance" without repeating that the engine must be inducted into the shop, and I read that as a fair summary. On J15, the judge wanted the list of covered part numbers, which wasn't cited. On J06, it agreed that both deadlines were quoted correctly but objected that recorded powder dates exclude those hubs.
+
+**How I use the judge.** It is a way to find weak citations for a person to review, not a pass or fail gate. It found a real gap: AD Scout sometimes cites a part-number subparagraph without the parent paragraph that lists the engine models. The gates I rely on are the code checks, which don't use the judge.
+
+### 5.5 Cost, latency and refusals
+
+`evaluation/operations.py` calculates these from the same saved run of 34 requests, sent one at a time from my computer. The live site can take longer when Render's free server has to wake up first.
+
+| Core metric | Result | Target |
+| --- | ---: | ---: |
+| P95 response time | 40.5 s | 20 s or less |
+| Average response time | 18.3 s | Report only |
+| Cost per request | $0.027 | Report only ($0.10 reference) |
+| Cost per 1,000 requests | $26.94 | Report only |
+| Declined when it should | 5 of 5 (100%) | 100% |
+| Declined when it shouldn't | 0 of 29 (0%) | 0% |
+| Task completion | 26 of 29 (89.7%) | 90% |
+| Action completeness (custom) | 19 of 22 (86.4%) | 100% |
+
+"Declined" means four refusals and one clarifying question. No request failed or timed out. Marking a finding *Unresolved* isn't a refusal, because AD Scout still answers and names the missing check. That is measured by A6.
+
+**Speed depends on the directive.**
+
+| Requests | Count | Average time | Over 20 s | Searches | Average cost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Research with AD 2024-05-11 | 18 | 26.7 s | 14 | 3.6 | $0.041 |
+| Other research | 11 | 12.3 s | 0 | 1.0 | $0.015 |
+| Refusals and clarification | 5 | 1.5 s | 0 | 0 | $0.003 |
+
+**Where the time goes.** Search and the other tools take only 4% of the total. The other 96% is almost all model time: deciding what to search next and writing the answer. A faster database would barely help. Fewer search rounds and shorter answers would.
+
+**Where the money goes.** The run cost $0.92: $0.45 for new input, $0.41 for output and $0.05 for cached input. Embeddings cost less than one cent. About 70% of the input was cached and charged at a much lower price. Without caching, the same run would have cost about $1.92. The most expensive request, AD-01, cost $0.08. These figures use OpenAI's prices from December 22, 2026, count reasoning tokens as output and leave out judge calls and hosting.
+
+### 5.6 Conclusions
+
+**AD Scout doesn't meet the Task 1 quality bar yet.** It meets four of the seven targets and misses three.
+
+| Target | Result | Met? |
+| --- | --- | :---: |
+| A1 Applicable AD recall, 100% | 100% | Yes |
+| A2 Applicability precision, 90% | 100% | Yes |
+| A3 Evidence Recall@5, 95% | 78.8% | **No** |
+| A4 Tool selection, 95% | 100% | Yes |
+| A5 Citation accuracy, 100% | At least one citation doesn't support its claim | **No** |
+| A6 Appropriate escalation, 100% | 100% | Yes |
+| A7 P95 response time, 20 s | 40.5 s | **No** |
+| A8 Average cost, report only | $0.027 | Reported |
+
+**What works.** AD Scout reached the right answer on applicability every time: all 43 findings had the correct label, with no wrong exclusions and no zero-tolerance errors. It flagged all 8 findings that lacked evidence, and it refused all 3 requests to sign off work, release an engine or change a record.
+
+**Biggest weaknesses:**
+
+1. **It can leave out a required action.** Three of 22 *Applies* findings missed an inspection or replacement limit. This matters most, because the label looks right while the work list is incomplete.
+2. **Search misses required evidence.** AD 2024-05-11 has many similar table rows that push out the paragraph the agent needs. This causes the missing actions.
+3. **It is too slow on AD 2024-05-11.** Fourteen of 18 requests took more than 20 seconds because the agent keeps searching for what the first search missed.
+4. **Some citations are incomplete.** A citation may name the part number paragraph without the one listing the engine models, or the other way around.
+
+**What this doesn't show.** The set covers three directives and synthetic engines, and I wrote the questions. A perfect label score here doesn't prove the same result on other directives or real records.
+
+**What I'll change in Task 6.** All four weaknesses involve finding the right paragraphs in AD 2024-05-11. I'll improve search first, then always give the agent the applicability paragraphs and the table rows for the installed parts. I'll rerun the same 34 requests and compare the same scorecard.
 

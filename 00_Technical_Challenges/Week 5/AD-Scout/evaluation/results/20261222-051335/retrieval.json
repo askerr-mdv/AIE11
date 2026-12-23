@@ -1,0 +1,109 @@
+{
+  "evidence_recall_at_5": 0.788,
+  "precision_at_5": 0.231,
+  "mrr_at_5": 0.624,
+  "evidence_recall_at_5_without_filter": 0.658,
+  "probes": [
+    {
+      "case_id": "AD-01",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    },
+    {
+      "case_id": "AD-01",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    },
+    {
+      "case_id": "AD-02",
+      "recall": 0.5,
+      "precision": 0.2,
+      "reciprocal_rank": 0.2,
+      "missed": [
+        "(c)"
+      ]
+    },
+    {
+      "case_id": "AD-03",
+      "recall": 1.0,
+      "precision": 0.4,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    },
+    {
+      "case_id": "AD-04",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 0.25,
+      "missed": []
+    },
+    {
+      "case_id": "AD-04",
+      "recall": 0.75,
+      "precision": 0.8,
+      "reciprocal_rank": 1.0,
+      "missed": [
+        "(a)"
+      ]
+    },
+    {
+      "case_id": "AD-05",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    },
+    {
+      "case_id": "AD-06",
+      "recall": 0.0,
+      "precision": 0.0,
+      "reciprocal_rank": 0.0,
+      "missed": [
+        "(c)(1)(iv)",
+        "(c)(2)"
+      ]
+    },
+    {
+      "case_id": "AD-07",
+      "recall": 0.0,
+      "precision": 0.0,
+      "reciprocal_rank": 0.0,
+      "missed": [
+        "(c)(1)(iii)",
+        "(c)(2)"
+      ]
+    },
+    {
+      "case_id": "AD-08",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 0.3333333333333333,
+      "missed": []
+    },
+    {
+      "case_id": "AD-09",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 0.3333333333333333,
+      "missed": []
+    },
+    {
+      "case_id": "AD-11",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    },
+    {
+      "case_id": "AD-12",
+      "recall": 1.0,
+      "precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "missed": []
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "J01": {
+    "kind": "citation",
+    "case_id": "AD-27",
+    "ad_id": "2025-26-04",
+    "judge_says_supported": true
+  },
+  "J02": {
+    "kind": "citation",
+    "case_id": "AD-21",
+    "ad_id": "2025-26-04",
+    "judge_says_supported": true
+  },
+  "J03": {
+    "kind": "citation",
+    "case_id": "AD-17",
+    "ad_id": "2025-26-04",
+    "judge_says_supported": true
+  },
+  "J04": {
+    "kind": "citation",
+    "case_id": "AD-34",
+    "ad_id": "2025-26-04",
+    "judge_says_supported": true
+  },
+  "J05": {
+    "kind": "citation",
+    "case_id": "AD-10",
+    "ad_id": "2024-05-11",
+    "judge_says_supported": false
+  },
+  "J06": {
+    "kind": "citation",
+    "case_id": "AD-26",
+    "ad_id": "2024-05-11",
+    "judge_says_supported": true
+  },
+  "J07": {
+    "kind": "claim",
+    "case_id": "AD-12",
+    "ad_id": "2024-05-11",
+    "judge_says_supported": false
+  },
+  "J08": {
+    "kind": "citation",
+    "case_id": "AD-06",
+    "ad_id": "2024-05-11",
+    "judge_says_supported": true
+  },
+  "J09": {
+    "kind": "claim",
+    "case_id": "AD-22",
+    "ad_id": "2024-05-11",
+    "judge_says_supported": false
+  },
+  "J10": {
+    "kind": "claim",
+    "case_id": "AD-24",
+    "ad_id": "2025-26-04",
+    "judge_says_supported": false
+  },
+  "J11": {
+    "kind": "claim",
+    "case_id": "AD-01",
+    "ad_id": "2023-20-11",
+    "judge_says_supported": false
+  },
+  "J12": {
+    "kind": "claim",
+    "case_id": "AD-20",
+    "ad_id": "2024-05-11",
+    "judge_says_supported": false
+  },
+  "J13": {
+    "kind": "citation",
+    "case_id": "AD-26",
+    "ad_id": "2024-05-11",
+    "judge_says_supported": false
+  },
+  "J14": {
+    "kind": "citation",
+    "case_id": "AD-26",
+    "ad_id": "2024-05-11",
+    "judge_says_supported": false
+  },
+  "J15": {
+    "kind": "citation",
+    "case_id": "AD-01",
+    "ad_id": "2024-05-11",
+    "judge_says_supported": true
+  }
+}

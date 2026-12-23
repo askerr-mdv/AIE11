@@ -18,7 +18,7 @@ I read all 34 LangSmith traces from the first full run: every tool call and its 
 | F2 | **Imprecise part-number citation.** The answer cites the parent paragraph (c)(1) or (c) for a part-number match, instead of the subparagraph that lists that part number. | 15 of 18 findings for AD 2024-05-11 | The finding is right, but the engineer must search the paragraph to verify the part. |
 | F3 | **Too slow.** The request takes longer than the 20-second target. | 14 of 34 requests (41%), every one involving AD 2024-05-11 | The engineer waits up to 52 seconds. P95 is 40.5 seconds. |
 
-F1 and F3 share a cause. AD 2024-05-11 has 23 similar table rows, which crowd the paragraph the agent needs out of the top results (the same crowding behind the 78.8% retrieval baseline). The agent then runs more searches: an average of 5.4 tool calls on slow requests compared with 2.2 on fast ones. It also writes longer answers, about 2,000 output tokens compared with 860. Four slow answers (AD-01, AD-04, AD-20 and AD-22) add conditional HPT hub inspections from (g) and (h)(7) for serial listings the record doesn't contain. Those are correctly marked as conditional, but they add length.
+F1 and F3 share a cause. AD 2024-05-11 has 23 similar table rows, which crowd the paragraph the agent needs out of the top results (the same crowding behind the 78.8% retrieval baseline). The agent then runs more searches: an average of 5.2 tool calls on slow requests compared with 2.2 on fast ones. It also writes longer answers, about 2,000 output tokens compared with 860. Four slow answers (AD-01, AD-04, AD-20 and AD-22) add conditional HPT hub inspections from (g) and (h)(7) for serial listings the record doesn't contain. Those are correctly marked as conditional, but they add length.
 
 ## Notes on each failing trace
 
@@ -46,5 +46,5 @@ The other 17 traces had no problems: AD-02, AD-03, AD-05, AD-08, AD-09, AD-13, A
 
 ## What this means for the next steps
 
-- **Custom evaluation (Task 5.4).** F1 is the costliest failure, so the custom check will test action completeness for AD 2024-05-11: every affected part's inspection, crack response and replacement limit must appear with its numbers.
+- **Custom evaluation (Task 5.3).** F1 is the costliest failure, so the custom check will test action completeness for AD 2024-05-11: every affected part's inspection, crack response and replacement limit must appear with its numbers.
 - **Improvements (Task 6).** Hybrid search with a limit on similar table rows targets the crowding behind F1 and F3. Always giving the agent paragraphs (a) and (c), and the table rows for the installed part numbers, targets F1 and F2 directly.

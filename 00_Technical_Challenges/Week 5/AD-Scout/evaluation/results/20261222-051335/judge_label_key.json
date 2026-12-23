@@ -1,0 +1,122 @@
+{
+  "J01": {
+    "kind": "citation",
+    "case_id": "AD-27",
+    "ad_id": "2023-20-11",
+    "item": "(f)",
+    "judge_says_supported": true,
+    "judge_reason": "Paragraph (f) requires compliance within the specified times unless already done."
+  },
+  "J02": {
+    "kind": "statement",
+    "case_id": "AD-18",
+    "ad_id": "2024-05-11",
+    "item": "If any crack indication is found during a required AUSI, remove and replace the rotor with an eligible part before further flight.",
+    "judge_says_supported": true,
+    "judge_reason": "Paragraph (h)(9) requires removal and eligible replacement before further flight after any crack indication during a required AUSI."
+  },
+  "J03": {
+    "kind": "citation",
+    "case_id": "AD-21",
+    "ad_id": "2025-26-04",
+    "item": "(a)",
+    "judge_says_supported": true,
+    "judge_reason": "The paragraph expressly gives February 17, 2026, as the effective date."
+  },
+  "J04": {
+    "kind": "statement",
+    "case_id": "AD-18",
+    "ad_id": "2024-05-11",
+    "item": "PW1129G-JM is Group 2.",
+    "judge_says_supported": true,
+    "judge_reason": "Paragraph (i)(2) lists PW1129G-JM in Group 2."
+  },
+  "J05": {
+    "kind": "citation",
+    "case_id": "AD-21",
+    "ad_id": "2024-05-11",
+    "item": "(c)(1)",
+    "judge_says_supported": true,
+    "judge_reason": "The paragraph lists PW1130G-JM and each installed part number for its corresponding component."
+  },
+  "J06": {
+    "kind": "statement",
+    "case_id": "AD-04",
+    "ad_id": "2024-05-11",
+    "item": "HPT hubs, conditional on serial-number match: SI 149F-23 Tables 1\u20134 trigger the retained crack AUSI within 30 days after August 28, 2023 under (g)(1) or (g)(2); SI 198F-23 Tables 1\u20134 trigger the crack AUSI within 100 flight cycles after April 11, 2024 under (h)(7).",
+    "judge_says_supported": false,
+    "judge_reason": "Both deadlines are quoted correctly, but a serial-number match does not override the recorded powder dates that exclude these hubs under (c)(2)."
+  },
+  "J07": {
+    "kind": "statement",
+    "case_id": "AD-20",
+    "ad_id": "2024-05-11",
+    "item": "Under (h)(2), perform an angled ultrasonic scan inspection (AUSI) for cracks per PW ASB 0225, Issue 002, paragraph 1.D.(7)(a), subject to the serial-number-specific requirements below.",
+    "judge_says_supported": false,
+    "judge_reason": "The supplied wording does not establish that paragraph (h)(2) requires ASB 0225 paragraph 1.D.(7)(a)."
+  },
+  "J08": {
+    "kind": "citation",
+    "case_id": "AD-26",
+    "ad_id": "2024-05-11",
+    "item": "(c)(1)(iii)",
+    "judge_says_supported": false,
+    "judge_reason": "The excerpt lists rear hub P/N 30G4008 but does not establish that the PW1133G-JM is a covered model."
+  },
+  "J09": {
+    "kind": "statement",
+    "case_id": "AD-26",
+    "ad_id": "2024-05-11",
+    "item": "Remove the affected P/N 30G4008 hub from service and replace it with an eligible part at the first HPC or HPT engine shop visit after April 11, 2024, whichever occurs first.",
+    "judge_says_supported": false,
+    "judge_reason": "Table 3 sets that deadline for groups 1 and 2, but the supplied material does not establish that this engine belongs to either group."
+  },
+  "J10": {
+    "kind": "statement",
+    "case_id": "AD-26",
+    "ad_id": "2024-05-11",
+    "item": "That combination triggers paragraph (c)(3); the unchecked SB 0209 Issue 002 entry does not prevent this determination.",
+    "judge_says_supported": true,
+    "judge_reason": "The rear hub meets both conditions in (c)(3), which does not require an SB 0209 Issue 002 check."
+  },
+  "J11": {
+    "kind": "citation",
+    "case_id": "AD-04",
+    "ad_id": "2024-05-11",
+    "item": "(c)(3)",
+    "judge_says_supported": true,
+    "judge_reason": "The paragraph makes the part subject when both the original powder date and the specified SI listing are absent."
+  },
+  "J12": {
+    "kind": "statement",
+    "case_id": "AD-22",
+    "ad_id": "2024-05-11",
+    "item": "Perform an angled ultrasonic scan inspection (AUSI) for cracks on the affected second-stage hub per PW ASB 0225 Issue 002, paragraph 1.D.(7)(b).",
+    "judge_says_supported": false,
+    "judge_reason": "Paragraph (h)(2) requires AUSI for cracks but does not explicitly map paragraph 1.D.(7)(b) to the second-stage hub."
+  },
+  "J13": {
+    "kind": "statement",
+    "case_id": "AD-26",
+    "ad_id": "2024-05-11",
+    "item": "The PW1133G-JM and installed HPC rear hub P/N 30G4008 match paragraph (c)(1)(iii).",
+    "judge_says_supported": false,
+    "judge_reason": "The installed hub part number matches, but the supplied paragraph does not identify the PW1133G-JM model."
+  },
+  "J14": {
+    "kind": "statement",
+    "case_id": "AD-01",
+    "ad_id": "2024-05-11",
+    "item": "H-flange separation for maintenance is an HPC visit; M-flange separation for maintenance is an HPT visit.",
+    "judge_says_supported": false,
+    "judge_reason": "Flange separation alone does not establish a shop visit because both definitions also require induction into the shop."
+  },
+  "J15": {
+    "kind": "statement",
+    "case_id": "AD-26",
+    "ad_id": "2024-05-11",
+    "item": "The other four listed parts have recorded powder production dates after September 1, 2021, and are excluded under paragraph (c)(2).",
+    "judge_says_supported": false,
+    "judge_reason": "All four dates are after the cutoff, but the supplied wording does not establish that those four part numbers are listed in (c)(1)."
+  }
+}

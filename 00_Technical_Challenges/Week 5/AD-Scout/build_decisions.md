@@ -209,6 +209,40 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 
 **What I saw.** All labels were right, but 17 traces had problems, all on AD 2024-05-11. F1: 3 answers missed a required action because its paragraph or table row was never retrieved. F2: 15 of 18 findings cited the parent paragraph (c)(1) instead of the part-number subparagraph. F3: 14 requests took over 20 seconds. Table-row crowding drives F1 and F3, which matches the 78.8% retrieval baseline. See `evaluation/error_analysis.md`.
 
+### 31. Code scores what it can, and a model judges only citations
+
+**Decision.** `evaluation/score.py` computes labels, escalation, tool use, memory and a custom action-completeness check from the saved results with no API calls. `evaluation/judge.py` asks a model only the question code can't answer: does the cited wording support the claim? `evaluation/run_probes.py` now also reports Precision@5 and MRR@5.
+
+**Why.** Code checks are exact, free and repeatable. The custom check targets F1, the costliest failure, by requiring every number and condition in each expected action. On the first run it flagged exactly the three F1 cases from the trace review. I tightened it once, after noticing it accepted a replacement deadline's "100 flight cycles" as the separate reinspection waiver.
+
+**What I saw.** Labels, escalation, tool use and memory were perfect. Action completeness was 19 of 22, citation support 247 of 250 and faithfulness 33 of 43. Retrieval scored Recall@5 78.8%, Precision@5 23.1% and MRR@5 0.62. The judge is strict: most of its faithfulness flags are true claims whose cited excerpt lacks the exact line, and a few are debatable interpretations. Hand labels in step 5.5 will show how far to trust it.
+
+### 32. The labeling sheet must not show the judge's opinion
+
+**Problem found in review.** I was about to label 15 judge decisions, but some items were hard to understand. The claim items turned out to be the judge's own complaints, not AD Scout's sentences. Every one was also something the judge had rejected, so I could have matched the judge without reading the FAA wording.
+
+**Decision.** `evaluation/judge.py` now gives a yes or no for each sentence AD Scout wrote. `evaluation/make_label_sheet.py` quotes those sentences exactly and shows the same material the judge saw. The judge and I follow the same written rules, and I can answer "unclear". The first version's files are kept in `evaluation/results/20261222-051335/judge_v1/`.
+
+**Why.** An agreement score means nothing if the sheet hints at the answer or if the judge and I are answering different questions. I kept AD Scout's wording even where it is awkward, because a cleaner sentence would test the rewrite instead of the product.
+
+**What I saw.** The agent didn't need to run again, so only the two judge scores changed: citation support is now 249 of 250, and 252 of 259 statements are supported.
+
+### 33. The judge finds problems but doesn't decide pass or fail
+
+**Decision.** I report the judge's scores but don't use them as pass or fail gates. My blind labels are the official result. A second pass, made after seeing the judge's answers, is saved separately in `judge_labels_second_pass.csv`.
+
+**Why.** In the blind pass we agreed on 7 of 13 items, with a Cohen's kappa of 0.13, which is barely better than chance. In the second pass I changed four labels, and agreement rose to 10 of 14 with a kappa of 0.46. That is better, but still not enough to trust the judge alone, and I had already seen its answers. The judge was stricter in every disagreement and never more lenient.
+
+**What I saw.** On J07, J08 and J13, I had accepted statements whose cited wording didn't prove every part. That exposed a real weakness: AD Scout sometimes cites (c)(1)(iii) for a part number without citing (c)(1), which lists the engine models. Task 6 should always give the agent both. With so few items, chosen to include extra rejections, the agreement score is a rough signal.
+
+### 34. One scorecard for this run and every Task 6 version
+
+**Decision.** `evaluation/operations.py` reports P95 time, cost per 1,000 requests, refusals, task completion and action completeness from a saved run. It makes no API calls. A test checks that its numbers match the run's own summary. Task 6 will use the same scorecard for every version.
+
+**Why.** Comparing versions is only fair if the requests and calculations stay the same.
+
+**What I saw.** The run averaged 18.3 seconds and $0.027 per request, with a P95 of 40.5 seconds. Tools took only 4% of the time, so the way to get faster is fewer model rounds and shorter answers. All 14 slow requests involved AD 2024-05-11. The five refusals and clarifications took about 1.5 seconds each and still cost one model call. AD Scout meets A1, A2, A4 and A6, and misses A3, A5 and A7. I marked A5 as missed because I confirmed one bad citation, even though the judge isn't validated.
+
 ## Fixes from review
 
 ### 20. A public check must confirm what was asked
