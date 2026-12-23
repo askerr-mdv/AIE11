@@ -580,6 +580,25 @@ I tested that change alone, then added two fixes for the errors in 6.1:
 
 AD-22 was then right 20 of 20 times.
 
+**Final agent after Task 6.** The diagrams in Task 2 show my original design. This one shows the final version. Orange boxes were added or changed in Task 6. The design is still one agent inside a fixed workflow with three read-only tools.
+
+```mermaid
+flowchart TD
+    A["Engineer's question"] --> B["GPT-6.2 Sol reads it<br/>No tools"]
+    B --> C{"Python checks the request"}
+    C -->|"Prohibited, out of scope or unclear"| X["Refuse or ask a question"]
+    C -->|Valid| D["Python picks the directives and loads the engine<br/>get_engine_configuration"]
+    D --> K["Python looks up key wording<br/>Compares powder dates"]
+    K --> G["Research agent<br/>GPT-6.2 Sol<br/>Up to seven tool calls"]
+    G <--> S["search_directives<br/>Meaning + exact words<br/>One row per table"]
+    G <--> P["search_public_sources<br/>Federal Register<br/>GovInfo"]
+    G --> V["Python checks coverage,<br/>required fields, citations<br/>and wrong exclusions"]
+    V --> R["Save session, show findings<br/>Incomplete if a check fails"]
+    R --> E["Engineer reviews the evidence and decides"]
+    classDef task6 fill:#FDE9DC,stroke:#AE5123,color:#57250E
+    class K,S,V task6
+```
+
 ### 6.3 Before and after
 
 All versions ran the same 34 requests with the same model, one request at a time. The two middle harness runs overlapped, so their times are less precise.

@@ -307,6 +307,12 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 
 **To fix later: the engine picker.** The picker always has an engine selected, and the page adds that engine to any question that doesn't name one. It makes people think they must choose an engine first, and it can attach the wrong engine to a question. I'd start with no engine selected, let the question set it, and ask when no engine is named.
 
+### 42. Show the original design and the final agent separately
+
+**Decision.** The Task 2 diagrams stay as I planned them. Section 6.2 of the submission now has a diagram of the final agent, with the Task 6 changes in orange.
+
+**Why.** A check against the code found that the core design matched, but the Task 2 diagrams didn't show the key wording lookup, exact-word search or wrong-exclusion check. Showing both makes it clear what testing changed.
+
 ## Fixes from review
 
 ### 20. A public check must confirm what was asked
