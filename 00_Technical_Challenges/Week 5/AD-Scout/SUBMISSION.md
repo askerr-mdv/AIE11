@@ -228,7 +228,7 @@ These timing rules assume the work has not already been completed. The synthetic
 
 ### 2.5 Infrastructure design
 
-A single FastAPI service serves the browser interface and runs the LangChain agent. The engineer can open the same URL on a phone or laptop. The evaluation runner calls the same workflow as the web page and keeps the expected answers outside the application.
+A single FastAPI service serves the browser interface and runs the LangChain agent. The engineer can open the same URL on a phone or laptop. The evaluation runner calls a local copy of the same workflow on my computer and keeps the expected answers outside the application.
 
 ```mermaid
 flowchart TD
@@ -236,28 +236,30 @@ flowchart TD
     subgraph Host["Render web service · one Python worker"]
         API["FastAPI · web pages and API"] <--> H["Python workflow and LangChain agent"]
         H <--> S["Session memory · InMemorySaver"]
-        H --> R["Read-only research tools"]
         H --> D["Engine lookup and AD inventory"]
-        R --> Q["Local Qdrant · FAA passages"]
+        H --> R["Read-only research tools"]
+        R --> Q["Local Qdrant + exact-word search<br/>FAA passages"]
     end
     H <-->|Model calls| O["OpenAI Responses API"]
     H -.->|Run traces| T["LangSmith"]
     R <-->|Query vectors| E["OpenAI embeddings"]
-    R <-->|Public verification| F["Federal Register"]
-    V["Python evaluation runner"] -->|Unlabeled requests| H
-    T -.->|Recorded steps| V
-    G["Versioned test cases"] --> V
+    R <-->|Public verification| F["Federal Register and GovInfo"]
+    subgraph Local["My computer · evaluation"]
+        G["Versioned test cases"] --> V["Python evaluation runner"]
+        V <-->|"Questions out, reports back"| L["Local copy of the same workflow"]
+    end
+    L -.->|Run traces| T
 ```
 
 | Component | Choice and rationale | Alternatives considered |
 | --- | --- | --- |
 | Embedding model | OpenAI `text-embedding-3-small` provides a low-cost retrieval baseline and uses the same provider as the reasoning model. | `text-embedding-3-large`, open-source embeddings |
-| Vector database | Local Qdrant avoids managing a separate database service and supports hybrid search if vector search misses exact part numbers. | Qdrant Cloud, Chroma, pgvector |
+| Vector database | Local Qdrant avoids managing a separate database service. After vector search missed required evidence, Task 6 added exact-word search in Python and combined the two rankings. | Qdrant Cloud, Chroma, pgvector |
 | Tracing | LangSmith integrates with LangChain so reviewers can follow model calls, tool execution and retrieved evidence in a single trace. | Langfuse, Arize Phoenix |
-| Evaluation | Python checks labels, evidence IDs and tool calls against the reference answers, while human reviewers assess whether the evidence supports each claim and the answer covers every required action. | DeepEval, Ragas, LangSmith evaluations |
+| Evaluation | Python checks labels, evidence IDs and tool calls against the reference answers, including whether each answer covers every required action. A person reviews whether the evidence supports each claim. I also tested a model as a citation judge, but it wasn't validated, so it doesn't decide a pass or fail. | DeepEval, Ragas, LangSmith evaluations |
 | User interface | FastAPI serves responsive HTML, CSS and JavaScript so engineers can use the same application on phones and laptops. | Next.js, Streamlit |
 | Deployment | A single Render web service hosts the interface and API, simplifying deployment and keeping follow-up requests on the same Python worker. | Vercel, FastAPI Cloud |
-| Public data | The Federal Register API allows lookups by document number without an API key and links to official PDFs on GovInfo for verification. | Tavily, general web search |
+| Public data | The Federal Register API finds a rule by its AD number without an API key. AD Scout then reads the official text on GovInfo to verify it. | Tavily, general web search |
 | Session memory | LangGraph’s `InMemorySaver` preserves context across follow-up questions within a session without a separate database. | PostgreSQL checkpointer, Redis |
 | Engine configurations | Versioned JSON files reproduce the synthetic engine records and dated directive inventory for each test with minimal setup. | SQLite, PostgreSQL |
 

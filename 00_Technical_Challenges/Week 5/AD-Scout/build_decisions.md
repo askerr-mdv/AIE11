@@ -313,6 +313,12 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 
 **Why.** A check against the code found that the core design matched, but the Task 2 diagrams didn't show the key wording lookup, exact-word search or wrong-exclusion check. Showing both makes it clear what testing changed.
 
+### 43. Correct the infrastructure details in section 2.5
+
+**Problem found in review.** The technology choices were right, but some connections weren't. The diagram put the evaluation runner's requests inside Render and showed LangSmith feeding it. The table said public lookups use a document number.
+
+**Decision.** I corrected the diagram and table in `SUBMISSION.md` and `architecture_decision.md`. The evaluation runs a local copy of the workflow on my computer and records its own results. Public lookups use the AD number, then read the official text on GovInfo. Search combines Qdrant with exact-word search in Python. No technology choice or alternative changed.
+
 ## Fixes from review
 
 ### 20. A public check must confirm what was asked
