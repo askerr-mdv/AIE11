@@ -4,7 +4,7 @@
   "directives": [
     {
       "ad_id": "2023-20-11",
-      "topic": "HPC rear hub: hubs whose serial numbers are listed in a service bulletin, after worn knife edge coating was misjudged",
+      "topic": "High-pressure compressor rear hub: hubs whose serial numbers are listed in a service bulletin, after worn knife edge coating was misjudged",
       "status": "current",
       "effective_date": "2023-11-01",
       "fr_document": "2023-23929",
@@ -14,7 +14,7 @@
     },
     {
       "ad_id": "2024-05-11",
-      "topic": "Powdered metal parts: HPC rotors, HPC rear hub and HPT hubs, with ultrasonic inspections and replacement limits",
+      "topic": "Powdered metal parts: high-pressure compressor rotors and rear hub, and high-pressure turbine hubs, with ultrasonic inspections and replacement limits",
       "status": "current",
       "effective_date": "2024-04-11",
       "fr_document": "2024-06419",

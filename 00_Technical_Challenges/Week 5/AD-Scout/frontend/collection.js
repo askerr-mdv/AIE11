@@ -1,11 +1,12 @@
-import { button, formatDate, icon, link, make, openPanel, symbol } from "./ui.js";
+import { formatDate } from "./dates.js";
+import { button, icon, link, make, openPanel, symbol } from "./ui.js";
 
 const PART_NAMES = {
-  HPC_IBR7: "HPC 7th-stage rotor",
-  HPC_IBR8: "HPC 8th-stage rotor",
-  HPC_REAR_HUB: "HPC rear hub",
-  HPT_HUB1: "HPT 1st-stage hub",
-  HPT_HUB2: "HPT 2nd-stage hub",
+  HPC_IBR7: "High-pressure compressor 7th-stage rotor",
+  HPC_IBR8: "High-pressure compressor 8th-stage rotor",
+  HPC_REAR_HUB: "High-pressure compressor rear hub",
+  HPT_HUB1: "High-pressure turbine 1st-stage hub",
+  HPT_HUB2: "High-pressure turbine 2nd-stage hub",
 };
 
 export function recordName(record) {
@@ -36,6 +37,7 @@ export function showEngines(collection, selected, onPick, selecting = false) {
     options.push(
       button("send", ["View selected record"], () => showRecord(collection, selected, selected, onPick)),
     );
+  if (selecting && selected) options.unshift(button("link", [icon("x", 15), "Clear engine"], () => onPick(null)));
   openPanel(
     selecting ? "Select an engine" : "Engine records",
     make("p", {
@@ -148,14 +150,14 @@ export function showDirectives(collection) {
     }
   }
   openPanel(
-    "Directive collection",
+    "Directives",
     make("p", {
       text:
         "As of " +
         formatDate(collection.assessment_date) +
         " · " +
         collection.directives.length +
-        " directives in scope. Other FAA directives may apply outside this collection.",
+        " directives. Other FAA directives may apply.",
     }),
     ...sections,
   );

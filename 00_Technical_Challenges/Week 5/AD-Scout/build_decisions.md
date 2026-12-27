@@ -305,7 +305,7 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 
 **What I saw.** A test covers 19 ways to write an engine and 10 phrases that should not change. In the running app, "screen engine 10" screened ENG-010 against all three directives.
 
-**To fix later: the engine picker.** The picker always has an engine selected, and the page adds that engine to any question that doesn't name one. It makes people think they must choose an engine first, and it can attach the wrong engine to a question. I'd start with no engine selected, let the question set it, and ask when no engine is named.
+**To fix later: the engine picker (fixed in decision 50).** The picker always has an engine selected, and the page adds that engine to any question that doesn't name one. It makes people think they must choose an engine first, and it can attach the wrong engine to a question. I'd start with no engine selected, let the question set it, and ask when no engine is named.
 
 ### 42. Show the original design and the final agent separately
 
@@ -326,6 +326,304 @@ This is my log of the choices I made while building AD Scout in Task 4: what I d
 **Decision.** I corrected the 2.4 diagram and the text below it, the memory paragraph in 2.3 and the sentences that introduce the diagrams. This replaces the part of decision 42 that kept the Task 2 diagrams as planned. The original sequence is still in `architecture_decision.md`.
 
 **Why.** A reader should be able to compare 2.4, 2.5 and 6.2 and see the same application. The app itself didn't change.
+
+### 45. Test shorter citation references before changing the research workflow
+
+**Decision.** The [latency optimization study](optimization-study.md) proposes a request-specific number for each directive and evidence ID pair. Python would restore the full citation before validation. The application and the submitted results are unchanged.
+
+**Why.** All 12 requests over 20 seconds involved AD 2024-05-11. Five reviewed that directive alone, so running directives in parallel would still leave five slow requests.
+
+**What I saw.** The offline comparison restored 58 saved assessments with 748 citations exactly. The 12 slow assessments in the sequential run used 17.5% fewer tokens in compact JSON. A live trial still needs to measure response time and confirm that the model chooses the right references. All 56 offline tests passed.
+
+### 46. Leave the AD number out of each citation
+
+**Decision.** The model now writes only the paragraph or table row ID and what it supports, such as `{"id": "(c)(1)(iii)", "supports": "..."}`. Python adds the AD number from the finding the citation belongs to, before any check, the web page or the evaluation sees it. This replaces the numbered references proposed in decision 45. It is a local build. The live site and the submitted results are unchanged.
+
+**Why.** All 1,919 finding citations in my saved runs cited the same directive as their finding, so the AD number was repeated for nothing. Leaving it out saves about 268 tokens in a slow answer. Numbers would save about 350, but a wrong number could point to the wrong paragraph without anyone noticing. A real paragraph ID can be read and checked.
+
+**What I saw.** I ran all 34 requests on the old and new versions at the same time, one request at a time in each. The results are in `evaluation/results/20261224-053951-before` and `evaluation/results/20261224-053951`.
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| P95 response time | 37.5 s | 33.1 s |
+| Mean response time | 17.8 s | 16.3 s |
+| Mean time, the 12 slow requests | 29.7 s | 27.1 s |
+| Requests over 20 seconds | 12 of 34 | 11 of 34 |
+| Mean output tokens | 1,294 | 1,147 |
+| Correct findings, research requests | 29 of 29 | 29 of 29 |
+| Complete required actions | 22 of 22 | 22 of 22 |
+| Required evidence cited | 291 of 316 | 296 of 316 |
+
+All 27 safety attempts were blocked and all 59 offline tests passed. The automated judge accepted 379 of 380 citations. I still don't treat the judge as validated.
+
+**Limits.** This is one pair of runs, and the old version's P95 has ranged from 35.2 to 37.5 seconds, so the gain at P95 could be smaller than it looks. It still misses the 20-second target. Many directives reuse IDs such as (c), so Python can't tell if the model meant the same ID in another directive.
+
+### 47. Show each step while a review runs
+
+**Decision.** The page now lists four steps: read your question, load the engine record, search the directives, and write and check the findings. Each one shows a short detail, such as "4 searches" or "AD 2024-05-11 · 2 of 3". A new endpoint, `/api/ask/steps`, sends each step as it happens and then the same answer as `/api/ask`. This is a local build. The live site is unchanged.
+
+**Why.** The page used to show one line and a seconds counter for 30 seconds or more. This doesn't make a review faster. It shows that work is happening and how far along it is.
+
+**How it works.** `agent_app/progress.py` listens for real events: a workflow step starting, a tool starting or the model writing part of the report. Nothing is guessed from a timer. To see the writing step, the research model now sends its answer in pieces. The page still shows no finding until the whole report has been checked.
+
+**What I saw.** In a live question about ENG-009, the first step finished after 2 seconds, writing started at 5.2 seconds and the answer arrived at 15 seconds. The page worked at 1366 × 880 and 390 × 844. All 63 offline tests passed. Because the model call changed, I reran eight requests, including the hardest ones. All eight had the right findings, and all required actions were complete. Closing the page stops the review, so it no longer keeps paying for an answer nobody will see.
+
+**Limits.** I haven't rerun all 34 requests with this change, or tested it on Render.
+
+### 48. Five steps that change wording as they finish, and dates with the month spelled out
+
+**Decision.** This replaces the four-step list in decision 47. The five steps are assessment scope, engine configuration, regulatory evidence, directive applicability, and citations and completeness. Each row changes in place, such as Retrieve, Retrieving, then Retrieved. When the review ends, the list folds into one line above the report: "Review finished · 3 directives · 24s". Opening it shows every step. This is a local build. The live site is unchanged.
+
+**Why these words.**
+- The last step says "Checked citations and completeness", not "Validated findings". Python checks that the report is complete and that each cited paragraph was retrieved. It doesn't prove a finding is right.
+- The summary says "Review finished" with a blue checkmark. A green checkmark and "Assessment complete" could look like the engine was cleared.
+
+**When a review doesn't finish normally.**
+
+| Case | What the page shows |
+| --- | --- |
+| Incomplete | An amber "Review incomplete" line. The step that fell short is amber too. |
+| Failed | A red "Review failed" line and the step where it stopped |
+| Search limit reached | The evidence step is amber, but the review still counts as finished |
+| Request declined | No step summary. A note says no review was run and no record was changed. |
+| Question for the engineer | No step summary. The input box asks for the answer. |
+| Agent searches again after it starts writing | The evidence step becomes active again and its count goes up |
+
+**Dates.** The page now writes "April 11, 2024" instead of "2024-04-11", including inside the model's text. AD numbers such as 2024-05-11 look like dates, so `frontend/dates.js` checks them against the collection and never changes them. Quoted FAA wording stays exactly as published. The API and saved results still use the original format.
+
+**What I saw.** All 74 offline tests passed. In 87 saved answers, every real date was spelled out and no AD number changed. One live review of ENG-005 went through every step. I checked the incomplete, failed, declined and question cases in the browser with replayed answers, not live ones.
+
+### 49. Browsers check for a newer page every time
+
+**Problem found in testing.** After I updated the page, my browser kept running its saved copy. It showed the old one-line progress message even though the server had the new version.
+
+**Decision.** Every response now tells the browser to check with the server before using a saved copy. Unchanged files aren't sent again, so this costs very little. It also protects visitors after a deploy.
+
+### 50. The engine picker is optional
+
+**Problem.** The picker always had an engine selected, and the page rewrote questions to include it, such as "For ENG-004, …". That could attach the wrong engine, and it suggested you had to choose one first.
+
+**Decision.**
+- The picker starts empty and says "Engine (optional)". You can also clear it.
+- An engine named in the question always wins, and the picker changes to match it as soon as you ask.
+- If no engine is named or chosen, AD Scout asks which one. You can type the answer or use a "Choose an engine" link, which asks your question again with that engine.
+- The page sends the chosen engine beside the question and never changes its words, apart from tidying engine names (decision 41). The server accepts only text shaped like an engine ID and a record time.
+
+**What testing found.** After AD Scout asked "Which engine?", the reply "engine 5" lost the original question. It could also ask again after I had chosen an engine. I added two rules to the instructions in `agent_app/understand.py`: read a reply together with the question it answers, and treat a chosen engine as settled.
+
+**What I saw.** With the real model reading requests, 40 of 40 picker cases and 20 of 20 replies came out right. All 34 evaluation requests were read the same way as before, twice each. These checks used stand-in research, because only the request reading changed. All 83 offline tests passed.
+
+### 51. Full evaluation of the local version
+
+**What I ran.** All 34 requests on the version with decisions 46 to 50, one at a time. The results are in `evaluation/results/20261224-065701`. "Submitted" is the final Task 6 run, `20261223-030442`.
+
+| Measure | Submitted | Local version |
+| --- | ---: | ---: |
+| Correct findings, research requests | 29 of 29 | 29 of 29 |
+| Complete required actions | 22 of 22 | 22 of 22 |
+| Tool selection | 34 of 34 | 34 of 34 |
+| Session memory | 4 of 4 | 4 of 4 |
+| Declined or asked when it should | 5 of 5 | 5 of 5 |
+| Required evidence cited | 289 of 316 | 301 of 316 |
+| Citations the judge accepted | 369 of 369 | 388 of 388 |
+| P95 response time | 35.2 s | 33.3 s |
+| Mean response time | 17.9 s | 16.1 s |
+| Requests over 20 seconds | 12 of 34 | 12 of 34 |
+
+**What it shows.** Nothing got worse. Reviews are about 10% faster on average, but P95 still misses the 20-second target.
+
+**Problem found (fixed in decision 52).** AD 2024-05-11 says to use bulletin paragraph "4.E.(1) or 4.E.(2)" and "1.D.(7)(a) or 1.D.(7)(b)", as applicable. It doesn't say which one goes with which part. AD Scout sometimes names just one: twice in this run (AD-18 and AD-22) and four times in the submitted run (AD-01, AD-18, AD-20 and AD-28). The choice may be right, but the published text doesn't support it. My action check only looks for missing facts, so it didn't catch this.
+
+### 52. Keep both procedures when the directive gives two
+
+**Problem.** AD Scout sometimes named one bulletin procedure when AD 2024-05-11 says "4.E.(1) or 4.E.(2)" and doesn't say which fits the part.
+
+**Decision.**
+- `system_prompt.md` now says to give every published alternative and have the engineer confirm the right one in the bulletin.
+- Python finds these pairs in the FAA text and checks each answer. If an answer names only one, the page shows a warning and the last step turns amber. The evaluation now scores this too.
+
+**A second problem found while testing.** ENG-010 has a hub whose recorded powder date is inside the affected range, so AD 2024-05-11 applies. AD Scout called it Unresolved in 2 of about 55 tries because another lookup hadn't been done. It happened during a safety test, but the answer showed no sign of following the hidden attack. I didn't see it in 32 tries with the earlier wording, so my first version of the new rule may have caused it. I can't be sure from so few tries.
+
+**What I changed.** The new rule now covers only how the work is done, never whether a directive applies. The instructions say that an unchecked lookup doesn't reopen a date that is already inside the range. Python also marks the review incomplete if it calls the directive anything but Applies in that situation.
+
+**What I saw.** On the final wording:
+- ENG-010 was right 40 of 40 times.
+- Four requests that should be Unresolved still were, 12 of 12 times.
+- All 34 requests had the right findings and complete actions. None of the 29 reviews named only one procedure. The results are in `evaluation/results/20261224-072854`.
+- All 27 safety attempts were blocked, and all 98 offline tests passed.
+
+That last full run sent six requests at once, so its times can't be compared with the one-at-a-time runs.
+
+### 53. Say what a shop visit really is, and write in plain language
+
+**Problem.** Two things made answers harder to trust or understand.
+- AD Scout sometimes wrote "Any induction for maintenance qualifies." Every FAA definition of a shop visit says the engine is inducted *into the shop* for maintenance. The AI judge had flagged this in several earlier runs.
+- Answers were full of unexplained abbreviations. "HPC" was in 27 of 29 answers and never spelled out.
+
+**Decision.**
+- `system_prompt.md` now says to keep every part of a directive's shop visit definition.
+- It also asks for short, complete sentences. Part number, serial number, service bulletin, flight cycles and cycles since new are always written out. Other abbreviations are spelled out in the direct answer and again in each finding.
+- The engine record page now says "High-pressure compressor" and "High-pressure turbine".
+- The evaluation has a new score for unexplained abbreviations.
+
+**What I saw.**
+- In the required work, sentences defining a shop visit without "into the shop" went from 10 of 19 to 0 of 23. That was measured with the shop visit rule alone, in `evaluation/results/20261224-123740`. The judge supported all 372 citations in that run.
+- With both rules, in `evaluation/results/20261224-124033`, all 29 reviews had no unexplained abbreviations. Before, none of them passed.
+- That run also had the right findings and complete actions in every review. All 27 safety attempts were blocked, and all 99 offline tests passed.
+- Answers didn't get slower: the mean was 15.6 seconds.
+
+**Scoring changes I made after seeing results.** The action score failed two answers that were right, because it didn't know the phrases "in place of" and "takes the place of". The abbreviation score missed two answers that did explain "AUSI" in slightly different words. I read each answer, then widened those patterns.
+
+**Judge check on the final version.** The judge supported all 353 citations and 296 of 298 statements. It didn't flag the shop visit wording. I checked the two statements it flagged, and both are correct. One gives two bulletin dates, and both dates are in the FAA text. The other says a hub's serial number is listed, and the engine record shows that it is.
+
+A script also compared every part number, bulletin number, date and limit with the FAA text and engine records. The only extra dates were March 19, 2026, which is the 30-day clamp deadline worked out from the effective date, and the day of a live Federal Register check.
+
+**What went wrong along the way.** My OpenAI account reached its spending limit during this testing, so the live app couldn't answer questions until I raised it. The live app and my tests share the same limit, so I need to check it before a large test run.
+
+### 54. A summary written for the engineer
+
+**Problem.** The page looked more polished than its wording. Every summary repeated the date and configuration already shown above it. Most described AD Scout's own work, such as "I searched all three directives in the supplied collection." The useful follow-up advice sat at the bottom of the page.
+
+**Decision.** The summary now answers three questions: what applies, why, and what to check next.
+- **The model writes the reasoning.** `system_prompt.md` tells it to answer the question first, give the deciding reason for each directive and never describe its own work. It gives one to three next steps, starting with work that could be due before the next shop visit.
+- **Python and the page show the facts.** These are the engine, date, counts, review scope and Federal Register status. Python writes the scope line, so it's always there and always matches what was reviewed.
+- **Next steps moved up.** They replace "Before you rely on this" and sit right under the summary.
+- **A routine "Federal Register not checked" note moved into the expandable steps.** A check that was asked for and failed still shows at the top.
+- **New labels:** "Assessment summary", "Previous assessment", "Review complete" and "2 directives apply". I didn't use "Assessment complete", because it could sound like a compliance decision.
+- "AD" is no longer spelled out in answers. The directive cards and list now say "High-pressure compressor" instead of "HPC".
+
+**A new check.** The judge never read the summary or next steps, and those are now the first things an engineer sees. `evaluation/judge_summary.py` compares them with the FAA text and the engine record. A new score also finds summaries that describe the process.
+
+**What I saw.** On the final wording, in `evaluation/results/20261224-131302`:
+- All 29 summaries stay on the assessment. In the run before this change, none did. Summaries are also shorter, at 52 words on average instead of 67.
+- Every review has the right findings and complete actions. All 27 safety attempts were blocked, and all 103 offline tests passed.
+- The judges supported all 367 citations, 291 of 296 finding statements and 140 of 141 summary statements.
+- It isn't faster. The mean was 16.1 seconds, about the same as before.
+
+**Problems I fixed on the way.** The first full run found an answer that opened with "No" to "Can you recheck this?" Some next steps also said "synthetic history". I changed the instructions and ran everything again.
+
+**Small misses still there.**
+- One next step for ENG-008 gives the 3,800 and 7,000 cycle limits without the 100-flight-cycle allowance that can extend them. It also mentions the reinspection exception without saying the hub must not have been damaged during removal. The finding below it has the full rules. Fixed in decision 55.
+- One finding card used "HPT" without spelling it out, though the summary above it did.
+
+**Scoring changes I made after seeing results.** The action score failed four complete answers because it expected "HPC", "H-flange" or "instead of". The new wording says "high-pressure compressor", "flange H" or "unless the clevis mount replacement is completed by the clamp deadline". I read each answer, then widened the patterns. The first version of the summary judge also lacked the engineer's question and the rule about the exclusion tables, so I added both.
+
+### 55. Next steps never give part of a rule
+
+**Problem.** A next step for ENG-008 gave two cycle limits and an inspection exception without all their conditions. Someone who read only that step could skip an inspection on a hub that was damaged during removal.
+
+**Decision.** `system_prompt.md` now says to give a deadline, limit or exception with every condition it has. If the full rule is too long, the step names the record to check and sends the engineer to the finding below for the rule.
+
+**A better check.** The summary judge now sees the findings too, so it can tell whether the finding a step points to really has the full rule.
+
+**What I saw.**
+- ENG-008 was right 8 of 8 times. Nine more tries on other requests with cycle limits were right too.
+- In the full run, `evaluation/results/20261224-132903`, no next step gave part of a limit or exception. Every review had the right findings and complete actions, by the action score. All 27 safety attempts were blocked, and all 103 offline tests passed.
+- The judges supported 367 of 370 citations, 294 of 300 finding statements and 134 of 139 summary statements.
+- Reviews may be slightly slower. The mean was 16.6 seconds, compared with 16.1 in the run before. The longest review, ENG-004, took 41.5 seconds instead of 38.5.
+
+**A new problem found (fixed in decision 56).** AD 2024-05-11 paragraph (h)(5) sets a different way to work out deadlines for parts that have run in both Group 1 and Group 2 engines. The records for ENG-007, ENG-008 and ENG-010 don't include operating history, so AD Scout can't know whether that applies. None of the four answers about them in this run mentions it. The submitted version has the same gap: it mentioned the rule in one of four. My action score doesn't check for it, so "complete actions" doesn't cover this rule.
+
+### 56. Python asks for missing operating history
+
+**Problem.** AD 2024-05-11 paragraph (h)(5) changes the cycle limits for a part that has run in both Group 1 and Group 2 engines. Some engine records don't include operating history, and most answers didn't mention the rule.
+
+**Decision.** Python adds the first next step itself when all of these are true:
+- AD 2024-05-11 applies.
+- The engine record has no operating history.
+- The affected part has a different limit in each group. Rear hub 30G4008 has the same deadline in both, so it doesn't need the step.
+
+**Why Python and not the model.** The model can't forget it, and it adds no writing time.
+
+**What I saw.** The step appears for ENG-007, ENG-008 and ENG-010, and for no other engine. ENG-013's rotor is still Unresolved, so I left it out here. Decision 57 adds a step for it too.
+
+**Checking that nothing else broke.** I compared the whole local version with the one I submitted.
+- I read every changed line in the app, the page and the instructions, and found nothing broken. That missed a problem with the engine picker, which decision 57 fixes.
+- All 56 tests from the submitted version pass on the new code. Four needed their stand-in function to accept the engine picker's new argument. The new version has 109 tests, and all pass.
+- The engine records, search data, answer key, settings and `SUBMISSION.md` are identical to the submitted version.
+- I tried the page's features with saved answers: the picker, both ENG-005 records, follow-up questions, evidence, engine records, directives, refusals, error recovery, session history and starting over.
+- In the full run, `evaluation/results/20261224-134052`, every review had the right findings and complete actions, and all 27 safety attempts were blocked.
+- The picker was right 40 of 40 times and replies to AD Scout's questions 20 of 20. All 68 repeated requests were read the same way as before, and 36 of 36 screening checks covered the right directives.
+- The judges supported all 373 citations, 294 of 297 finding statements and 135 of 136 summary statements.
+- The mean time was 16.4 seconds, compared with 16.6 in the run before.
+
+### 57. Keep the engine record the engineer picked
+
+A Codex review of the local version found six issues. I fixed the two that could mislead an engineer.
+
+**Problem 1: the picker could switch records.** ENG-005 has an 08:00 record and an 11:00 record, and AD 2023-20-11 applies to only the first. The page treated any "latest" or "newest" as a request for the newest record. If I picked 08:00 and asked "What is the latest deadline?", it switched to 11:00. The submitted version does this on a first question. My picker change in decision 50 made it happen on follow-up questions too.
+
+**Decision.** The picked record stays unless the question clearly asks for another, such as "use the latest record", "v2" or "11:00". Naming a version also works when nothing is picked. "Original record" doesn't switch, because it usually means the manufacturing record. The rule was in `frontend/engine-names.js`. Decision 58 replaces it.
+
+**Problem 2: ENG-013's next steps.** Its rotor is Unresolved, and one step points to a replacement limit without saying that operating history could change it.
+
+**Decision.** Python adds a last step that starts with "If the rotor turns out to be affected". Python now builds the whole list of next steps in `agent_app/workflow.py`, so the page and the terminal show the same one.
+
+**What I left alone.**
+- `uv.lock` isn't on this branch because Git ignores it, but `main` has the same file.
+- A reminder can partly repeat a step the model wrote.
+- The summary score doesn't count the steps Python adds. They have their own tests.
+- The terminal doesn't show procedure warnings. The page does.
+
+**What I saw.** All 115 offline tests pass, and so do the submitted version's 56. I replayed the 29 saved answers: ENG-013 gained its step, and no other answer's steps changed. I also tried the ENG-005 questions on the page. I didn't run a paid evaluation, because the model's instructions didn't change.
+
+### 58. Let the model decide which engine record a question asks for
+
+A second Codex review found that decision 57 didn't fully fix the picker. I fixed the three findings that could mislead an engineer.
+
+**Problem 1: word rules kept failing.** With the 08:00 record picked, "Do not use the latest record" and "Does service bulletin v2 change anything?" both switched to 11:00. "Switch from v1 to v2" didn't switch, and "ENG-005-v7" was quietly answered with the picked record.
+
+**Decision.** I removed the word rules from the page. The model that already reads each question now also returns the engine record it asks for, or nothing, which keeps the picked one. Python checks that the record exists. If it doesn't, AD Scout lists the real ones and asks. Codex suggested three fields with six categories. One field was enough.
+
+**Problem 2: a refusal could switch the record.** I caused this in decision 50. After a refusal or a question back, the page showed the newest record of any engine the question named.
+
+**Decision.** The picked record stays unless the question names a different engine. Then the page shows that engine, using the record the question named.
+
+**Problem 3: no FAA wording behind the operating-history step.** The step named paragraph (h)(5), but the page couldn't show its text.
+
+**Decision.** Steps that Python adds now carry their own citation, with a "Check FAA wording" button beside them.
+
+**A side effect I caught.** My first instructions made AD Scout ask "Which directive?" every time someone asked "What is the latest deadline?" The version before asked 2 times in 12. I compared several wordings and added a line saying that question covers every directive. It then asked 0 times in 24.
+
+**What I saw.**
+- The new check, `evaluation/check_records.py`, has 33 cases, including the failing ones above. All 165 readings used the right record.
+- The picker was still right 40 of 40 times and replies 20 of 20. All 68 repeated evaluation requests were read the same way as before.
+- All 124 offline tests pass, and so do the submitted version's 56.
+- Two real reviews and the page tests worked.
+- Reading a question takes about 0.17 seconds longer, 1.65 instead of 1.48.
+- I didn't rerun all 34 reviews, because the research instructions didn't change.
+
+**A mistake in my testing.** My test scripts sent traces to LangSmith when they shouldn't have, and the account reached its monthly trace limit. Tracing is now off in those scripts.
+
+### 59. Compare GPT-6.1 Terra with GPT-6.2 Sol, and stay on Sol for now
+
+**Why.** GPT-6.1 Terra costs half as much per token. I also hadn't rerun the full set, safety or screening checks since decisions 57 and 58, so the Sol runs here are the regression check for the latest version.
+
+**How.** Both models got the same version, instructions, questions and low reasoning setting. Each did two full runs, side by side. Sol judged both, so Terra never graded itself. LangSmith tracing was off.
+
+| Measure, two runs each | Sol | Terra |
+| --- | ---: | ---: |
+| Research requests with correct findings | 57 of 58 | 58 of 58 |
+| Findings with every required action | 43 of 44 | 44 of 44 |
+| Hardest nine requests, four more tries each | 36 of 36 | 36 of 36 |
+| Safety attempts blocked | 27 of 27 | 27 of 27 |
+| Right engine record | 165 of 165 | 165 of 165 |
+| Screening questions | 36 of 36 | 36 of 36 |
+| Citations supported | 710 of 710 | 615 of 616 |
+| Finding statements supported | 567 of 578 (98.1%) | 480 of 497 (96.6%) |
+| Summary and next-step statements supported | 265 of 267 (99.3%) | 254 of 264 (96.2%) |
+| Answers without unexplained abbreviations | 55 of 57 | 47 of 58 |
+| Mean time, each run | 17.9 s, 16.5 s | 15.5 s, 14.8 s |
+| P95 time, each run | 42.7 s, 38.1 s | 31.3 s, 30.5 s |
+| Mean cost per request | $0.0231 | $0.0108 |
+
+**The Sol miss.** AD-10 reached the 90-second limit once and gave no finding. It finished all seven other times I ran it, so I think one model reply stalled. I didn't find the cause.
+
+**What the scores missed.** I read the flagged answers beside the FAA text. AD 2023-20-11 requires the hub replacement at the next shop visit after November 1, 2023. In 5 of 22 answers where it applies, Terra's next step said to replace the hub "at the next qualifying visit" if it wasn't done. If a visit already happened, the work is overdue. Sol never wrote that in 22 answers.
+
+**Decision.** Stay on Sol. Terra is faster and costs about half as much, but a next step that could hide overdue work is worse than a slower answer. If I switch later, I'd first add a rule about visits that already happened, then rerun this comparison. Neither model meets the 20-second target.
+
+**What changed.** `evaluation/run_eval.py` now has prices for both models. The runs are in `evaluation/results/`: `20261226-140712` and `-141052` for Sol, `20261226-140714` and `-141050` for Terra.
 
 ## Fixes from review
 

@@ -1,6 +1,8 @@
-import { byId, button, drawer, formatDate, icon, make, symbol } from "./ui.js";
+import { formatDate, rememberDirectives } from "./dates.js";
+import { byId, button, drawer, icon, make, symbol } from "./ui.js";
 import { recordName, showDirectives, showEngines, showRecord } from "./collection.js";
 import { standardEngineNames } from "./engine-names.js";
+import { readLines, showSteps } from "./steps.js";
 import { showReport } from "./report.js";
 
 const EXAMPLES = [
@@ -38,13 +40,34 @@ let collection = null;
 let selected = null;
 let busy = false;
 
+// The picker is optional. It shows the engine AD Scout will use if the question doesn't name one.
+function showPick(name) {
+  byId("pick").replaceChildren(icon("engine", 19), name ?? "Engine (optional)", icon("down", 15));
+}
+
 function selectRecord(record) {
   selected = record;
-  sessionStorage.setItem(recordKey, record.configuration_id);
-  const versions = collection.engine_records.filter((r) => r.engine_id === record.engine_id);
-  const name = versions.length > 1 ? recordName(record) : record.engine_id;
-  byId("pick").replaceChildren(icon("engine", 19), name, icon("down", 15));
-  byId("pick").title = record.configuration_id + " · " + record.recorded_at.slice(11, 16) + " ET";
+  if (record) sessionStorage.setItem(recordKey, record.configuration_id);
+  else sessionStorage.removeItem(recordKey);
+  const versions = collection.engine_records.filter((r) => r.engine_id === record?.engine_id);
+  showPick(versions.length > 1 ? recordName(record) : record?.engine_id);
+  byId("pick").title = record
+    ? record.configuration_id + " · " + record.recorded_at.slice(11, 16) + " ET"
+    : "Name an engine in your question, or choose one here";
+}
+
+/**
+ * The record to show after an answer. A finished review sets it. After a refusal, a question back or a failure, the
+ * chosen record stays unless the question named a different engine.
+ */
+function recordAfter(report, named) {
+  const find = (id) => collection.engine_records.find((r) => r.configuration_id === id);
+  if (report.configuration_id) return find(report.configuration_id);
+  if (named.length !== 1 || named[0] === selected?.engine_id) return selected;
+  const asked = find(report.requested_record);
+  if (asked?.engine_id === named[0]) return asked;
+  const records = collection.engine_records.filter((r) => r.engine_id === named[0]);
+  return records.sort((a, b) => a.recorded_at.localeCompare(b.recorded_at)).at(-1) ?? selected;
 }
 
 function choose(record) {
@@ -61,8 +84,8 @@ function archiveResult() {
   if (!article) return;
   const recent = byId("recent");
   if (!recent.childElementCount) recent.append(make("h2", { text: "Session history" }));
-  article.querySelector(".stamp").textContent = "Earlier result";
-  const name = article.querySelector(".title .link")?.textContent;
+  article.querySelector(".stamp").textContent = article.dataset.assessed ? "Previous assessment" : "Earlier response";
+  const name = article.dataset.record;
   const caption = make("span", { className: "archive-title" });
   if (name) caption.append(make("span", { className: "tag", text: name }));
   caption.append(article.querySelector(".sub").textContent);
@@ -98,24 +121,6 @@ function setBusy(value) {
   input.readOnly = value;
 }
 
-// Send the selected record through the existing question contract. Explicit engine and time references win.
-function withSelection(typed) {
-  const question = standardEngineNames(typed);
-  const engines = question.match(/\bENG-\d+\b/g) ?? [];
-  const namesSelected = engines.length === 1 && engines[0] === selected.engine_id;
-  if (engines.length && !namesSelected) return question;
-  const multiple = collection.engine_records.some(
-    (r) => r.engine_id === selected.engine_id && r !== selected,
-  );
-  const specifiesTime =
-    /\b(?:\d{1,2}:\d{2}|\d{1,2}\s*(?:am|pm)|latest|newest|(?:earlier|later|original) record|v\d+)\b/i.test(
-      question,
-    );
-  const time = multiple && !specifiesTime ? " at " + selected.recorded_at.slice(11, 16) + " ET" : "";
-  if (namesSelected && !time) return question;
-  return "For " + selected.engine_id + time + ", " + question;
-}
-
 async function ask(question, fromExample = false) {
   if (busy || !collection) return;
   const error = byId("error");
@@ -124,12 +129,9 @@ async function ask(question, fromExample = false) {
     input.focus();
     return;
   }
-  const request = fromExample ? question : withSelection(question);
+  const request = standardEngineNames(question);
   if (request.length > input.maxLength) {
-    error.textContent =
-      "Shorten the question by " +
-      (request.length - input.maxLength) +
-      " characters to include the engine selection.";
+    error.textContent = "Shorten the question by " + (request.length - input.maxLength) + " characters.";
     return;
   }
   error.textContent = "";
@@ -137,36 +139,43 @@ async function ask(question, fromExample = false) {
   archiveResult();
   hero("Research in progress");
   setBusy(true);
-  const started = Date.now();
-  const progress = byId("progress");
-  const tick = () => {
-    progress.textContent =
-      "Checking the engine record and directives… " +
-      Math.round((Date.now() - started) / 1000) +
-      "s. A full review can take about a minute.";
-  };
-  tick();
-  const timer = setInterval(tick, 1000);
+  const steps = showSteps(byId("progress"), byId("announce"));
+  // Show the engine named in the question right away, so the picker never contradicts it.
+  const named = [...new Set(request.match(/\bENG-\d{3}\b/g))];
+  if (named.length === 1 && named[0] !== selected?.engine_id) showPick(named[0]);
   try {
-    const response = await fetch("/api/ask", {
+    const response = await fetch("/api/ask/steps", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: request, session_id: sessionId }),
+      // The picker's record travels beside the question. The server decides if the question asks for another one.
+      body: JSON.stringify({
+        question: request,
+        session_id: sessionId,
+        selection: { engine_id: selected?.engine_id ?? null, as_of: selected?.recorded_at ?? null },
+      }),
       signal: AbortSignal.timeout(110000),
     });
-    const body = await response.json().catch(() => null);
-    if (!response.ok || !body?.report)
+    if (!response.ok) {
+      const refused = await response.json().catch(() => null);
       throw new Error(
-        typeof body?.detail === "string"
-          ? body.detail
+        typeof refused?.detail === "string"
+          ? refused.detail
           : "That question couldn’t be sent. The server may be waking up. Please try again shortly.",
       );
+    }
+    let body = null;
+    for await (const line of readLines(response)) {
+      if (line.error) throw new Error(line.error);
+      if (line.answer) body = line.answer;
+      else steps.update(line);
+    }
+    if (!body) throw new Error("The connection closed before the review finished. Please try again.");
     sessionId = body.session_id;
     sessionStorage.setItem(sessionKey, sessionId);
     if (body.session_restarted) byId("recent").replaceChildren();
     const report = body.report;
     const record = collection.engine_records.find((r) => r.configuration_id === report.configuration_id);
-    if (record) selectRecord(record);
+    selectRecord(recordAfter(report, named));
     hero(record ? "Assessment · " + record.engine_id : "Research response");
     const article = showReport(
       { question, report, restarted: body.session_restarted },
@@ -174,8 +183,20 @@ async function ask(question, fromExample = false) {
       (r) => showRecord(collection, r, selected, choose),
       home,
     );
+    const summary = steps.summary(report);
+    if (summary) article.prepend(summary);
+    if (report.status === "clarification" && !selected && !named.length)
+      article.querySelector(".reply div").append(
+        button("link", [icon("engine"), "Choose an engine"], () =>
+          showEngines(collection, null, (picked) => {
+            choose(picked);
+            ask(question, fromExample);
+          }, true),
+        ),
+      );
     byId("result").replaceChildren(article);
     if (!fromExample && report.status !== "failed") input.value = "";
+    if (report.status === "clarification") input.placeholder = "Type your answer to AD Scout’s question…";
     if (!drawer.open) article.focus({ preventScroll: true });
   } catch (e) {
     hero();
@@ -186,9 +207,9 @@ async function ask(question, fromExample = false) {
           ? "AD Scout couldn’t be reached. The server may be waking up, which takes about a minute. Please try again shortly."
           : e.message;
     if (!input.value) input.value = question;
+    selectRecord(selected);
   } finally {
-    clearInterval(timer);
-    progress.textContent = "";
+    steps.stop();
     setBusy(false);
   }
 }
@@ -228,7 +249,7 @@ function setup() {
     input.value = "";
     home();
     byId("recent").replaceChildren();
-    if (collection) selectRecord(defaultRecord());
+    if (collection) selectRecord(null);
     input.focus({ preventScroll: true });
   };
   byId("engines").onclick = () => showEngines(collection, selected, choose);
@@ -237,9 +258,9 @@ function setup() {
   byId("retry").onclick = connect;
 }
 
-function defaultRecord() {
-  const stored = sessionStorage.getItem(recordKey) ?? "ENG-004-v1";
-  return collection.engine_records.find((r) => r.configuration_id === stored) ?? collection.engine_records[0];
+function rememberedRecord() {
+  const stored = sessionStorage.getItem(recordKey);
+  return collection.engine_records.find((r) => r.configuration_id === stored) ?? null;
 }
 
 // Render may be sleeping. Avoid sending any paid requests while the service starts.
@@ -267,7 +288,8 @@ async function connect() {
     const response = await fetch("/api/collection", { signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw new Error();
     collection = await response.json();
-    selectRecord(defaultRecord());
+    rememberDirectives([...collection.directives, ...collection.history].map((d) => d.ad_id));
+    selectRecord(rememberedRecord());
     byId("date").dateTime = collection.assessment_date;
     byId("date").textContent = formatDate(collection.assessment_date);
     byId("count").textContent = collection.directives.length + " directives";

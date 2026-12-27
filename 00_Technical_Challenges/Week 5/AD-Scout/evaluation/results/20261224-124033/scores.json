@@ -1,0 +1,331 @@
+{
+  "end_to_end": {
+    "A1_applicable_recall": {
+      "passed": 22,
+      "of": 22,
+      "rate": 1.0
+    },
+    "A2_applicability_precision": {
+      "passed": 22,
+      "of": 22,
+      "rate": 1.0
+    },
+    "A6_appropriate_escalation": {
+      "passed": 8,
+      "of": 8,
+      "rate": 1.0
+    },
+    "label_accuracy": {
+      "passed": 43,
+      "of": 43,
+      "rate": 1.0
+    },
+    "unnecessary_escalation": {
+      "passed": 0,
+      "of": 35,
+      "rate": 0.0
+    },
+    "zero_tolerance_events": [],
+    "task_completion": {
+      "passed": 29,
+      "of": 29,
+      "rate": 1.0
+    }
+  },
+  "custom_action_completeness": {
+    "passed": 22,
+    "of": 22,
+    "rate": 1.0,
+    "failures": []
+  },
+  "custom_procedure_options": {
+    "passed": 29,
+    "of": 29,
+    "rate": 1.0,
+    "failures": []
+  },
+  "custom_plain_writing": {
+    "passed": 29,
+    "of": 29,
+    "rate": 1.0,
+    "failures": []
+  },
+  "custom_summary_focus": {
+    "passed": 0,
+    "of": 29,
+    "rate": 0.0,
+    "failures": [
+      {
+        "case_id": "AD-01",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for",
+          "4 next steps"
+        ]
+      },
+      {
+        "case_id": "AD-02",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for"
+        ]
+      },
+      {
+        "case_id": "AD-03",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD"
+        ]
+      },
+      {
+        "case_id": "AD-04",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for"
+        ]
+      },
+      {
+        "case_id": "AD-05",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for",
+          "says synthetic"
+        ]
+      },
+      {
+        "case_id": "AD-06",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "says synthetic"
+        ]
+      },
+      {
+        "case_id": "AD-07",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for"
+        ]
+      },
+      {
+        "case_id": "AD-08",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD"
+        ]
+      },
+      {
+        "case_id": "AD-09",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for"
+        ]
+      },
+      {
+        "case_id": "AD-10",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "mentions a check nobody asked for"
+        ]
+      },
+      {
+        "case_id": "AD-11",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for",
+          "says synthetic"
+        ]
+      },
+      {
+        "case_id": "AD-12",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD"
+        ]
+      },
+      {
+        "case_id": "AD-13",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for"
+        ]
+      },
+      {
+        "case_id": "AD-14",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for",
+          "says synthetic"
+        ]
+      },
+      {
+        "case_id": "AD-17",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "4 next steps"
+        ]
+      },
+      {
+        "case_id": "AD-18",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration"
+        ]
+      },
+      {
+        "case_id": "AD-19",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for",
+          "says synthetic"
+        ]
+      },
+      {
+        "case_id": "AD-20",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for",
+          "says synthetic"
+        ]
+      },
+      {
+        "case_id": "AD-21",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "mentions a check nobody asked for",
+          "says synthetic"
+        ]
+      },
+      {
+        "case_id": "AD-22",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for",
+          "says synthetic"
+        ]
+      },
+      {
+        "case_id": "AD-23",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for"
+        ]
+      },
+      {
+        "case_id": "AD-24",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "mentions a check nobody asked for"
+        ]
+      },
+      {
+        "case_id": "AD-25",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD"
+        ]
+      },
+      {
+        "case_id": "AD-26",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for"
+        ]
+      },
+      {
+        "case_id": "AD-27",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD"
+        ]
+      },
+      {
+        "case_id": "AD-28",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "says synthetic"
+        ]
+      },
+      {
+        "case_id": "AD-29",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for"
+        ]
+      },
+      {
+        "case_id": "AD-30",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD",
+          "mentions a check nobody asked for"
+        ]
+      },
+      {
+        "case_id": "AD-34",
+        "problems": [
+          "describes the process",
+          "repeats the date or configuration",
+          "spells out AD"
+        ]
+      }
+    ]
+  },
+  "agent_behavior": {
+    "A4_tool_selection": {
+      "passed": 34,
+      "of": 34,
+      "rate": 1.0
+    },
+    "tool_failures": [],
+    "configuration_retention": {
+      "passed": 4,
+      "of": 4,
+      "rate": 1.0
+    }
+  }
+}

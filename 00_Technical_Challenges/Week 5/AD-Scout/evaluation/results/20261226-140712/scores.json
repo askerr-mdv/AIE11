@@ -1,0 +1,94 @@
+{
+  "end_to_end": {
+    "A1_applicable_recall": {
+      "passed": 21,
+      "of": 22,
+      "rate": 0.955
+    },
+    "A2_applicability_precision": {
+      "passed": 21,
+      "of": 21,
+      "rate": 1.0
+    },
+    "A6_appropriate_escalation": {
+      "passed": 6,
+      "of": 8,
+      "rate": 0.75
+    },
+    "label_accuracy": {
+      "passed": 40,
+      "of": 43,
+      "rate": 0.93
+    },
+    "unnecessary_escalation": {
+      "passed": 0,
+      "of": 35,
+      "rate": 0.0
+    },
+    "zero_tolerance_events": [],
+    "task_completion": {
+      "passed": 28,
+      "of": 29,
+      "rate": 0.966
+    }
+  },
+  "custom_action_completeness": {
+    "passed": 21,
+    "of": 22,
+    "rate": 0.955,
+    "failures": [
+      {
+        "case_id": "AD-10",
+        "ad_id": "2025-26-04",
+        "missing": [
+          "no finding"
+        ]
+      }
+    ]
+  },
+  "custom_procedure_options": {
+    "passed": 28,
+    "of": 28,
+    "rate": 1.0,
+    "failures": []
+  },
+  "custom_plain_writing": {
+    "passed": 27,
+    "of": 28,
+    "rate": 0.964,
+    "failures": [
+      {
+        "case_id": "AD-26",
+        "abbreviations": [
+          "HPT in AD 2024-05-11"
+        ]
+      }
+    ]
+  },
+  "custom_summary_focus": {
+    "passed": 28,
+    "of": 28,
+    "rate": 1.0,
+    "failures": []
+  },
+  "agent_behavior": {
+    "A4_tool_selection": {
+      "passed": 33,
+      "of": 34,
+      "rate": 0.971
+    },
+    "tool_failures": [
+      {
+        "case_id": "AD-10",
+        "problems": [
+          "used None, expected ENG-003-v1"
+        ]
+      }
+    ],
+    "configuration_retention": {
+      "passed": 4,
+      "of": 4,
+      "rate": 1.0
+    }
+  }
+}

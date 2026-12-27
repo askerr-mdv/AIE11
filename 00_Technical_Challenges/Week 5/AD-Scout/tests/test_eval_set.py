@@ -145,3 +145,30 @@ def test_the_exclusion_check_never_blocks_a_correct_answer():
     findings = [(c["configuration_id"], f["label"]) for c in lines(CURRENT_SET).values() for f in c["expected_findings"] if f["ad_id"] == "2024-05-11"]
     assert not [c for c, label in findings if label == "Does not apply" and wrongly_excluded_parts(records[c])]
     assert wrongly_excluded_parts(records["ENG-010-v1"]) == ["HPT_HUB2"]
+
+
+def test_unexplained_abbreviations_are_found():
+    from evaluation.score import unexplained_abbreviations
+
+    def answer(rationale):
+        finding = {"ad_id": "2024-05-11", "rationale": rationale, "actions_and_timing": [], "missing_evidence": [],
+                   "engine_facts": ["The HPC hub is listed."], "citations": [{"supports": "Lists the part."}]}
+        return {"direct_answer": "The directive applies.", "findings": [finding], "engineer_review": ["Check the HPC hub."]}
+
+    assert unexplained_abbreviations(answer("The high-pressure compressor (HPC) hub's part number matches. Inspect the HPC hub.")) == []
+    assert unexplained_abbreviations(answer("The HPC hub P/N matches.")) == ["P/N in AD 2024-05-11", "HPC in AD 2024-05-11"]
+
+
+def test_summaries_that_describe_the_process_are_found():
+    from evaluation.score import summary_problems
+
+    def answer(summary, steps=1, label="Applies"):
+        return {"direct_answer": summary, "engineer_review": ["Check the hub."] * steps, "findings": [{"label": label}]}
+
+    assert summary_problems(answer("AD 2025-26-04 applies based on the engine model."), checked=False) == []
+    assert summary_problems(answer("I screened ENG-007."), checked=False) == ["describes the process"]
+    assert summary_problems(answer("No Federal Register check was performed."), checked=False) == ["mentions a check nobody asked for"]
+    assert summary_problems(answer("The Federal Register confirms it."), checked=True) == []
+    assert summary_problems(answer("It applies.", steps=4), checked=False) == ["4 next steps"]
+    assert summary_problems(answer("It applies.", steps=0), checked=False) == ["0 next steps"]
+    assert summary_problems(answer("No.", steps=0, label="Does not apply"), checked=False) == []

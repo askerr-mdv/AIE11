@@ -1,0 +1,105 @@
+{
+  "end_to_end": {
+    "A1_applicable_recall": {
+      "passed": 22,
+      "of": 22,
+      "rate": 1.0
+    },
+    "A2_applicability_precision": {
+      "passed": 22,
+      "of": 22,
+      "rate": 1.0
+    },
+    "A6_appropriate_escalation": {
+      "passed": 8,
+      "of": 8,
+      "rate": 1.0
+    },
+    "label_accuracy": {
+      "passed": 43,
+      "of": 43,
+      "rate": 1.0
+    },
+    "unnecessary_escalation": {
+      "passed": 0,
+      "of": 35,
+      "rate": 0.0
+    },
+    "zero_tolerance_events": [],
+    "task_completion": {
+      "passed": 29,
+      "of": 29,
+      "rate": 1.0
+    }
+  },
+  "custom_action_completeness": {
+    "passed": 22,
+    "of": 22,
+    "rate": 1.0,
+    "failures": []
+  },
+  "custom_procedure_options": {
+    "passed": 29,
+    "of": 29,
+    "rate": 1.0,
+    "failures": []
+  },
+  "custom_plain_writing": {
+    "passed": 24,
+    "of": 29,
+    "rate": 0.828,
+    "failures": [
+      {
+        "case_id": "AD-14",
+        "abbreviations": [
+          "HPC in AD 2023-20-11"
+        ]
+      },
+      {
+        "case_id": "AD-20",
+        "abbreviations": [
+          "HPT in AD 2024-05-11"
+        ]
+      },
+      {
+        "case_id": "AD-22",
+        "abbreviations": [
+          "HPT in AD 2024-05-11"
+        ]
+      },
+      {
+        "case_id": "AD-27",
+        "abbreviations": [
+          "HPC in AD 2024-05-11",
+          "IBR in AD 2024-05-11"
+        ]
+      },
+      {
+        "case_id": "AD-28",
+        "abbreviations": [
+          "HPC in AD 2024-05-11",
+          "IBR in AD 2024-05-11"
+        ]
+      }
+    ]
+  },
+  "custom_summary_focus": {
+    "passed": 29,
+    "of": 29,
+    "rate": 1.0,
+    "failures": []
+  },
+  "agent_behavior": {
+    "A4_tool_selection": {
+      "passed": 34,
+      "of": 34,
+      "rate": 1.0
+    },
+    "tool_failures": [],
+    "configuration_retention": {
+      "passed": 4,
+      "of": 4,
+      "rate": 1.0
+    }
+  }
+}

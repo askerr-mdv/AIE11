@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from functools import cache
 
 from langchain.agents import create_agent
@@ -12,7 +13,8 @@ from langchain_core.messages import ToolMessage
 from langchain_openai import ChatOpenAI
 
 from agent_app.config import CHAT_MODEL, MAX_TOOL_CALLS, SYSTEM_PROMPT_PATH
-from agent_app.schemas import Assessment, PublicCheck
+from agent_app.records import procedure_choices
+from agent_app.schemas import Assessment, DraftAssessment, PublicCheck
 from agent_app.tools import search_directives, search_public_sources
 
 
@@ -20,19 +22,28 @@ from agent_app.tools import search_directives, search_public_sources
 def get_agent():
     """Build the agent once. The engine lookup has already used one tool call."""
     return create_agent(
-        model=ChatOpenAI(model=CHAT_MODEL, use_responses_api=True, reasoning_effort="low", max_retries=1),
+        model=ChatOpenAI(model=CHAT_MODEL, use_responses_api=True, reasoning_effort="low", max_retries=1, streaming=True),  # agent_app/progress.py follows the text
         tools=[search_directives, search_public_sources],
         system_prompt=SYSTEM_PROMPT_PATH.read_text(encoding="utf-8"),
         middleware=[ToolCallLimitMiddleware(run_limit=MAX_TOOL_CALLS - 1, exit_behavior="continue")],
-        response_format=ProviderStrategy(Assessment, strict=True),
+        response_format=ProviderStrategy(DraftAssessment, strict=True),
         name="ad_scout_research",
     )
+
+
+def add_ad_numbers(draft: DraftAssessment) -> Assessment:
+    """Turn the model's short citations into full ones, using the directive each finding is about."""
+    answer = draft.model_dump()
+    owners = [(f, f["ad_id"]) for f in answer["findings"]] + [(r, r["current_ad_id"]) for r in answer["replacements"]]
+    for item, ad_id in owners:
+        item["citations"] = [{"ad_id": ad_id, "evidence_id": c["id"], "supports": c["supports"]} for c in item["citations"]]
+    return Assessment.model_validate(answer)
 
 
 async def run_research(context: dict) -> tuple[Assessment, list[ToolMessage]]:
     """Give the agent this request's facts and return its assessment with the tool results."""
     result = await get_agent().ainvoke({"messages": [("human", json.dumps(context, indent=1))]})
-    return result["structured_response"], [m for m in result["messages"] if isinstance(m, ToolMessage)]
+    return add_ad_numbers(result["structured_response"]), [m for m in result["messages"] if isinstance(m, ToolMessage)]
 
 
 # The message ToolCallLimitMiddleware returns when it blocks a call.
@@ -72,6 +83,33 @@ def read_tool_results(messages: list[ToolMessage]) -> tuple[set[tuple[str, str]]
                 )
             )
     return evidence, checks, errors, limit_reached
+
+
+def names_only_one(text: str, start: str, one: str, two: str) -> bool:
+    """True if the text names one procedure option without giving both together, such as "4.E.(2)" alone."""
+    def written(option: str) -> str:
+        return re.escape(option) + (r"(?![a-z])" if option.isalpha() else "")
+
+    lead = r"(?<![\d.])" + re.escape(start).replace(r"\.", r"\.?")
+    joined = rf"\.?,?\s*(?:or|and|and/or|/)\s*(?:paragraphs?\s+)?(?:{lead})?"
+    either = "|".join(lead + written(a) + joined + written(b) for a, b in ((one, two), (two, one)))
+    rest = re.sub(either, "", text)
+    return bool(re.search(lead + f"(?:{written(one)}|{written(two)})", rest))
+
+
+def one_sided_procedures(assessment: Assessment) -> list[str]:
+    """Catch an answer that picks a bulletin procedure when the directive gives two and doesn't say which applies."""
+    notes = []
+    for finding in assessment.findings:
+        texts = [finding.rationale, *finding.actions_and_timing, *finding.missing_evidence, *(c.supports for c in finding.citations),
+                 assessment.direct_answer, *assessment.engineer_review]
+        for start, one, two in procedure_choices(finding.ad_id):
+            if any(names_only_one(text, start, one, two) for text in texts):
+                notes.append(
+                    f"AD {finding.ad_id} gives procedure {start}{one} or {start}{two} and doesn't say which applies to this part. "
+                    "This review names only one. Confirm the right procedure in the bulletin."
+                )
+    return notes
 
 
 def find_problems(assessment: Assessment, targets: list[str], evidence: set[tuple[str, str]]) -> list[str]:

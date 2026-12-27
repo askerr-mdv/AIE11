@@ -23,6 +23,7 @@ const paths = {
   check: "m4 13 5 5L20 6",
   book: "M12 21c-3-2.5-6-3-10-2V4c4-1 7-.5 10 2 3-2.5 6-3 10-2v15c-4-1-7-.5-10 2V6",
   date: "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18",
+  alert: "M12 3v11m0 6v.01",
   shield: "M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3Zm-4 9 3 3 5-5",
   time: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2",
   missing:
@@ -69,14 +70,6 @@ export function link(text, url) {
     rel: "noopener noreferrer",
     target: "_blank",
     children: [text, icon("out", 15)],
-  });
-}
-
-export function formatDate(value) {
-  return new Date(value + "T00:00:00").toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
   });
 }
 

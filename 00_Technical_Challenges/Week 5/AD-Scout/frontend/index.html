@@ -54,7 +54,7 @@
           ></textarea>
         </div>
         <div class="row controls">
-          <button class="picker" type="button" id="pick" disabled>Choose engine</button>
+          <button class="picker" type="button" id="pick" disabled>Engine (optional)</button>
           <button type="button" class="scope" id="scope" disabled>
             <i data-i="book"></i>
             <span id="count">Directives</span>
@@ -70,7 +70,8 @@
         Waking up AD Scout. This can take about a minute.
       </p>
       <button id="retry" class="link" hidden>Retry connection</button>
-      <p role="status" class="progress" id="progress"></p>
+      <div id="progress"></div>
+      <p role="status" class="unseen" id="announce"></p>
       <div id="result"></div>
       <section id="examples">
         <div class="title">

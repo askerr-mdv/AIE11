@@ -1,4 +1,5 @@
-import { button, formatDate, icon, link, make, openPanel, symbol } from "./ui.js";
+import { formatDate, formatTime, plainDates } from "./dates.js";
+import { button, icon, link, make, openPanel, symbol } from "./ui.js";
 
 const LABEL_STYLE = { Applies: "", "Does not apply": "no", Unresolved: "missing" };
 const STATES = {
@@ -9,17 +10,23 @@ const STATES = {
   failed: "Review failed",
 };
 
-/** Show the bold text and https links a model may write, without using HTML. */
+// Replies that come before any review. They have no findings, so they say what happens next.
+const NOT_REVIEWED = {
+  refused: ["shield", "No review was run and no record was changed."],
+  clarification: ["search", "Reply in the box above. You don’t need to repeat your question."],
+};
+
+/** Show the bold text and https links a model may write, without using HTML. Dates get their month spelled out. */
 function richText(tag, text) {
   const node = make(tag);
   const pattern = /\*\*(.+?)\*\*|\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g;
   let last = 0;
   for (const match of text.matchAll(pattern)) {
-    node.append(text.slice(last, match.index));
-    node.append(match[1] ? make("strong", { text: match[1] }) : link(match[2], match[3]));
+    node.append(plainDates(text.slice(last, match.index)));
+    node.append(match[1] ? make("strong", { text: plainDates(match[1]) }) : link(match[2], match[3]));
     last = match.index + match[0].length;
   }
-  node.append(text.slice(last));
+  node.append(plainDates(text.slice(last)));
   return node;
 }
 
@@ -41,7 +48,7 @@ function readableId(id) {
 
 function showPublicCheck(check) {
   const section = make("section", { className: "panel verification" });
-  const checked = `Checked ${new Date(check.retrieved_at).toLocaleString()}.`;
+  const checked = `Checked ${formatTime(check.retrieved_at)}.`;
   let outcome =
     {
       partial: `Not verified: the published text for AD ${check.ad_id} couldn’t be read.`,
@@ -51,7 +58,7 @@ function showPublicCheck(check) {
     }[check.status] ?? `Not verified: AD ${check.ad_id}.`;
   if (check.status === "ok" && (check.replaced_by || check.requested_ad_published)) {
     outcome = check.replaced_by
-      ? `Verified: AD ${check.replaced_by} replaced AD ${check.ad_id}, effective ${check.replaced_on}.`
+      ? `Verified: AD ${check.replaced_by} replaced AD ${check.ad_id}, effective ${formatDate(check.replaced_on)}.`
       : `Verified: AD ${check.ad_id} is published.`;
   }
   section.append(make("h3", { text: "Federal Register check" }));
@@ -127,16 +134,17 @@ function headline(report) {
   if (report.status !== "complete" || !report.assessment) return STATES[report.status];
   const findings = report.assessment.findings;
   if (findings.length === 1) return "AD " + findings[0].ad_id + " · " + findings[0].label;
+  const counts = Object.keys(LABEL_STYLE)
+    .map((label) => [findings.filter((f) => f.label === label).length, label])
+    .filter(([n]) => n);
   return (
-    Object.keys(LABEL_STYLE)
-      .map((label) => {
-        const n = findings.filter((f) => f.label === label).length;
-        if (!n) return "";
-        if (label === "Unresolved") return n + " unresolved";
-        if (label === "Applies") return n === 1 ? "1 applies" : n + " apply";
-        return n === 1 ? "1 does not apply" : n + " do not apply";
+    counts
+      .map(([n, label], i) => {
+        const noun = i ? "" : n === 1 ? " directive" : " directives"; // Only the first count needs it.
+        if (label === "Unresolved") return n + noun + " unresolved";
+        if (label === "Applies") return n + noun + (n === 1 ? " applies" : " apply");
+        return n + noun + (n === 1 ? " does not apply" : " do not apply");
       })
-      .filter(Boolean)
       .join(" · ") || "Assessment"
   );
 }
@@ -145,7 +153,7 @@ export function showReport(item, collection, onRecord, onHome) {
   const { question, report, restarted } = item;
   const record = collection.engine_records.find((r) => r.configuration_id === report.configuration_id);
   const title = make("div", { className: "title", children: [make("h2", { text: headline(report) })] });
-  if (record) title.append(button("link", [icon("engine"), record.configuration_id], () => onRecord(record)));
+  if (record) title.append(button("link", [icon("engine"), "View engine record"], () => onRecord(record)));
   const box = make("article", {
     className: "report",
     tabindex: "-1",
@@ -153,7 +161,7 @@ export function showReport(item, collection, onRecord, onHome) {
       make("div", {
         className: "row",
         children: [
-          make("span", { className: "stamp", text: "Research result" }),
+          make("span", { className: "stamp", text: report.assessment ? "Assessment summary" : "Response" }),
           button("link push", ["All examples", icon("right", 15)], onHome),
         ],
       }),
@@ -161,12 +169,14 @@ export function showReport(item, collection, onRecord, onHome) {
       make("p", { className: "sub", text: question }),
       make("div", {
         className: "meta",
-        text: [record?.model, formatDate(report.assessment_date), report.seconds + "s"]
+        text: [record?.model, record?.configuration_id, report.assessment && formatDate(report.assessment_date)]
           .filter(Boolean)
           .join(" · "),
       }),
     ],
   });
+  if (record) box.dataset.record = record.configuration_id;
+  if (report.assessment) box.dataset.assessed = "true";
   if (restarted)
     box.append(
       make("p", {
@@ -180,15 +190,34 @@ export function showReport(item, collection, onRecord, onHome) {
     box.append(notice);
   }
   for (const note of report.notes) box.append(make("p", { className: "warning", text: note }));
-  for (const paragraph of report.message.split("\n\n")) box.append(richText("p", paragraph));
-  if (report.directives_checked.length)
+  if (NOT_REVIEWED[report.status]) {
+    const [name, hint] = NOT_REVIEWED[report.status];
     box.append(
-      make("p", {
-        className: "muted",
-        text: "Review scope · " + report.directives_checked.map((id) => "AD " + id).join(", "),
+      make("section", {
+        className: "panel reply",
+        children: [
+          symbol(name),
+          make("div", {
+            children: [richText("p", report.message), make("p", { className: "muted", text: hint })],
+          }),
+        ],
       }),
     );
+    return box;
+  }
+  for (const paragraph of report.message.split("\n\n")) box.append(richText("p", paragraph));
   const assessment = report.assessment;
+  if (report.next_steps.length) {
+    const next = make("section", { className: "review" });
+    addList(next, "Next steps", report.next_steps.map((step) => step.text));
+    // A step that Python adds has no finding behind it, so its FAA wording opens from the step.
+    const items = next.querySelectorAll("li");
+    report.next_steps.forEach((step, i) => {
+      if (step.citations.length) items[i].append(evidenceButton(step.citations, report.sources));
+    });
+    box.append(next);
+  }
+  if (report.scope) box.append(make("p", { className: "muted", text: report.scope }));
   if (assessment) {
     for (const old of assessment.replacements) {
       const section = make("section", {
@@ -196,7 +225,7 @@ export function showReport(item, collection, onRecord, onHome) {
         children: [
           make("h3", { text: "AD " + old.old_ad_id + " was replaced" }),
           make("p", {
-            text: "AD " + old.current_ad_id + " replaced it, effective " + old.effective_date + ".",
+            text: "AD " + old.current_ad_id + " replaced it, effective " + plainDates(old.effective_date) + ".",
           }),
         ],
       });
@@ -212,10 +241,5 @@ export function showReport(item, collection, onRecord, onHome) {
       );
   }
   for (const check of report.public_checks) box.append(showPublicCheck(check));
-  if (assessment?.engineer_review.length) {
-    const review = make("section", { className: "review" });
-    addList(review, "Before you rely on this", assessment.engineer_review);
-    box.append(review);
-  }
   return box;
 }

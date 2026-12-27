@@ -653,6 +653,10 @@ h3 {
   font-size: 14px;
   margin: 14px 15px 0 0;
 }
+.review li .evidence {
+  display: flex;
+  margin: 4px 0 0;
+}
 .warning {
   color: #814612;
   background: #fff5df;
@@ -1112,21 +1116,126 @@ button:disabled:not(.brand, .here) {
 #retry {
   margin-top: 14px;
 }
-.progress:not(:empty) {
-  margin: 24px 0;
+.steps {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 12px;
   color: var(--muted);
 }
-.progress:not(:empty)::before {
-  display: inline-block;
-  content: "";
-  width: 13px;
-  height: 13px;
-  margin-right: 10px;
+.steps .is-pending {
+  color: #61728a;
+}
+.steps .is-active {
+  color: #10233d;
+  font-weight: 600;
+}
+.steps .fact {
+  color: var(--muted);
+  font-weight: 400;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #b9c6d8;
   border-radius: 50%;
-  border: 2px solid #baccf5;
+  color: #fff;
+}
+.is-active > .mark {
+  border-color: #baccf5;
   border-top-color: var(--blue);
-  vertical-align: -2px;
   animation: spin 1s linear infinite;
+}
+.is-done > .mark {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.is-warning > .mark {
+  border-color: #a85d00;
+  background: #a85d00;
+}
+.is-failed > .mark {
+  border-color: #c22f2f;
+  background: #c22f2f;
+}
+.steps .is-warning,
+.steps .is-warning .fact,
+.runlog > .is-warning {
+  color: #8a4b00;
+}
+.steps .is-failed,
+.steps .is-failed .fact,
+.runlog > .is-failed {
+  color: #b02525;
+}
+.runlog {
+  margin: 0 0 22px;
+}
+.runlog > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+}
+.runlog > .is-done {
+  color: var(--muted);
+}
+.runlog > summary::-webkit-details-marker {
+  display: none;
+}
+.runlog[open] > summary > svg {
+  transform: rotate(180deg);
+}
+.runlog .steps li {
+  margin: 0;
+}
+.runlog .steps {
+  margin-top: 16px;
+  padding: 0 0 6px 2px;
+}
+.report .reply {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 20px;
+}
+.report .reply .muted {
+  margin-top: 8px;
+}
+.clock {
+  margin: 20px 0 24px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 540px) {
+  .steps li {
+    grid-template-columns: 20px 1fr;
+    row-gap: 0;
+  }
+  .steps .fact {
+    grid-column: 2;
+    text-align: left;
+  }
 }
 @keyframes spin {
   to {

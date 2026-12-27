@@ -26,8 +26,11 @@ from agent_app.workflow import ask
 from evaluation.check_evidence import CURRENT_SET
 
 RESULTS_DIR = PROJECT_ROOT / "evaluation" / "results"
-# OpenAI standard prices per 1M tokens, read from developers.openai.com on December 22, 2026.
-PRICES = {"input": 2.00, "cached_input": 0.10, "output": 10.00, "embedding": 0.02}
+# OpenAI standard prices per 1M tokens, read from developers.openai.com on December 26, 2026. A new model needs its own line.
+PRICES = {
+    "gpt-6.2-sol": {"input": 2.00, "cached_input": 0.10, "output": 10.00, "embedding": 0.02},
+    "gpt-6.1-terra": {"input": 1.00, "cached_input": 0.05, "output": 5.00, "embedding": 0.02},
+}[CHAT_MODEL]
 ENCODING = tiktoken.get_encoding("cl100k_base")  # the tokenizer for text-embedding-3-small
 
 

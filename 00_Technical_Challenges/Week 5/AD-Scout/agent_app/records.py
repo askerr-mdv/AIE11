@@ -44,6 +44,16 @@ def all_engine_records() -> list[dict]:
     return _engine_file()["configurations"]
 
 
+def records_with_versions() -> dict[str, list[dict]]:
+    """List the records of each engine that has more than one, oldest first."""
+    engines: dict[str, list[dict]] = {}
+    for record in sorted(all_engine_records(), key=lambda r: datetime.fromisoformat(r["recorded_at"])):
+        engines.setdefault(record["engine_id"], []).append(
+            {"record": record["configuration_id"], "time": record["recorded_at"][11:16]}
+        )
+    return {engine_id: records for engine_id, records in engines.items() if len(records) > 1}
+
+
 @cache
 def _passages() -> list[dict]:
     return json.loads(PASSAGES_PATH.read_text(encoding="utf-8"))["passages"]
@@ -66,6 +76,21 @@ def published_wording(ad_id: str, evidence_id: str) -> dict | None:
             "source_url": passage["source_url"],
         }
     return None
+
+
+# A bulletin procedure such as "4.E.(1)" or "9.A." It splits into a shared start and the part that differs.
+_PROCEDURE = r"(\d+\.(?:[A-Z]\.(?:\(\w\))*)?)(\(\w\)|[A-Z])\.?"
+
+
+@cache
+def procedure_choices(ad_id: str) -> list[tuple[str, str, str]]:
+    """Find where a directive says "paragraph X or Y": the shared start, then each option, such as ("4.E.", "(1)", "(2)").
+
+    The published text doesn't say which option fits which part, so an answer must give both.
+    """
+    text = "\n".join(p["text"] for p in _passages() if p["ad_id"] == ad_id)
+    found = re.findall(rf"paragraph {_PROCEDURE} or {_PROCEDURE}", text)
+    return list(dict.fromkeys((start, one, two) for start, one, other_start, two in found if start == other_start))
 
 
 # AD 2024-05-11 (c)(2) excludes powder produced before the first date or after the second.
@@ -102,6 +127,38 @@ def wrongly_excluded_parts(record: dict) -> list[str]:
         c["position"] for c in powder_date_checks(record)
         if c["result"] == "inside_affected_dates" and c["part_number"] in covered and c["position"] not in listed
     ]
+
+
+PART_NAMES = {
+    "HPC_IBR7": "high-pressure compressor 7th-stage rotor",
+    "HPC_IBR8": "high-pressure compressor 8th-stage rotor",
+    "HPC_REAR_HUB": "high-pressure compressor rear hub",
+    "HPT_HUB1": "high-pressure turbine 1st-stage hub",
+    "HPT_HUB2": "high-pressure turbine 2nd-stage hub",
+}
+
+
+def parts_needing_history(record: dict) -> tuple[list[str], list[str]]:
+    """Name the parts whose AD 2024-05-11 cycle limits can't be settled without operating history.
+
+    Paragraph (h)(5) changes the limits for a part that has run in both engine groups. That matters only if the
+    directive's tables give the part a separate limit for each group. Rear hub 30G4008 has one deadline for both.
+    The first list holds parts the directive covers. The second holds parts it may cover once a table check is done.
+    """
+    if record.get("operating_history") or not engine_group(POWDER_AD, record["model"]):
+        return [], []
+    dates = {c["position"]: c["result"] for c in powder_date_checks(record)}
+    rows = [e for p in _passages() if p["ad_id"] == POWDER_AD for e in p["evidence_ids"]]
+    affected, possible = [], []
+    for part in record["components"]:
+        dated = dates[part["position"]] == "inside_affected_dates" and part["si_222f_23_b"] != "listed"
+        undated = dates[part["position"]] == "no_date"  # paragraph (c)(3): covered if the tables don't list it
+        by_group = any(re.match(rf"T\d+:{part['part_number']}:G\d(?::|$)", row) for row in rows)
+        if by_group and (dated or (undated and part["si_222f_23_b"] == "not_listed")):
+            affected.append(PART_NAMES[part["position"]])
+        elif by_group and undated and part["si_222f_23_b"] == "unchecked":
+            possible.append(PART_NAMES[part["position"]])
+    return affected, possible
 
 
 def engine_group(ad_id: str, model: str) -> str | None:

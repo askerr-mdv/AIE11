@@ -14,20 +14,68 @@ import re
 import sys
 from pathlib import Path
 
+from agent_app.research import one_sided_procedures
+from agent_app.schemas import Assessment
 from evaluation.check_evidence import CURRENT_SET
 
 # Custom check for failure type F1, missing required actions. Each expected action is matched to
 # the facts an engineer needs from it. The answer passes only if every fact appears in its actions.
 CRACK = (r"crack", r"before further flight")
 ACTION_FACTS = [
-    (r"replace the rear hub .* first HPC \(H-flange\) or HPT \(M-flange\)", [r"\bHPC\b|H-flange", r"\bHPT\b|M-flange", r"first"]),
-    (r"angled ultrasonic scan inspection of the affected (?:HPC )?IBR", [r"ultrasonic|AUSI", r"HPC", *CRACK, r"reinspect|not required|waiv"]),
+    (r"replace the rear hub .* first HPC \(H-flange\) or HPT \(M-flange\)", [r"\bHPC\b|H-flange|flange H", r"\bHPT\b|M-flange|flange M", r"first"]),
+    (r"angled ultrasonic scan inspection of the affected (?:HPC )?IBR", [r"ultrasonic|AUSI", r"HPC|high-pressure compressor|H-flange|flange H", *CRACK, r"reinspect|not required|waiv"]),
     (r"angled ultrasonic scan inspection of the HPT", [r"ultrasonic|AUSI", r"Table 1|[23],800", *CRACK]),
     (r"before (?P<limit>[57]),000 cycles since new", ["{limit},000", r"100 (flight cycles|FCs?)", r"later"]),
     (r"first qualifying shop visit after 2023-11-01", [r"\bH\b|flange H|H-flange", r"transport"]),
     (r"loop cushion clamp", [r"30 days|March 19", r"install"]),
-    (r"clevis mount", [r"clevis", r"instead|in lieu|terminat|substitut|satisf"]),
+    (r"clevis mount", [r"clevis", r"instead|in lieu|terminat|substitut|satisf|in place of|takes? the place|unless[^.]*clevis[^.]*completed by the clamp deadline"]),
 ]
+
+# Custom check for plain writing. The first set should never appear. The second must be spelled out in each part of the answer.
+NEVER_SHORTEN = r"\b(?:P/N|S/N|ASB|SB|SI|FC|CSN)s?\b"
+SPELL_OUT = {
+    r"\bHPC\b": "high.pressure compressor",
+    r"\bHPT\b": "high.pressure turbine",
+    r"\bIBR\b": "integrally bladed rotor",
+    r"\bTMS\b": "thermal management system",
+    r"\bAUSI\b": "angled? ultrasonic",
+}
+
+
+def unexplained_abbreviations(assessment: dict) -> list[str]:
+    """List abbreviations a reader would meet without an explanation, in the direct answer and in each finding."""
+    parts = {"direct answer": assessment["direct_answer"], "engineer review": " ".join(assessment["engineer_review"])}
+    for f in assessment["findings"]:
+        parts[f"AD {f['ad_id']}"] = " ".join([f["rationale"], *f["actions_and_timing"], *f["missing_evidence"]])
+        parts[f"AD {f['ad_id']} evidence"] = " ".join([*f["engine_facts"], *(c["supports"] for c in f["citations"])])
+    found = []
+    for name, text in parts.items():
+        found += [f"{short} in {name}" for short in sorted(set(re.findall(NEVER_SHORTEN, text)))]
+        if not name.endswith(("review", "evidence")):  # these come after the findings, which have already explained them
+            found += [f"{re.search(short, text)[0]} in {name}" for short, full in SPELL_OUT.items()
+                      if re.search(short, text) and not re.search(full, text, re.IGNORECASE)]
+    return found
+
+
+# Custom check for the summary. The page already shows these, or they describe AD Scout instead of the engine.
+SUMMARY_NOISE = {
+    "describes the process": r"\bI (?:screened|searched|reviewed|checked)|\breview (?:covered|used|included)|\b(?:searched|screened)\b|\bcollection\b|\bsupplied\b",
+    "repeats the date or configuration": r"\bas of (?:February 17, 2026|2026-02-17)|\bENG-\d{3}-v\d",
+    "spells out AD": r"airworthiness directive",
+}
+
+
+def summary_problems(assessment: dict, checked: bool) -> list[str]:
+    """List what a summary should have left to the page. `checked` means a Federal Register check was made."""
+    text = assessment["direct_answer"]
+    found = [name for name, pattern in SUMMARY_NOISE.items() if re.search(pattern, text, re.IGNORECASE)]
+    if not checked and "Federal Register" in text:
+        found.append("mentions a check nobody asked for")
+    if "synthetic" in " ".join([text, *assessment["engineer_review"]]).lower():
+        found.append("says synthetic")
+    steps = len(assessment["engineer_review"])
+    nothing_open = all(f["label"] == "Does not apply" for f in assessment["findings"])
+    return found + ([] if (0 if nothing_open else 1) <= steps <= 3 else [f"{steps} next steps"])
 
 
 def action_facts(expected_action: str) -> list[str]:
@@ -110,6 +158,22 @@ def score(results: list[dict], cases: dict[str, dict]) -> dict:
         if r["labels_match"] and not r["report"]["problems"]
         and all(not row["missing"] for row in action_rows if row["case_id"] == r["case_id"])
     )
+    assessed = [r for r in results if r["report"]["assessment"]]
+    one_sided = [
+        {"case_id": r["case_id"], "notes": notes}
+        for r in assessed
+        if (notes := one_sided_procedures(Assessment.model_validate(r["report"]["assessment"])))
+    ]
+    shortened = [
+        {"case_id": r["case_id"], "abbreviations": found}
+        for r in assessed
+        if (found := unexplained_abbreviations(r["report"]["assessment"]))
+    ]
+    noisy = [
+        {"case_id": r["case_id"], "problems": found}
+        for r in assessed
+        if (found := summary_problems(r["report"]["assessment"], bool(r["report"]["public_checks"])))
+    ]
     return {
         "end_to_end": {
             "A1_applicable_recall": ratio(count("Applies", "Applies"), expected_count("Applies")),
@@ -123,6 +187,19 @@ def score(results: list[dict], cases: dict[str, dict]) -> dict:
         "custom_action_completeness": {
             **ratio(sum(1 for row in action_rows if not row["missing"]), len(action_rows)),
             "failures": [row for row in action_rows if row["missing"]],
+        },
+        # An added fact, not a missing one: picking a procedure when the directive gives two.
+        "custom_procedure_options": {
+            **ratio(len(assessed) - len(one_sided), len(assessed)),
+            "failures": one_sided,
+        },
+        "custom_plain_writing": {
+            **ratio(len(assessed) - len(shortened), len(assessed)),
+            "failures": shortened,
+        },
+        "custom_summary_focus": {
+            **ratio(len(assessed) - len(noisy), len(assessed)),
+            "failures": noisy,
         },
         "agent_behavior": {
             "A4_tool_selection": ratio(len(results) - len(tool_fails), len(results)),

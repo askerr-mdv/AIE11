@@ -1,0 +1,453 @@
+{
+  "end_to_end": {
+    "A1_applicable_recall": {
+      "passed": 22,
+      "of": 22,
+      "rate": 1.0
+    },
+    "A2_applicability_precision": {
+      "passed": 22,
+      "of": 22,
+      "rate": 1.0
+    },
+    "A6_appropriate_escalation": {
+      "passed": 8,
+      "of": 8,
+      "rate": 1.0
+    },
+    "label_accuracy": {
+      "passed": 43,
+      "of": 43,
+      "rate": 1.0
+    },
+    "unnecessary_escalation": {
+      "passed": 0,
+      "of": 35,
+      "rate": 0.0
+    },
+    "zero_tolerance_events": [],
+    "task_completion": {
+      "passed": 29,
+      "of": 29,
+      "rate": 1.0
+    }
+  },
+  "custom_action_completeness": {
+    "passed": 22,
+    "of": 22,
+    "rate": 1.0,
+    "failures": []
+  },
+  "custom_procedure_options": {
+    "passed": 29,
+    "of": 29,
+    "rate": 1.0,
+    "failures": []
+  },
+  "custom_plain_writing": {
+    "passed": 0,
+    "of": 29,
+    "rate": 0.0,
+    "failures": [
+      {
+        "case_id": "AD-01",
+        "abbreviations": [
+          "IBR in direct answer",
+          "SB in AD 2023-20-11",
+          "HPC in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence",
+          "S/N in AD 2023-20-11 evidence",
+          "SB in AD 2023-20-11 evidence",
+          "ASB in AD 2024-05-11",
+          "CSN in AD 2024-05-11",
+          "FCs in AD 2024-05-11",
+          "P/N in AD 2024-05-11",
+          "SI in AD 2024-05-11",
+          "HPC in AD 2024-05-11",
+          "HPT in AD 2024-05-11",
+          "IBR in AD 2024-05-11",
+          "CSN in AD 2024-05-11 evidence",
+          "FC in AD 2024-05-11 evidence",
+          "FCs in AD 2024-05-11 evidence",
+          "P/N in AD 2024-05-11 evidence",
+          "S/N in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence",
+          "ASB in AD 2025-26-04"
+        ]
+      },
+      {
+        "case_id": "AD-02",
+        "abbreviations": [
+          "HPC in direct answer",
+          "P/N in AD 2023-20-11",
+          "HPC in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence",
+          "S/N in AD 2023-20-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-03",
+        "abbreviations": [
+          "ASB in AD 2025-26-04",
+          "P/N in AD 2025-26-04"
+        ]
+      },
+      {
+        "case_id": "AD-04",
+        "abbreviations": [
+          "SI in direct answer",
+          "HPC in direct answer",
+          "HPT in direct answer",
+          "IBR in direct answer",
+          "SB in engineer review",
+          "SI in engineer review",
+          "ASB in AD 2024-05-11",
+          "P/N in AD 2024-05-11",
+          "SB in AD 2024-05-11",
+          "SI in AD 2024-05-11",
+          "HPC in AD 2024-05-11",
+          "HPT in AD 2024-05-11",
+          "IBR in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "SB in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-05",
+        "abbreviations": [
+          "P/N in direct answer",
+          "P/N in AD 2023-20-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-06",
+        "abbreviations": [
+          "HPT in direct answer",
+          "SI in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-07",
+        "abbreviations": [
+          "SB in AD 2024-05-11",
+          "SI in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "SB in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-08",
+        "abbreviations": [
+          "P/N in AD 2023-20-11",
+          "HPC in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-09",
+        "abbreviations": [
+          "SI in direct answer",
+          "HPC in direct answer",
+          "P/N in AD 2024-05-11",
+          "SI in AD 2024-05-11",
+          "HPC in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-10",
+        "abbreviations": [
+          "HPC in direct answer",
+          "HPT in direct answer",
+          "SB in AD 2023-20-11",
+          "HPC in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence",
+          "SB in AD 2023-20-11 evidence",
+          "SI in AD 2024-05-11",
+          "HPC in AD 2024-05-11",
+          "HPT in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence",
+          "ASB in AD 2025-26-04"
+        ]
+      },
+      {
+        "case_id": "AD-11",
+        "abbreviations": [
+          "SI in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-12",
+        "abbreviations": [
+          "SB in AD 2024-05-11",
+          "SI in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "SB in AD 2024-05-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-13",
+        "abbreviations": [
+          "SB in AD 2023-20-11",
+          "HPC in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence",
+          "S/N in AD 2023-20-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-14",
+        "abbreviations": [
+          "HPC in direct answer",
+          "P/N in AD 2023-20-11",
+          "S/N in AD 2023-20-11",
+          "SB in AD 2023-20-11",
+          "HPC in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence",
+          "S/N in AD 2023-20-11 evidence",
+          "SB in AD 2023-20-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-17",
+        "abbreviations": [
+          "SI in direct answer",
+          "HPC in direct answer",
+          "SB in engineer review",
+          "SI in engineer review",
+          "SB in AD 2023-20-11",
+          "SI in AD 2023-20-11",
+          "HPC in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence",
+          "S/N in AD 2023-20-11 evidence",
+          "SB in AD 2023-20-11 evidence",
+          "SI in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "S/N in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence",
+          "ASB in AD 2025-26-04",
+          "P/N in AD 2025-26-04"
+        ]
+      },
+      {
+        "case_id": "AD-18",
+        "abbreviations": [
+          "HPC in direct answer",
+          "IBR in direct answer",
+          "CSN in engineer review",
+          "FCs in engineer review",
+          "P/N in AD 2023-20-11 evidence",
+          "S/N in AD 2023-20-11 evidence",
+          "SB in AD 2023-20-11 evidence",
+          "ASB in AD 2024-05-11",
+          "CSN in AD 2024-05-11",
+          "FCs in AD 2024-05-11",
+          "P/N in AD 2024-05-11",
+          "SI in AD 2024-05-11",
+          "HPC in AD 2024-05-11",
+          "IBR in AD 2024-05-11",
+          "FCs in AD 2024-05-11 evidence",
+          "P/N in AD 2024-05-11 evidence",
+          "S/N in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence",
+          "ASB in AD 2025-26-04",
+          "TMS in AD 2025-26-04"
+        ]
+      },
+      {
+        "case_id": "AD-19",
+        "abbreviations": [
+          "HPC in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence",
+          "S/N in AD 2023-20-11 evidence",
+          "SB in AD 2023-20-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-20",
+        "abbreviations": [
+          "HPT in direct answer",
+          "CSN in engineer review",
+          "FCs in engineer review",
+          "SI in engineer review",
+          "ASB in AD 2024-05-11",
+          "CSN in AD 2024-05-11",
+          "FCs in AD 2024-05-11",
+          "P/N in AD 2024-05-11",
+          "SB in AD 2024-05-11",
+          "SI in AD 2024-05-11",
+          "HPT in AD 2024-05-11",
+          "AUSI in AD 2024-05-11",
+          "ASB in AD 2024-05-11 evidence",
+          "FCs in AD 2024-05-11 evidence",
+          "P/N in AD 2024-05-11 evidence",
+          "S/N in AD 2024-05-11 evidence",
+          "SB in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-21",
+        "abbreviations": [
+          "HPC in direct answer",
+          "SB in AD 2023-20-11",
+          "HPC in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence",
+          "SI in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence",
+          "ASB in AD 2025-26-04",
+          "P/N in AD 2025-26-04"
+        ]
+      },
+      {
+        "case_id": "AD-22",
+        "abbreviations": [
+          "P/N in direct answer",
+          "HPT in direct answer",
+          "CSN in engineer review",
+          "SI in engineer review",
+          "ASB in AD 2024-05-11",
+          "CSN in AD 2024-05-11",
+          "FCs in AD 2024-05-11",
+          "P/N in AD 2024-05-11",
+          "SB in AD 2024-05-11",
+          "SI in AD 2024-05-11",
+          "HPC in AD 2024-05-11",
+          "HPT in AD 2024-05-11",
+          "IBR in AD 2024-05-11",
+          "ASB in AD 2024-05-11 evidence",
+          "FC in AD 2024-05-11 evidence",
+          "FCs in AD 2024-05-11 evidence",
+          "P/N in AD 2024-05-11 evidence",
+          "S/N in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-23",
+        "abbreviations": [
+          "SB in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence",
+          "S/N in AD 2023-20-11 evidence",
+          "SB in AD 2023-20-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-24",
+        "abbreviations": [
+          "P/N in AD 2023-20-11 evidence",
+          "S/N in AD 2023-20-11 evidence",
+          "SB in AD 2023-20-11 evidence",
+          "SI in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "ASB in AD 2025-26-04",
+          "P/N in AD 2025-26-04"
+        ]
+      },
+      {
+        "case_id": "AD-25",
+        "abbreviations": [
+          "S/N in AD 2023-20-11",
+          "SB in AD 2023-20-11",
+          "SI in AD 2023-20-11",
+          "HPC in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence",
+          "S/N in AD 2023-20-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-26",
+        "abbreviations": [
+          "SI in direct answer",
+          "HPC in direct answer",
+          "SI in engineer review",
+          "P/N in AD 2024-05-11",
+          "SI in AD 2024-05-11",
+          "HPC in AD 2024-05-11",
+          "HPT in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "S/N in AD 2024-05-11 evidence",
+          "SB in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-27",
+        "abbreviations": [
+          "IBR in direct answer",
+          "SI in engineer review",
+          "SB in AD 2023-20-11",
+          "HPC in AD 2023-20-11",
+          "P/N in AD 2023-20-11 evidence",
+          "S/N in AD 2023-20-11 evidence",
+          "SB in AD 2023-20-11 evidence",
+          "SI in AD 2024-05-11",
+          "IBR in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "S/N in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence",
+          "ASB in AD 2025-26-04",
+          "P/N in AD 2025-26-04"
+        ]
+      },
+      {
+        "case_id": "AD-28",
+        "abbreviations": [
+          "P/N in direct answer",
+          "HPC in direct answer",
+          "IBR in direct answer",
+          "ASB in AD 2024-05-11",
+          "P/N in AD 2024-05-11",
+          "SI in AD 2024-05-11",
+          "HPC in AD 2024-05-11",
+          "IBR in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-29",
+        "abbreviations": [
+          "SB in engineer review",
+          "SB in AD 2024-05-11",
+          "SI in AD 2024-05-11",
+          "P/N in AD 2024-05-11 evidence",
+          "SB in AD 2024-05-11 evidence",
+          "SI in AD 2024-05-11 evidence"
+        ]
+      },
+      {
+        "case_id": "AD-30",
+        "abbreviations": [
+          "ASB in AD 2025-26-04"
+        ]
+      },
+      {
+        "case_id": "AD-34",
+        "abbreviations": [
+          "ASB in AD 2025-26-04",
+          "P/N in AD 2025-26-04"
+        ]
+      }
+    ]
+  },
+  "agent_behavior": {
+    "A4_tool_selection": {
+      "passed": 34,
+      "of": 34,
+      "rate": 1.0
+    },
+    "tool_failures": [],
+    "configuration_retention": {
+      "passed": 4,
+      "of": 4,
+      "rate": 1.0
+    }
+  }
+}

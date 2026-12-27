@@ -15,6 +15,11 @@ from agent_app.workflow import ask
 def show(report: Report) -> None:
     print(f"\n[{report.status.upper()}] {report.configuration_id or ''} {report.seconds}s, tools: {len(report.tool_calls)}")
     print(report.message)
+    for step in report.next_steps:
+        cites = f" (Cites: AD {step.citations[0].ad_id} {step.citations[0].evidence_id})" if step.citations else ""
+        print(f"  Next: {step.text}{cites}")
+    if report.scope:
+        print(report.scope)
     for finding in report.assessment.findings if report.assessment else []:
         print(f"\nAD {finding.ad_id}: {finding.label}\n  {finding.rationale}")
         for title, lines in (("Do", finding.actions_and_timing), ("Need", finding.missing_evidence)):

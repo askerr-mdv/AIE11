@@ -1,0 +1,3916 @@
+{
+  "summary": {
+    "judge_model": "gpt-6.2-sol",
+    "findings_judged": 43,
+    "A5_citation_support": {
+      "supported": 353,
+      "of": 353
+    },
+    "findings_with_every_citation_supported": 43,
+    "faithfulness": {
+      "statements_supported": 296,
+      "statements": 298,
+      "findings_with_every_statement_supported": 41,
+      "findings": 43
+    }
+  },
+  "verdicts": [
+    {
+      "case_id": "AD-01",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "The paragraph lists the covered engine models, rear hub part numbers, and serial-number criteria.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph sets the effective date at November 1, 2023.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)",
+          "reason": "The paragraph requires replacement at the next engine shop visit after the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(2)",
+          "reason": "The paragraph defines the flange H trigger and excludes separation solely for transportation without subsequent engine maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)",
+          "reason": "The paragraph provides both stated routes to replacement hub eligibility.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The PW1133G-JM model, installed 30G4008 rear hub, and recorded serial-number listing satisfy paragraph (c).",
+          "supported": true,
+          "text": "The PW1133G-JM model and installed high-pressure compressor (HPC) rear hub match paragraph (c)."
+        },
+        {
+          "number": 2,
+          "reason": "The synthetic engine record marks the rear hub serial number as listed in the Issue No. 002 service bulletin check.",
+          "supported": true,
+          "text": "The serial number match comes from the supplied synthetic service bulletin table check."
+        },
+        {
+          "number": 3,
+          "reason": "Paragraphs (a), (f), and (g) require replacement at the next qualifying shop visit after November 1, 2023, unless already done.",
+          "supported": true,
+          "text": "Unless already done, replace the rear hub at the next engine shop visit after November 1, 2023."
+        },
+        {
+          "number": 4,
+          "reason": "Both the qualifying shop visit and the transportation exception match paragraph (h)(2).",
+          "supported": true,
+          "text": "A visit counts when the engine is inducted into the shop for maintenance involving separation of major mating engine flange H. Flange separation solely for transportation without subsequent engine maintenance does not count."
+        },
+        {
+          "number": 5,
+          "reason": "Both replacement options match paragraph (h)(1), including the Issue No. 002 table check and the allowance for servicing under any revision.",
+          "supported": true,
+          "text": "Use a rear hub whose serial number does not appear in Table 2 or Table 3 of Issue No: 002, or a rear hub serviced in accordance with Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D, any revision."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-01",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph lists PW1133G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists the installed IBR-7 part number, 30G4407.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists the installed IBR-8 part number, 30G8908.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists the installed rear hub part number, 30G4008.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists the installed first-stage HPT hub part number, 30G7301.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists the installed second-stage HPT hub part number, 30G6602.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph specifies the powder production date exclusions.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(3)",
+          "reason": "The paragraph makes a listed part type subject when its original powder date is absent and its serial number is not in the specified tables.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(2)",
+          "reason": "The paragraph explicitly lists PW1133G-JM in Group 2.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph gives April 11, 2024, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(4)",
+          "reason": "The paragraph requires removal of affected Table 3 parts and replacement with eligible parts.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T3:30G4008:G1+2",
+          "reason": "The row sets the deadline at the first HPC or HPT shop visit after the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T3:30G4407:G2",
+          "reason": "The row specifies cycle thresholds rather than a shop-visit trigger.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(3)",
+          "reason": "The definition requires shop induction for maintenance involving H-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(4)",
+          "reason": "The definition requires shop induction for maintenance involving M-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)",
+          "reason": "The paragraph specifies both inspection procedure alternatives and the repeat shop-visit trigger.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(9)",
+          "reason": "A crack indication during a required AUSI triggers replacement before further flight.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(10)",
+          "reason": "The paragraph gives the 100-flight-cycle reinspection exception subject to undamaged removal.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(5)(i)",
+          "reason": "The paragraph defines which IBR-7 replacements are eligible.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(5)(v)",
+          "reason": "The paragraph defines which rear hub replacements are eligible.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The Group 2 definition explicitly includes PW1133G-JM.",
+          "supported": true,
+          "text": "The PW1133G-JM is a Group 2 engine."
+        },
+        {
+          "number": 2,
+          "reason": "The recorded date is September 1, 2021, and the exclusion applies only to dates after that cutoff or before November 1, 2015.",
+          "supported": true,
+          "text": "The high-pressure compressor (HPC) stage 7 integrally bladed rotor (IBR-7) is within the affected powder dates."
+        },
+        {
+          "number": 3,
+          "reason": "The rear hub's original powder date is absent and its serial number is recorded as not listed in the specified exclusion tables.",
+          "supported": true,
+          "text": "The HPC rear hub is subject under the fallback rule because its powder date is absent and the supplied check found no serial number match in the exclusion tables."
+        },
+        {
+          "number": 4,
+          "reason": "Original records give powder dates after September 1, 2021, for the IBR-8 and both HPT hubs, so table checks are not needed to exclude them.",
+          "supported": true,
+          "text": "The supplied powder-date checks exclude the stage 8 integrally bladed rotor (IBR-8) and both high-pressure turbine (HPT) hubs."
+        },
+        {
+          "number": 5,
+          "reason": "Table 3 requires replacement of the affected 30G4008 rear hub at the first qualifying HPC or HPT shop visit after April 11, 2024.",
+          "supported": true,
+          "text": "Remove the rear hub from service and replace it at the first qualifying HPC or HPT shop visit after April 11, 2024, whichever occurs first."
+        },
+        {
+          "number": 6,
+          "reason": "The HPC shop-visit definition specifies maintenance involving H-flange separation.",
+          "supported": true,
+          "text": "An HPC visit means the engine is inducted into the shop for maintenance involving H-flange separation."
+        },
+        {
+          "number": 7,
+          "reason": "The HPT shop-visit definition specifies maintenance involving M-flange separation.",
+          "supported": true,
+          "text": "An HPT visit means the engine is inducted into the shop for maintenance involving M-flange separation."
+        },
+        {
+          "number": 8,
+          "reason": "An unaffected 30G8208 rear hub or a later approved part number meets the replacement definition.",
+          "supported": true,
+          "text": "Use rear hub part number 30G8208 identified as unaffected under (c)(2), or a later approved part number."
+        },
+        {
+          "number": 9,
+          "reason": "The directive requires crack inspection of the affected IBR-7 at the next and subsequent HPC shop visits, subject to the reinspection exception stated below.",
+          "supported": true,
+          "text": "At the next HPC engine shop visit and every such visit thereafter while the affected IBR-7 remains in service, perform an angled ultrasonic scan inspection for cracks."
+        },
+        {
+          "number": 10,
+          "reason": "The bulletin identifier, issue, date, and two instruction alternatives match paragraph (h)(1).",
+          "supported": true,
+          "text": "Use Accomplishment Instructions paragraph 4.E.(1) or 4.E.(2) of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0224-00A-930A-D, Issue No: 001, dated November 3, 2023."
+        },
+        {
+          "number": 11,
+          "reason": "The supplied wording gives two bulletin alternatives but does not establish which one to use.",
+          "supported": true,
+          "text": "Confirm the correct alternative in the bulletin."
+        },
+        {
+          "number": 12,
+          "reason": "Paragraph (h)(10) specifies both the 100-flight-cycle limit and the undamaged-removal condition.",
+          "supported": true,
+          "text": "Reinspection is not required if the part has accumulated 100 flight cycles or less since the last angled ultrasonic scan inspection and was not damaged during removal from the engine."
+        },
+        {
+          "number": 13,
+          "reason": "In context, the required inspection is an AUSI, and a crack indication requires removal and replacement before further flight.",
+          "supported": true,
+          "text": "If any required inspection finds a crack indication, remove and replace the affected part before further flight."
+        },
+        {
+          "number": 14,
+          "reason": "The Group 2 IBR-7 row specifies the later of the 5,000-cycles-since-new threshold and the 100-flight-cycle window after April 11, 2024.",
+          "supported": true,
+          "text": "Otherwise, remove and replace the IBR-7 before accumulating 5,000 cycles since new or within 100 flight cycles after April 11, 2024, whichever occurs later."
+        },
+        {
+          "number": 15,
+          "reason": "The stated part numbers and inspection, unaffected-status, and later-approval alternatives match paragraph (i)(5)(i).",
+          "supported": true,
+          "text": "An eligible replacement is part number 30G2307 or 30G4407 that passed the inspection required by (h)(1) or is unaffected under (c)(2), or a later approved part number."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-01",
+      "ad_id": "2025-26-04",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "The applicability list includes PW1133G-JM without a flange-separation condition.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph states that the AD is effective February 17, 2026.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(1)",
+          "reason": "The paragraph specifies the clamp-removal deadline and the procedures for installed and uninstalled engines.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(2)",
+          "reason": "The paragraph specifies the shop-visit deadline and the procedure for clevis-mount replacement.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The definition requires induction into the shop for maintenance but not flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)",
+          "reason": "The paragraph expressly allows the clevis-mount replacement to substitute for clamp removal.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(1)",
+          "reason": "The paragraph grants credit for qualifying clamp removal before the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(2)",
+          "reason": "The paragraph grants credit for qualifying clevis-mount replacement before the effective date.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The recorded model is PW1133G-JM, which paragraph (c) lists without a flange condition.",
+          "supported": true,
+          "text": "The PW1133G-JM model is listed, regardless of which flanges are separated."
+        },
+        {
+          "number": 2,
+          "reason": "The effective date and the supplied assessment date are both February 17, 2026.",
+          "supported": true,
+          "text": "The directive took effect on the assessment date."
+        },
+        {
+          "number": 3,
+          "reason": "The clamp, tube assembly, later-of deadline, and exceptions match paragraphs (f), (g)(1), and (h).",
+          "supported": true,
+          "text": "Unless already done or satisfied by the terminating action, remove one loop cushion clamp, part number ST1540-06, from the hydraulic fuel pressure fuel oil cooler fuel tube assembly (CP09 tube assembly) within 30 days after February 17, 2026, or upon installation of the affected engine, whichever occurs later."
+        },
+        {
+          "number": 4,
+          "reason": "The bulletin identifier, issue, date, and procedure paragraphs match (g)(1).",
+          "supported": true,
+          "text": "Use Accomplishment Instructions, For Engines Installed On Aircraft, paragraph C, or For Engines Not Installed On Aircraft, paragraph A, of Pratt & Whitney Alert Service Bulletin PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024."
+        },
+        {
+          "number": 5,
+          "reason": "Paragraph (g)(1) distinguishes procedures by installation status, which the record does not establish.",
+          "supported": true,
+          "text": "Confirm the applicable procedure in the bulletin."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraphs (f) and (g)(2) require the replacement at the next shop visit after the effective date unless already done.",
+          "supported": true,
+          "text": "Unless already done, replace the thermal management system (TMS) clevis mount with redesigned mounts at the next engine shop visit after February 17, 2026."
+        },
+        {
+          "number": 7,
+          "reason": "Paragraph (i) defines a shop visit by induction for maintenance without requiring flange separation.",
+          "supported": true,
+          "text": "The visit counts when the engine is inducted into the shop for maintenance, with no flange separation required."
+        },
+        {
+          "number": 8,
+          "reason": "The bulletin identifier, issue, date, and instruction paragraphs match (g)(2).",
+          "supported": true,
+          "text": "Use Accomplishment Instructions paragraphs AI, AJ, AL through AN, and AZ(6) of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025."
+        },
+        {
+          "number": 9,
+          "reason": "Paragraph (h) expressly permits replacement instead of clamp removal.",
+          "supported": true,
+          "text": "The clevis-mount replacement may be done instead of clamp removal."
+        },
+        {
+          "number": 10,
+          "reason": "To satisfy the clamp requirement without removing the clamp, the terminating action must be complete by the clamp deadline.",
+          "supported": true,
+          "text": "If relying on it to meet the clamp requirement, complete it by the clamp deadline."
+        },
+        {
+          "number": 11,
+          "reason": "Paragraphs (j)(1) and (j)(2) give pre-effective-date credit for qualifying work using the stated issues of the respective bulletins.",
+          "supported": true,
+          "text": "Work done before the effective date may qualify for credit under (j)(1) for clamp removal using Issues 001\u2013004, or under (j)(2) for mount replacement using Issues 001\u2013005 of the respective bulletins."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-02",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "Paragraph (c) identifies the covered models and hub part numbers and specifies the two serial-number tables.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "Paragraph (a) sets November 1, 2023, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "Paragraph (f) requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)",
+          "reason": "Paragraph (g) requires replacement at the next engine shop visit after the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(2)",
+          "reason": "Paragraph (h)(2) specifies the flange H maintenance trigger and excludes transport-only separation without subsequent engine maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)(i)",
+          "reason": "Paragraph (h)(1)(i) makes an HPC rear hub eligible if its serial number is absent from both specified tables.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)(ii)",
+          "reason": "Paragraph (h)(1)(ii) makes an HPC rear hub eligible if serviced in accordance with any revision of the specified bulletin.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "Paragraph (i) allows credit for the required actions performed before the effective date using Issue No: 001.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The recorded engine model and installed rear hub part number both match paragraph (c).",
+          "supported": true,
+          "text": "The PW1127G-JM model and installed high-pressure compressor (HPC) rear hub part number 30G8208 are covered."
+        },
+        {
+          "number": 2,
+          "reason": "The synthetic record marks the installed hub as listed under Issue No: 002, which paragraph (c) identifies by date and table numbers.",
+          "supported": true,
+          "text": "The supplied synthetic table check reports that the hub serial number is listed in Table 2 or Table 3 of Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D, Issue No: 002, dated June 20, 2023."
+        },
+        {
+          "number": 3,
+          "reason": "The listing establishes applicability with the matching model and part number, but the record does not establish shop-visit timing or replacement completion.",
+          "supported": true,
+          "text": "That check establishes preliminary applicability, not whether replacement is already due or has been completed."
+        },
+        {
+          "number": 4,
+          "reason": "Paragraphs (a), (f), and (g) together establish the stated replacement requirement, timing, and already-done exception.",
+          "supported": true,
+          "text": "Unless already done, replace the rear hub with an eligible part at the next engine shop visit after November 1, 2023."
+        },
+        {
+          "number": 5,
+          "reason": "The statement matches the shop-visit definition and transportation exclusion in paragraph (h)(2).",
+          "supported": true,
+          "text": "A qualifying shop visit is induction of the engine into the shop for maintenance involving separation of major mating engine flange H. Separating engine flanges solely for transportation without subsequent engine maintenance does not count."
+        },
+        {
+          "number": 6,
+          "reason": "The statement accurately gives both eligibility alternatives in paragraphs (h)(1)(i) and (ii).",
+          "supported": true,
+          "text": "An eligible rear hub either has a serial number that does not appear in Table 2 or Table 3 of PW1000G-C-72-00-0209-00A-930A-D, Issue No: 002, or has been serviced in accordance with Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D (any revision)."
+        },
+        {
+          "number": 7,
+          "reason": "Paragraphs (a) and (i) support the stated credit conditions, including the cutoff date and bulletin issue and date.",
+          "supported": true,
+          "text": "Credit is available if the required actions were performed before November 1, 2023, using Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D, Issue No: 001, dated September 13, 2022."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-03",
+      "ad_id": "2025-26-04",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph sets February 17, 2026, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)",
+          "reason": "The applicability list includes the PW1124G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(1)",
+          "reason": "The paragraph specifies the clamp-removal deadline, part number, and procedures for installed and uninstalled engines.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(2)",
+          "reason": "The paragraph requires replacement at the next shop visit after the effective date and specifies the procedure.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)",
+          "reason": "The paragraph makes clevis mount replacement a substitute for clamp removal, not the reverse.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The definition requires induction for maintenance without a flange-separation condition.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(1)",
+          "reason": "The paragraph grants credit for pre-effective-date clamp removal using a listed bulletin issue.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(2)",
+          "reason": "The paragraph grants credit for pre-effective-date clevis mount replacement using a listed bulletin issue.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "Paragraph (c) expressly lists the PW1124G-JM.",
+          "supported": true,
+          "text": "The directive lists the PW1124G-JM model."
+        },
+        {
+          "number": 2,
+          "reason": "Paragraph (i) defines a shop visit as induction for maintenance and imposes no flange H separation requirement.",
+          "supported": true,
+          "text": "It defines an engine shop visit as induction of an engine into the shop for maintenance and does not require flange H separation."
+        },
+        {
+          "number": 3,
+          "reason": "The model establishes applicability, but the record does not show whether either action was completed.",
+          "supported": true,
+          "text": "Applicability does not establish whether either action has already been completed."
+        },
+        {
+          "number": 4,
+          "reason": "The cited wording supports the clamp, assembly, later-of deadline, and both exceptions.",
+          "supported": true,
+          "text": "Unless already done or replaced by the terminating action, remove one loop cushion clamp, part number ST1540-06, from the hydraulic fuel pressure fuel oil cooler fuel tube assembly (CP09 tube assembly) within 30 days after February 17, 2026, or upon installation of the affected engine, whichever occurs later."
+        },
+        {
+          "number": 5,
+          "reason": "The bulletin identifier, issue, date, and procedure paragraphs match (g)(1).",
+          "supported": true,
+          "text": "Use the Accomplishment Instructions, For Engines Installed On Aircraft, paragraph C, or For Engines Not Installed On Aircraft, paragraph A, of Pratt & Whitney Alert Service Bulletin PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024."
+        },
+        {
+          "number": 6,
+          "reason": "The applicable procedure depends on installation status, which the engine record does not establish.",
+          "supported": true,
+          "text": "Confirm the applicable procedure in the bulletin."
+        },
+        {
+          "number": 7,
+          "reason": "Paragraphs (a), (f), and (g)(2) support the replacement, timing, and already-done exception.",
+          "supported": true,
+          "text": "Unless already done, at the next engine shop visit after February 17, 2026, replace the thermal management system (TMS) clevis mount with redesigned TMS clevis mounts."
+        },
+        {
+          "number": 8,
+          "reason": "The bulletin identifier, issue, date, and instruction paragraphs match (g)(2).",
+          "supported": true,
+          "text": "Use Accomplishment Instructions paragraphs AI, AJ, AL through AN, and AZ(6) of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025."
+        },
+        {
+          "number": 9,
+          "reason": "Paragraph (h) expressly permits the replacement as terminating action instead of clamp removal.",
+          "supported": true,
+          "text": "The clevis mount replacement is terminating action for the clamp-removal requirement and may be done instead."
+        },
+        {
+          "number": 10,
+          "reason": "A replacement planned after the clamp-removal deadline does not satisfy the requirement by that deadline.",
+          "supported": true,
+          "text": "If the replacement will occur after the clamp-removal deadline, do not wait for the shop visit to remove the clamp."
+        },
+        {
+          "number": 11,
+          "reason": "Both credit provisions cover the corresponding work completed before February 17, 2026, using a listed bulletin issue.",
+          "supported": true,
+          "text": "Prior work performed before February 17, 2026, can receive credit under the applicable bulletin issues listed in (j)(1) and (j)(2)."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-04",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph sets April 11, 2024, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph lists PW1133G-JM, and the engine has qualifying installed parts.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists IBR-7 part number 30G4407.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists IBR-8 part number 30G8908.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists rear hub part number 30G4008.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists first-stage HPT hub part number 30G7301.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists second-stage HPT hub part number 30G6602.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph specifies both strict date cutoffs and permits either source to establish the exclusion.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(3)",
+          "reason": "The paragraph makes a listed part subject to the AD when both stated conditions are met.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(2)",
+          "reason": "The Group 2 definition includes PW1133G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)",
+          "reason": "The paragraph specifies both scan instruction alternatives and the recurring HPC shop-visit trigger.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(4)",
+          "reason": "The paragraph requires affected Table 3 parts to be removed and replaced with eligible parts by the applicable deadlines.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T3:30G4407:G2",
+          "reason": "The row gives the Group 2 replacement deadline for part number 30G4407.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T3:30G4008:G1+2",
+          "reason": "The row sets the deadline at the first HPC or HPT shop visit after the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(9)",
+          "reason": "Any crack indication found during a required scan triggers removal and eligible replacement before further flight.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(10)",
+          "reason": "The paragraph states the 100-flight-cycle and no-removal-damage conditions for the reinspection exception.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(3)",
+          "reason": "The definition requires shop induction for maintenance involving H-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(4)",
+          "reason": "The definition requires shop induction for maintenance involving M-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(5)(i)",
+          "reason": "The paragraph defines eligible IBR-7 replacements.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(5)(v)",
+          "reason": "The paragraph defines eligible rear hub replacements.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "PW1133G-JM is in Group 2, and the engine has installed parts covered by the directive.",
+          "supported": true,
+          "text": "The PW1133G-JM is a Group 2 model covered by the directive."
+        },
+        {
+          "number": 2,
+          "reason": "The listed IBR-7 has a recorded powder date exactly at the cutoff, which does not qualify for exclusion.",
+          "supported": true,
+          "text": "The high-pressure compressor (HPC) seventh-stage integrally bladed rotor (IBR-7) is affected because September 1, 2021 is not after the cutoff."
+        },
+        {
+          "number": 3,
+          "reason": "The listed rear hub lacks a recorded powder date and its serial number is not listed in the specified SI tables.",
+          "supported": true,
+          "text": "The HPC rear hub is affected under (c)(3): the original manufacturing records lack the powder date, and the supplied synthetic check found no match for its serial number in Pratt & Whitney (PW) Special Instruction No. 222F-23, Revision B, Tables 1\u20133."
+        },
+        {
+          "number": 4,
+          "reason": "Paragraph (c)(3) specifies the SI tables and provides no substitute based on a separate service bulletin.",
+          "supported": true,
+          "text": "Its listing in the separate service bulletin does not replace that check."
+        },
+        {
+          "number": 5,
+          "reason": "The original records date all three parts after September 1, 2021.",
+          "supported": true,
+          "text": "The HPC eighth-stage integrally bladed rotor (IBR-8) and both high-pressure turbine (HPT) hubs are excluded under (c)(2) by their recorded powder dates."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraph (c)(2) allows the original records to establish exclusion without a table check.",
+          "supported": true,
+          "text": "The unchecked special-instruction tables do not undo those date exclusions."
+        },
+        {
+          "number": 7,
+          "reason": "Paragraph (h)(1) requires an angled ultrasonic crack scan at the next HPC engine shop visit and at each one thereafter.",
+          "supported": true,
+          "text": "Inspect the affected IBR-7 for cracks by angled ultrasonic scan at the next HPC engine shop visit and at every HPC engine shop visit thereafter."
+        },
+        {
+          "number": 8,
+          "reason": "The instruction paragraphs, bulletin identifier, issue number, and date match (h)(1).",
+          "supported": true,
+          "text": "Use Accomplishment Instructions paragraph 4.E.(1) or 4.E.(2) of PW Alert Service Bulletin PW1000G-C-72-00-0224-00A-930A-D, Issue No: 001, dated November 3, 2023."
+        },
+        {
+          "number": 9,
+          "reason": "The supplied wording gives two alternatives but does not establish which one to use.",
+          "supported": true,
+          "text": "Confirm the correct alternative in the bulletin."
+        },
+        {
+          "number": 10,
+          "reason": "Paragraph (h)(9) requires removal and eligible replacement before further flight if a required scan finds any crack indication.",
+          "supported": true,
+          "text": "If a required scan finds any crack indication, remove and replace the affected part with an eligible part before further flight."
+        },
+        {
+          "number": 11,
+          "reason": "Both conditions for the reinspection exception match (h)(10).",
+          "supported": true,
+          "text": "Reinspection is not required if the affected part has accumulated 100 flight cycles or less since its last angled ultrasonic scan and was not damaged during removal from the engine."
+        },
+        {
+          "number": 12,
+          "reason": "The Group 2 Table 3 row gives the later of the two stated limits, using April 11, 2024, as the effective date.",
+          "supported": true,
+          "text": "Remove and replace the affected IBR-7 before it accumulates 5,000 cycles since new or within 100 flight cycles after April 11, 2024, whichever occurs later."
+        },
+        {
+          "number": 13,
+          "reason": "The part numbers and scan, exclusion, and later-approval alternatives match (i)(5)(i).",
+          "supported": true,
+          "text": "An eligible rotor is part number 30G2307 or 30G4407 that passed the scan required by (h)(1) or is excluded under (c)(2), or a later approved part number."
+        },
+        {
+          "number": 14,
+          "reason": "The applicable Table 3 row requires replacement at the first HPC or HPT shop visit after April 11, 2024.",
+          "supported": true,
+          "text": "Remove and replace the rear hub at the next HPC or HPT engine shop visit, whichever occurs first after April 11, 2024."
+        },
+        {
+          "number": 15,
+          "reason": "Paragraph (i)(5)(v) permits a 30G8208 hub excluded under (c)(2) or a later approved part number.",
+          "supported": true,
+          "text": "Use rear hub part number 30G8208 that is excluded under (c)(2), or a later approved part number."
+        },
+        {
+          "number": 16,
+          "reason": "The definition matches the H-flange requirement in (i)(3).",
+          "supported": true,
+          "text": "An HPC engine shop visit means induction of the engine into the shop for maintenance involving separation of the H-flange."
+        },
+        {
+          "number": 17,
+          "reason": "The definition matches the M-flange requirement in (i)(4).",
+          "supported": true,
+          "text": "An HPT engine shop visit means induction of the engine into the shop for maintenance involving separation of the M-flange."
+        },
+        {
+          "number": 18,
+          "reason": "Paragraph (f) preserves prior compliance, and the record lacks the information needed to establish whether work is due or complete.",
+          "supported": true,
+          "text": "These requirements apply unless already done; the supplied record does not establish whether work is due or complete."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-05",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "Paragraph (c) requires a listed engine model, a listed installed rear hub part number, and a rear hub serial number listed in Table 2 or Table 3.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "Paragraph (c) requires both a listed engine model and an installed HPC rear hub that meets the part and serial number criteria.",
+          "supported": true,
+          "text": "Paragraph (c) requires both a listed engine model and a qualifying high-pressure compressor (HPC) rear hub."
+        },
+        {
+          "number": 2,
+          "reason": "The recorded PW1124G-JM model is not the listed PW1124G1-JM, so checking the rear hub serial number cannot make the directive apply.",
+          "supported": true,
+          "text": "It lists PW1124G1-JM, not PW1124G-JM, so the unchecked rear hub serial number cannot change the finding."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-06",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph lists model PW1124G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists seventh-stage rotor part number 30G4407.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists eighth-stage rotor part number 30G8908.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists compressor rear hub part number 30G8208.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists first-stage turbine hub part number 30G7301.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists second-stage turbine hub part number 30G6602.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph gives both stated date cutoffs and permits either the specified serial number tables or original manufacturing records as evidence.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The recorded engine model and all five installed part numbers match paragraph (c)(1).",
+          "supported": true,
+          "text": "The engine model and all five installed part numbers match the applicability list."
+        },
+        {
+          "number": 2,
+          "reason": "All five powder production dates in the original records are after September 1, 2021, so paragraph (c)(2) excludes each part.",
+          "supported": true,
+          "text": "However, the supplied checks confirm that the powder dates recorded for all five parts are outside the affected dates, so paragraph (c)(2) excludes each part."
+        },
+        {
+          "number": 3,
+          "reason": "Paragraph (c)(2) accepts original manufacturing records without requiring a serial number table check.",
+          "supported": true,
+          "text": "The exclusion relies on the recorded dates, not on a serial number table check."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-07",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "Paragraph (c)(1) lists the PW1127G-JM model.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists the installed 7th-stage rotor part number, 30G4407.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists the installed 8th-stage rotor part number, 30G8908.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists the installed rear hub part number, 30G8208.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists the installed 1st-stage turbine hub part number, 30G7301.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists the installed 2nd-stage turbine hub part number, 30G6602.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph gives the stated exclusion dates and permits either the specified tables or the original manufacturing records to establish them.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The model and all five part numbers match (c)(1), and every recorded powder production date is after September 1, 2021.",
+          "supported": true,
+          "text": "The PW1127G-JM model and all five installed part numbers match paragraph (c)(1), but the supplied date checks place all five parts outside the affected dates under paragraph (c)(2)."
+        },
+        {
+          "number": 2,
+          "reason": "The engine record marks the rear hub as listed under SB 0209-002, separately from the unchecked special instruction tables.",
+          "supported": true,
+          "text": "The rear hub flag comes from a separate service bulletin table check."
+        },
+        {
+          "number": 3,
+          "reason": "Paragraph (c)(2) accepts original manufacturing records as an alternative to the special instruction tables, and all five dates are recorded.",
+          "supported": true,
+          "text": "The exclusion relies on the recorded powder production dates, not on the unchecked Pratt & Whitney Special Instruction No. 222F-23, Revision B tables."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-08",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "Paragraph (c) lists the covered engine models and rear hub part numbers and requires the installed hub\u2019s serial number to appear in Table 2 or Table 3.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The recorded model PW1127G-JM and installed HPC rear hub part number 30G4008 are both listed in paragraph (c).",
+          "supported": true,
+          "text": "The PW1127G-JM model and the installed high-pressure compressor (HPC) rear hub part number 30G4008 match paragraph (c)."
+        },
+        {
+          "number": 2,
+          "reason": "Paragraph (c) requires the installed hub\u2019s own serial number to appear in Table 2 or Table 3 of the specified service bulletin, Issue No. 002, dated June 20, 2023.",
+          "supported": true,
+          "text": "The directive applies only if the installed hub\u2019s own serial number is listed in Table 2 or Table 3 of Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D, Issue No: 002, dated June 20, 2023."
+        },
+        {
+          "number": 3,
+          "reason": "The engine record leaves the installed HPC rear hub\u2019s serial number blank.",
+          "supported": true,
+          "text": "The synthetic configuration does not identify that serial number."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-09",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph expressly lists model PW1127G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph expressly lists HPC rear hub part number 30G4008.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph allows either the specified tables or original manufacturing records to establish that the powder was produced outside the affected dates.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(3)",
+          "reason": "The paragraph makes a covered part subject to the directive when its original records lack the powder production date and its serial number is not listed in the specified tables.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The recorded model and rear hub part number match the criteria in (c)(1), before any exclusion is applied.",
+          "supported": true,
+          "text": "The PW1127G-JM model and the installed high-pressure compressor (HPC) rear hub, part number 30G4008, match the applicability criteria."
+        },
+        {
+          "number": 2,
+          "reason": "A confirmed listing of the installed hub\u2019s serial number in the specified tables establishes the exclusion under (c)(2).",
+          "supported": true,
+          "text": "A confirmed listing in Tables 1\u20133 of Pratt & Whitney Special Instruction No. 222F-23, Revision B, excludes the hub under (c)(2)."
+        },
+        {
+          "number": 3,
+          "reason": "If the serial-number check finds no listing, the missing powder production date in the original records makes the hub subject under (c)(3).",
+          "supported": true,
+          "text": "A completed check with no match makes the hub subject under (c)(3) because the original manufacturing records do not identify the powder production date."
+        },
+        {
+          "number": 4,
+          "reason": "The original records show powder production dates after September 1, 2021, for all four other covered parts, so (c)(2) excludes them.",
+          "supported": true,
+          "text": "The supplied powder-date checks exclude the four other relevant installed parts."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-10",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "Applicability requires a listed engine model, rear hub part number, and hub serial number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph sets November 1, 2023, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)",
+          "reason": "The paragraph requires replacement with an eligible part at the next engine shop visit after the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)",
+          "reason": "A hub is eligible if its serial number is absent from both specified tables or it was serviced under the bulletin at any revision.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(2)",
+          "reason": "The definition requires shop induction for maintenance involving flange H separation and excludes transportation-only separation without subsequent maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The paragraph allows credit for required actions performed before the effective date using Issue No. 001, dated September 13, 2022.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The recorded model PW1127G-JM and installed rear hub part number 30G4008 are both listed in paragraph (c).",
+          "supported": true,
+          "text": "The PW1127G-JM model and installed high-pressure compressor (HPC) rear hub part number match."
+        },
+        {
+          "number": 2,
+          "reason": "For this model and hub part number, paragraph (c) also requires the hub serial number to appear in Table 2 or Table 3.",
+          "supported": true,
+          "text": "The directive applies only if that hub\u2019s serial number appears in Table 2 or Table 3 of the specified service bulletin."
+        },
+        {
+          "number": 3,
+          "reason": "The engine record has no rear hub serial number and marks the service bulletin check as unchecked.",
+          "supported": true,
+          "text": "The serial number is missing, and the table check is incomplete."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-10",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The applicability paragraph lists PW1127G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(1)",
+          "reason": "The Group 1 definition includes PW1127G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists 30G4407 as an HPC seventh-stage rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists 30G8908 as an HPC eighth-stage rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists 30G4008 as an HPC rear hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists 30G7301 as an HPT first-stage hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists 30G6602 as an HPT second-stage hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "Either the original records or the specified serial-number tables can establish the qualifying powder date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(3)",
+          "reason": "A listed part is subject if its original records lack the powder date and its serial number is absent from the specified tables.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph gives April 11, 2024, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(4)",
+          "reason": "The paragraph requires removal and eligible replacement of affected Table 3 parts in Group 1 and Group 2 engines.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T3:30G4008:G1+2",
+          "reason": "The row sets the deadline for an affected 30G4008 rear hub at the first HPC or HPT shop visit after the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(3)",
+          "reason": "The definition requires shop induction for maintenance involving H-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(4)",
+          "reason": "The definition requires shop induction for maintenance involving M-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(5)(v)",
+          "reason": "The paragraph allows a 30G8208 rear hub excluded under (c)(2) or a later approved part number.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The engine record gives model PW1127G-JM, which paragraph (i)(1) places in Group 1.",
+          "supported": true,
+          "text": "The PW1127G-JM is a Group 1 engine."
+        },
+        {
+          "number": 2,
+          "reason": "All five installed part numbers are listed, and both rotors and both turbine hubs have recorded powder dates after September 1, 2021.",
+          "supported": true,
+          "text": "All five installed part numbers match, but the supplied powder-date checks exclude both rotors and both turbine hubs."
+        },
+        {
+          "number": 3,
+          "reason": "The other four parts qualify for exclusion, while the rear hub lacks a recorded powder date and its serial-number check is incomplete.",
+          "supported": true,
+          "text": "The high-pressure compressor (HPC) rear hub is the only open item."
+        },
+        {
+          "number": 4,
+          "reason": "Without an original-record powder date, a listing in the specified tables establishes the exclusion, while a confirmed absence makes the hub subject.",
+          "supported": true,
+          "text": "If its original manufacturing records do not identify the powder production date, a serial number listing in the specified tables excludes it, while a completed check with no match makes it subject."
+        },
+        {
+          "number": 5,
+          "reason": "An unchecked result establishes neither a listing nor a confirmed absence from the tables.",
+          "supported": true,
+          "text": "An unchecked result does neither."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-10",
+      "ad_id": "2025-26-04",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph sets February 17, 2026, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)",
+          "reason": "The paragraph lists PW1127G-JM without imposing a component serial number condition.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(1)",
+          "reason": "The paragraph identifies the clamp, the later-of deadline, and the procedures for installed and uninstalled engines.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(2)",
+          "reason": "The paragraph specifies the redesigned mounts, the next-shop-visit deadline, and the bulletin procedure.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)",
+          "reason": "The paragraph expressly permits the mount replacement instead of clamp removal as terminating action.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The paragraph defines an engine shop visit as induction into the shop for maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(1)",
+          "reason": "The paragraph grants credit for pre-effective-date clamp work performed using the listed bulletin issues.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(2)",
+          "reason": "The paragraph grants credit for pre-effective-date mount work performed using the listed bulletin issues.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The recorded engine model is listed, and the effective date matches the assessment date.",
+          "supported": true,
+          "text": "The directive applies by engine model and takes effect on the assessment date."
+        },
+        {
+          "number": 2,
+          "reason": "The engine record does not document completion of either action.",
+          "supported": true,
+          "text": "The synthetic record does not establish whether either required action has already been done."
+        },
+        {
+          "number": 3,
+          "reason": "The wording supports the specified clamp and assembly, the later-of deadline, and both exceptions.",
+          "supported": true,
+          "text": "Unless already done or satisfied by the terminating action, remove one loop cushion clamp, part number ST1540-06, from the hydraulic fuel pressure fuel oil cooler fuel tube assembly (CP09 tube assembly) within 30 days after February 17, 2026, or upon installation of the affected engine, whichever occurs later."
+        },
+        {
+          "number": 4,
+          "reason": "The bulletin identifier, issue, date, and installed and uninstalled procedure references match paragraph (g)(1).",
+          "supported": true,
+          "text": "Use the Accomplishment Instructions, For Engines Installed On Aircraft, paragraph C, or For Engines Not Installed On Aircraft, paragraph A, of Pratt & Whitney Alert Service Bulletin PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024."
+        },
+        {
+          "number": 5,
+          "reason": "The applicable bulletin procedure depends on installation status, which the record does not establish.",
+          "supported": true,
+          "text": "Confirm the applicable procedure in the bulletin."
+        },
+        {
+          "number": 6,
+          "reason": "The wording requires the redesigned mounts at the next shop visit after the effective date unless already done.",
+          "supported": true,
+          "text": "Unless already done, replace the thermal management system (TMS) clevis mount with redesigned mounts at the next engine shop visit after February 17, 2026."
+        },
+        {
+          "number": 7,
+          "reason": "The definition requires induction for maintenance and does not require flange separation.",
+          "supported": true,
+          "text": "A shop visit here is induction of the engine into the shop for maintenance; no flange separation is required."
+        },
+        {
+          "number": 8,
+          "reason": "The instruction paragraphs, bulletin identifier, issue, and date match paragraph (g)(2).",
+          "supported": true,
+          "text": "Use Accomplishment Instructions paragraphs AI, AJ, AL through AN, and AZ(6) of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025."
+        },
+        {
+          "number": 9,
+          "reason": "The replacement may substitute for clamp removal, so it must meet the clamp deadline when used instead of removal.",
+          "supported": true,
+          "text": "This replacement terminates the clamp requirement and may be done instead of clamp removal; plan it by the clamp deadline if using it in place of removal."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-11",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph lists the PW1124G-JM model.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists 30G4407 for the seventh-stage compressor rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists 30G8908 for the eighth-stage compressor rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists 30G8208 for the compressor rear hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists 30G7301 for the first-stage turbine hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists 30G6602 for the second-stage turbine hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph states both exclusion cutoffs and accepts either the specified tables or original manufacturing records.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The model and all five part numbers are listed, and every recorded powder production date is after September 1, 2021.",
+          "supported": true,
+          "text": "The PW1124G-JM model and all five installed part numbers are listed, but the supplied date checks place every part outside the affected powder production dates."
+        },
+        {
+          "number": 2,
+          "reason": "Paragraph (c)(2) expressly accepts original manufacturing records to establish the exclusion.",
+          "supported": true,
+          "text": "Paragraph (c)(2) allows original manufacturing records to establish the exclusion."
+        },
+        {
+          "number": 3,
+          "reason": "The tables are marked unchecked, and the original manufacturing records establish the exclusion without a table check.",
+          "supported": true,
+          "text": "The special instruction tables were not checked and are not needed for this finding."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-12",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The applicability list includes model PW1127G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The HPC 7th-stage rotor list includes part number 30G4407.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The HPC 8th-stage rotor list includes part number 30G8908.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The HPC rear hub list includes part number 30G8208.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The HPT 1st-stage hub list includes part number 30G7301.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The HPT 2nd-stage hub list includes part number 30G6602.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "Paragraph (c)(2) excludes listed parts whose original manufacturing records identify powder produced after September 1, 2021.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The recorded engine model and all five installed part numbers match paragraph (c)(1).",
+          "supported": true,
+          "text": "The engine model and all five installed part numbers match the initial applicability list."
+        },
+        {
+          "number": 2,
+          "reason": "All five recorded powder production dates are in 2022, so each part qualifies for the paragraph (c)(2) exclusion.",
+          "supported": true,
+          "text": "However, the supplied powder-date checks show that all five parts were made from powder produced after September 1, 2021, so paragraph (c)(2) excludes them."
+        },
+        {
+          "number": 3,
+          "reason": "Paragraph (c)(2) accepts the recorded original manufacturing dates without requiring a special instruction table check or relying on the rear hub\u2019s service bulletin listing.",
+          "supported": true,
+          "text": "This finding relies on dates identified in the original manufacturing records as represented in the synthetic configuration, not on the unchecked special instruction tables or the rear hub\u2019s separate service bulletin listing."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-13",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "Paragraph (c) requires a listed engine model, a specified installed rear hub part number, and a hub serial number listed in Table 2 or Table 3.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(2)",
+          "reason": "Paragraph (h)(2) defines an engine shop visit and excludes flange separation solely for transportation without subsequent engine maintenance.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "Paragraph (c) lists model PW1127G-JM and hub part number 30G8208, but the record marks the installed hub serial number as not listed.",
+          "supported": true,
+          "text": "The engine model and installed high-pressure compressor (HPC) rear hub part number meet paragraph (c), but the hub serial number does not."
+        },
+        {
+          "number": 2,
+          "reason": "The synthetic record supplies the Issue 002 listing result, and paragraph (c) identifies Tables 2 and 3 of that bulletin as the applicable serial-number lists.",
+          "supported": true,
+          "text": "This finding relies on the supplied synthetic check of Tables 2 and 3 of Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D, Issue No: 002, dated June 20, 2023."
+        },
+        {
+          "number": 3,
+          "reason": "Paragraph (c) does not make flange separation a condition of applicability.",
+          "supported": true,
+          "text": "The flange split discussed earlier does not change applicability."
+        },
+        {
+          "number": 4,
+          "reason": "The statement accurately restates both the flange H shop-visit requirement and the transportation-only exception in paragraph (h)(2).",
+          "supported": true,
+          "text": "Under paragraph (h)(2), a shop visit requires induction of the engine into the shop for maintenance involving separation of major mating engine flange H; separating engine flanges solely for transportation without subsequent engine maintenance does not count."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-14",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "The paragraph lists the covered models and hub part numbers and requires a serial number match in either table.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph sets the effective date at November 1, 2023.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless the work was already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)",
+          "reason": "The paragraph requires replacement with an eligible part at the next engine shop visit after the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)(i)",
+          "reason": "The paragraph allows an HPC rear hub whose serial number appears in neither specified table.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)(ii)",
+          "reason": "The paragraph allows an HPC rear hub serviced in accordance with any revision of the specified bulletin.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(2)",
+          "reason": "The paragraph defines the flange H maintenance visit and excludes transportation-only separation without subsequent engine maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The paragraph allows credit for the required work performed before the effective date using Issue No. 001.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The engine record identifies the PW1127G-JM model and installed hub part number 30G8208, both listed in paragraph (c).",
+          "supported": true,
+          "text": "The directive covers the PW1127G-JM model and the installed high-pressure compressor (HPC) rear hub part number 30G8208."
+        },
+        {
+          "number": 2,
+          "reason": "The synthetic record marks the installed hub as listed under the Issue No. 002 check, and paragraph (c) identifies the bulletin date and applicable tables.",
+          "supported": true,
+          "text": "The supplied synthetic check shows that the hub serial number is listed in Table 2 or Table 3 of Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D, Issue No: 002, dated June 20, 2023."
+        },
+        {
+          "number": 3,
+          "reason": "The model, part number, and serial number listing establish applicability, but the record does not establish shop-visit or replacement history.",
+          "supported": true,
+          "text": "This establishes applicability, not whether replacement is due or has already been completed."
+        },
+        {
+          "number": 4,
+          "reason": "Paragraphs (a), (f), and (g) together establish the replacement requirement, timing, and already-done exception.",
+          "supported": true,
+          "text": "Unless already done, replace the rear hub with an eligible part at the next engine shop visit after November 1, 2023."
+        },
+        {
+          "number": 5,
+          "reason": "Paragraph (h)(2) supports both the flange H maintenance criterion and the transportation-only exclusion.",
+          "supported": true,
+          "text": "A qualifying visit occurs when the engine is inducted into the shop for maintenance involving separation of major mating engine flange H. Separating engine flanges solely for transportation, without subsequent engine maintenance, does not count."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraphs (h)(1)(i) and (ii) establish both stated routes to replacement eligibility.",
+          "supported": true,
+          "text": "An eligible replacement is a high-pressure compressor rear hub whose serial number appears in neither Table 2 nor Table 3 of PW1000G-C-72-00-0209-00A-930A-D, Issue No: 002, or a high-pressure compressor rear hub serviced in accordance with Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D (any revision)."
+        },
+        {
+          "number": 7,
+          "reason": "Paragraphs (a) and (i) support credit for the required replacement performed before November 1, 2023, using Issue No. 001 dated September 13, 2022.",
+          "supported": true,
+          "text": "Credit is available if the required replacement was performed before November 1, 2023, using Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D, Issue No: 001, dated September 13, 2022."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-17",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "The paragraph makes applicability depend on the engine model, installed rear hub part number, and serial number listing in either specified table.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph specifies November 1, 2023, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)",
+          "reason": "The paragraph requires rear hub replacement at the next engine shop visit after the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)(i)",
+          "reason": "The paragraph makes a rear hub eligible if its serial number appears in neither specified table.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)(ii)",
+          "reason": "The paragraph makes a rear hub eligible if serviced in accordance with any revision of the specified bulletin.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(2)",
+          "reason": "The paragraph requires maintenance involving flange H separation and excludes transportation-only separation without subsequent engine maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The paragraph allows credit for the required actions performed before the effective date using Issue No. 001.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "Paragraph (c) covers the recorded engine model PW1133GA-JM and installed HPC rear hub part number 30G4008.",
+          "supported": true,
+          "text": "The engine model and installed high-pressure compressor (HPC) rear hub part number are covered."
+        },
+        {
+          "number": 2,
+          "reason": "The synthetic record marks the installed hub serial number as listed for Issue No. 002, whose relevant lists are Table 2 and Table 3.",
+          "supported": true,
+          "text": "The supplied synthetic check shows that the hub serial number is listed in Table 2 or Table 3 of the specified Pratt & Whitney service bulletin."
+        },
+        {
+          "number": 3,
+          "reason": "Paragraphs (a), (f), and (g) require replacement at the next qualifying shop visit after November 1, 2023, unless already done.",
+          "supported": true,
+          "text": "Unless already done, replace the rear hub at the next engine shop visit after November 1, 2023."
+        },
+        {
+          "number": 4,
+          "reason": "The statement correctly gives the shop visit definition and transportation exception in paragraph (h)(2).",
+          "supported": true,
+          "text": "For this directive, an engine shop visit is induction of the engine into the shop for maintenance involving separation of major mating engine flange H. Flange separation solely for transportation without subsequent engine maintenance does not count."
+        },
+        {
+          "number": 5,
+          "reason": "The statement correctly gives both eligibility alternatives in paragraph (h)(1).",
+          "supported": true,
+          "text": "Use a rear hub whose serial number does not appear in Table 2 or Table 3 of PW1000G-C-72-00-0209-00A-930A-D, Issue No: 002, or a rear hub serviced in accordance with that service bulletin, any revision."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraphs (a) and (i) allow credit for required actions performed before November 1, 2023, using the specified Issue No. 001 dated September 13, 2022.",
+          "supported": true,
+          "text": "Work done before November 1, 2023, may receive credit if the required actions were performed using PW1000G-C-72-00-0209-00A-930A-D, Issue No: 001, dated September 13, 2022."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-17",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph lists engine model PW1133GA-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists P/N 30G4407 for the seventh-stage compressor rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists P/N 30G8908 for the eighth-stage compressor rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists P/N 30G4008 for the compressor rear hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists P/N 30G7301 for the first-stage turbine hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists P/N 30G6602 for the second-stage turbine hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph provides the stated date exclusions and accepts either original manufacturing records or identification by serial number in the specified tables.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(3)",
+          "reason": "The fallback requires both an unrecorded powder production date and a serial number not listed in the specified tables.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The engine model and all five installed part numbers are listed in (c)(1), and the four recorded dates and rear hub serial-number listing establish the exclusions under (c)(2).",
+          "supported": true,
+          "text": "The model and all five installed part numbers match the initial applicability list, but paragraph (c)(2) excludes all five."
+        },
+        {
+          "number": 2,
+          "reason": "Both rotors and both turbine hubs have recorded powder production dates after September 1, 2021.",
+          "supported": true,
+          "text": "The supplied powder-date checks put both rotors and both turbine hubs outside the affected dates."
+        },
+        {
+          "number": 3,
+          "reason": "The rear hub has no recorded powder date, and its synthetic serial number is recorded as listed in the specified Revision B tables.",
+          "supported": true,
+          "text": "The rear hub exclusion relies on the supplied synthetic serial number check against Tables 1\u20133 of Pratt & Whitney Special Instruction No. 222F-23, Revision B, dated March 1, 2024."
+        },
+        {
+          "number": 4,
+          "reason": "The specified tables identify the hub as outside the affected dates, and its listing means the two conditions in (c)(3) are not both met.",
+          "supported": true,
+          "text": "The listing identifies the hub as made from powder outside the affected dates, so the missing date does not trigger paragraph (c)(3)."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-17",
+      "ad_id": "2025-26-04",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "The paragraph lists PW1133GA-JM without imposing a component condition.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph sets February 17, 2026, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires timely compliance unless the work is already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(1)",
+          "reason": "The paragraph specifies clamp removal, both bulletin procedures, and the later-of deadline.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(2)",
+          "reason": "The paragraph specifies the redesigned clevis mounts, the bulletin procedure, and the next-shop-visit deadline.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)",
+          "reason": "The paragraph allows the replacement specified in (g)(2) to terminate and substitute for clamp removal.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The paragraph defines a shop visit as induction of an engine into the shop for maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(1)",
+          "reason": "The paragraph grants credit for pre-effective-date clamp work performed using a listed bulletin issue.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(2)",
+          "reason": "The paragraph grants credit for pre-effective-date clevis mount work performed using a listed bulletin issue.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "Paragraph (c) expressly lists PW1133GA-JM, the recorded engine model.",
+          "supported": true,
+          "text": "PW1133GA-JM is a listed model."
+        },
+        {
+          "number": 2,
+          "reason": "Paragraph (c) makes applicability depend on engine model, not the rear hub or its powder date.",
+          "supported": true,
+          "text": "Applicability does not depend on the rear hub or its powder date."
+        },
+        {
+          "number": 3,
+          "reason": "Paragraphs (a), (f), (g)(1), and (h) support the specified removal, later-of deadline, and exceptions.",
+          "supported": true,
+          "text": "Unless already done or terminated by the clevis mount replacement, remove one loop cushion clamp, part number ST1540-06, from the hydraulic fuel pressure fuel oil cooler fuel tube assembly (CP09 tube assembly) within 30 days after February 17, 2026, or upon installation of the affected engine, whichever occurs later."
+        },
+        {
+          "number": 4,
+          "reason": "Paragraph (g)(1) specifies the stated bulletin issue, date, and procedure for each installation status.",
+          "supported": true,
+          "text": "Use the Accomplishment Instructions of Pratt & Whitney Alert Service Bulletin PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024: For Engines Installed On Aircraft, paragraph C, or For Engines Not Installed On Aircraft, paragraph A. Confirm the applicable procedure in the bulletin."
+        },
+        {
+          "number": 5,
+          "reason": "Paragraphs (a), (f), and (g)(2) require the redesigned mounts at the next shop visit after February 17, 2026, unless already done.",
+          "supported": true,
+          "text": "Unless already done, replace the thermal management system (TMS) clevis mount with redesigned thermal management system clevis mounts at the next engine shop visit after February 17, 2026."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraph (i) gives this definition of an engine shop visit.",
+          "supported": true,
+          "text": "For this directive, an engine shop visit is induction of the engine into the shop for maintenance."
+        },
+        {
+          "number": 7,
+          "reason": "Paragraph (g)(2) specifies the cited instruction paragraphs, bulletin number, issue, and date.",
+          "supported": true,
+          "text": "Use Accomplishment Instructions paragraphs AI, AJ, AL through AN, and AZ(6) of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025."
+        },
+        {
+          "number": 8,
+          "reason": "Paragraph (h) expressly allows the required clevis mount replacement in place of clamp removal.",
+          "supported": true,
+          "text": "The clevis mount replacement terminates the clamp requirement and may be done instead of clamp removal."
+        },
+        {
+          "number": 9,
+          "reason": "To substitute for clamp removal under (h), the replacement must be complete when compliance under (g)(1) is due.",
+          "supported": true,
+          "text": "If using that option, complete the replacement by the applicable clamp deadline."
+        },
+        {
+          "number": 10,
+          "reason": "Paragraph (j) provides credit for qualifying work completed before the February 17, 2026, effective date.",
+          "supported": true,
+          "text": "For qualifying work completed before February 17, 2026, check paragraph (j) for credit."
+        },
+        {
+          "number": 11,
+          "reason": "Paragraphs (j)(1) and (j)(2) list exactly the stated issue ranges for the two bulletins.",
+          "supported": true,
+          "text": "It lists Issues No. 001 through 004 of the clamp bulletin and Issues No. 001 through 005 of the clevis mount bulletin."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-18",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "Paragraph (c) requires a listed engine model and rear hub part number, with the hub serial number listed in either Table 2 or Table 3.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "PW1129G-JM and 30G8208 are listed in paragraph (c), and the engine record marks the installed hub serial number as not listed in the specified bulletin issue.",
+          "supported": true,
+          "text": "The engine model and high-pressure compressor (HPC) rear hub part number match, but the supplied synthetic table check found no match for the installed hub serial number in either required table."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-18",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph lists PW1129G-JM and specifies the installed parts that bring it within scope.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists 30G8908 as a covered IBR-8 part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph permits either the specified SI tables or original manufacturing records to establish the powder-date exclusion.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(2)",
+          "reason": "The paragraph expressly lists PW1129G-JM in Group 2.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)",
+          "reason": "The paragraph specifies the AUSI procedure and requires it at the next and every subsequent HPC engine shop visit.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(3)",
+          "reason": "The paragraph defines the shop visit by induction for maintenance involving H-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(9)",
+          "reason": "A crack indication found during a required AUSI triggers removal and eligible replacement before further flight.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(10)",
+          "reason": "The paragraph waives reinspection at 100 flight cycles or less since the last AUSI if the part was not damaged during removal.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(4)",
+          "reason": "The paragraph requires removal and eligible replacement for affected parts listed in Table 3.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T3:30G8908:G2",
+          "reason": "The row lists 30G8908 and specifies its Group 2 replacement deadline.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph states that the AD took effect on April 11, 2024.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(5)(ii)",
+          "reason": "The paragraph defines which IBR-8 parts are eligible for installation.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "PW1129G-JM is expressly listed in Group 2.",
+          "supported": true,
+          "text": "The PW1129G-JM is a Group 2 engine."
+        },
+        {
+          "number": 2,
+          "reason": "Of the five listed parts, only the IBR-8 has a covered part number and a recorded powder date within the affected period.",
+          "supported": true,
+          "text": "Only the high-pressure compressor (HPC) eighth-stage integrally bladed rotor (IBR-8) is affected."
+        },
+        {
+          "number": 3,
+          "reason": "The original-record date of June 3, 2019 falls within the affected period, and the SI tables are not required when the original records establish the date.",
+          "supported": true,
+          "text": "The supplied powder-date check puts its recorded date inside the affected period, so the unchecked Pratt & Whitney Special Instruction 222F-23 tables do not leave its status open."
+        },
+        {
+          "number": 4,
+          "reason": "The other four parts have original-record powder dates after September 1, 2021, qualifying them for exclusion.",
+          "supported": true,
+          "text": "The supplied powder-date checks exclude the other four parts."
+        },
+        {
+          "number": 5,
+          "reason": "Paragraph (h)(1) requires crack-detection AUSI of the affected IBR-8 at the next and every subsequent HPC engine shop visit, subject to the stated reinspection exception.",
+          "supported": true,
+          "text": "At the next HPC engine shop visit and every such visit thereafter, inspect the IBR-8 for cracks using an angled ultrasonic scan inspection (AUSI)."
+        },
+        {
+          "number": 6,
+          "reason": "The definition requires shop induction for maintenance involving H-flange separation.",
+          "supported": true,
+          "text": "This visit means the engine is inducted into the shop for maintenance involving separation of the H-flange."
+        },
+        {
+          "number": 7,
+          "reason": "The paragraph numbers, bulletin identifier, issue number, and date match (h)(1).",
+          "supported": true,
+          "text": "Use Accomplishment Instructions paragraph 4.E.(1) or 4.E.(2) of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0224-00A-930A-D, Issue No: 001, dated November 3, 2023."
+        },
+        {
+          "number": 8,
+          "reason": "The supplied wording identifies two bulletin paragraphs but does not establish which one to use for this rotor.",
+          "supported": true,
+          "text": "Confirm which paragraph to use in the bulletin."
+        },
+        {
+          "number": 9,
+          "reason": "Both the 100-flight-cycle limit and the undamaged-removal condition match (h)(10).",
+          "supported": true,
+          "text": "Reinspection is not required if the rotor has accumulated 100 flight cycles or less since the last AUSI and was not damaged during removal."
+        },
+        {
+          "number": 10,
+          "reason": "Paragraph (h)(9) requires removal and eligible replacement before further flight if a required AUSI finds any crack indication.",
+          "supported": true,
+          "text": "If any required AUSI finds a crack indication, remove the rotor from service and replace it with an eligible part before further flight."
+        },
+        {
+          "number": 11,
+          "reason": "The Group 2 table row specifies the later of the 5,000-CSN limit and the 100-flight-cycle allowance after April 11, 2024.",
+          "supported": true,
+          "text": "Remove and replace the affected rotor before it accumulates 5,000 cycles since new or within 100 flight cycles after April 11, 2024, whichever occurs later."
+        },
+        {
+          "number": 12,
+          "reason": "The replacement deadline is cycle-based and does not depend on when the next shop visit occurs.",
+          "supported": true,
+          "text": "Do not wait for the shop visit if the cycle deadline comes first."
+        },
+        {
+          "number": 13,
+          "reason": "The listed part numbers, inspection and exclusion alternatives, and later-approved-part-number option match (i)(5)(ii).",
+          "supported": true,
+          "text": "An eligible replacement is an IBR-8 with part number 30G5608, 30G5908, or 30G8908 that passed the inspection required by (h)(1) or is excluded under (c)(2), or a later approved part number."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-18",
+      "ad_id": "2025-26-04",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph gives February 17, 2026, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)",
+          "reason": "The applicability list includes PW1129G-JM engines.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph expressly excepts actions already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(1)",
+          "reason": "The paragraph specifies the clamp removal deadline and both installation-specific procedures.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(2)",
+          "reason": "The paragraph specifies the shop-visit trigger and the replacement procedure.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)",
+          "reason": "The paragraph expressly permits the clevis mount replacement instead of clamp removal.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The paragraph defines a shop visit as induction into the shop for maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(1)",
+          "reason": "The paragraph grants credit for qualifying clamp work done before the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(2)",
+          "reason": "The paragraph grants credit for qualifying clevis mount work done before the effective date.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The engine model is listed, and the effective date matches the assessment date.",
+          "supported": true,
+          "text": "The directive covers PW1129G-JM engines by model and takes effect on the assessment date."
+        },
+        {
+          "number": 2,
+          "reason": "The engine record does not document completion of either action.",
+          "supported": true,
+          "text": "The configuration does not establish that the clamp or thermal management system (TMS) clevis mount work has already been done."
+        },
+        {
+          "number": 3,
+          "reason": "The specified clamp and assembly match, March 19 is 30 days after February 17, and the later-of rule and exceptions are preserved.",
+          "supported": true,
+          "text": "Unless already done or replaced by the terminating action, remove one loop cushion clamp, part number ST1540-06, from the hydraulic fuel pressure fuel oil cooler fuel tube assembly (CP09 tube assembly) within 30 days after February 17, 2026 (March 19, 2026), or upon installation of an affected engine, whichever occurs later."
+        },
+        {
+          "number": 4,
+          "reason": "Both procedure alternatives and the bulletin identifier, issue, and date match paragraph (g)(1).",
+          "supported": true,
+          "text": "Use the Accomplishment Instructions, For Engines Installed On Aircraft, paragraph C, or For Engines Not Installed On Aircraft, paragraph A, of Pratt & Whitney Alert Service Bulletin PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024."
+        },
+        {
+          "number": 5,
+          "reason": "Installation status determines which procedure applies and is not established by the record.",
+          "supported": true,
+          "text": "Confirm the procedure using the engine's installation status."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraphs (f) and (g)(2) require the replacement at the next shop visit after the effective date unless already done.",
+          "supported": true,
+          "text": "Unless already done, replace the TMS clevis mount with redesigned TMS clevis mounts at the next engine shop visit after February 17, 2026."
+        },
+        {
+          "number": 7,
+          "reason": "Paragraph (i) defines the trigger as induction for maintenance without requiring flange separation.",
+          "supported": true,
+          "text": "This means induction of the engine into the shop for maintenance, with no flange separation required."
+        },
+        {
+          "number": 8,
+          "reason": "The instruction paragraphs and the bulletin identifier, issue, and date match paragraph (g)(2).",
+          "supported": true,
+          "text": "Use Accomplishment Instructions paragraphs AI, AJ, AL through AN, and AZ(6) of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025."
+        },
+        {
+          "number": 9,
+          "reason": "The replacement is an allowed substitute, and completing it by the clamp deadline satisfies the timing requirement.",
+          "supported": true,
+          "text": "The replacement can take the place of clamp removal if completed by the clamp deadline."
+        },
+        {
+          "number": 10,
+          "reason": "The credit provisions list the stated bulletin issues for qualifying work done before February 17, 2026.",
+          "supported": true,
+          "text": "Check credit for work done before February 17, 2026: clamp removal under the listed service bulletin Issues 001 through 004, or clevis mount replacement under the listed service bulletin Issues 001 through 005, as applicable."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-19",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "Paragraph (c) requires a listed engine model and an installed HPC rear hub with a specified part number and a serial number listed in Table 2 or Table 3.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "Paragraph (c) makes both the engine model and the qualifying HPC rear hub conditions of applicability.",
+          "supported": true,
+          "text": "Paragraph (c) requires both a listed engine model and a qualifying high-pressure compressor (HPC) rear hub."
+        },
+        {
+          "number": 2,
+          "reason": "The installed 30G8208 hub is marked as listed in the specified bulletin, and paragraph (c) lists PW1127G-JM and PW1127GA-JM but not PW1127G1-JM.",
+          "supported": true,
+          "text": "The installed hub matches the part number and serial number conditions based on the supplied service bulletin check, but the directive lists PW1127G-JM and PW1127GA-JM, not PW1127G1-JM."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-20",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph gives April 11, 2024, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The applicability list includes PW1127G1-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists 30G7301 as an HPT first-stage hub part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph specifies both strict powder-date cutoffs for the exclusion.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(1)",
+          "reason": "The Group 1 definition includes PW1127G1-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires timely compliance unless the work is already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(1)",
+          "reason": "The paragraph retains the inspection deadline and procedures for the specified serial-number-listed hubs.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(2)",
+          "reason": "The paragraph specifies AUSI for cracks and identifies both alternative bulletin procedures.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T1:all:G1:No",
+          "reason": "The row gives the initial deadline and repeat interval when no AUSI preceded the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T1:all:G1:Yes",
+          "reason": "The row gives the initial deadline and repeat interval when an AUSI preceded the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(4)",
+          "reason": "The paragraph defines an HPT engine shop visit by induction for maintenance involving M-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(7)",
+          "reason": "The paragraph sets a 100-flight-cycle deadline after the effective date for the specified serial-number-listed hubs.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(10)",
+          "reason": "The paragraph waives reinspection at 100 flight cycles or fewer since the last AUSI if removal did not damage the part.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(9)",
+          "reason": "The paragraph requires removal and eligible replacement before further flight after a crack indication in a required AUSI.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(4)",
+          "reason": "The paragraph requires removal and eligible replacement by the applicable Table 3 deadline.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T3:30G7301:G1",
+          "reason": "The row specifies the Group 1 replacement deadline for part number 30G7301.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(5)(iii)",
+          "reason": "The paragraph defines the eligible HPT first-stage hub replacements.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(5)",
+          "reason": "The paragraph identifies the bulletin notes used to calculate inspection and replacement times for mixed-group operation.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The directive lists both the recorded engine model and the installed first-stage hub part number.",
+          "supported": true,
+          "text": "The directive lists model PW1127G1-JM and the installed first-stage high-pressure turbine (HPT) hub, part number 30G7301."
+        },
+        {
+          "number": 2,
+          "reason": "The recorded date is exactly November 1, 2015, and the exclusion applies only to dates strictly before that boundary or after September 1, 2021.",
+          "supported": true,
+          "text": "The supplied powder-date check places November 1, 2015 inside the affected dates."
+        },
+        {
+          "number": 3,
+          "reason": "The tables identify excluded parts, and the original manufacturing record supplies the date independently.",
+          "supported": true,
+          "text": "The unchecked PW Special Instruction No. 222F-23, Revision B tables do not leave that result unresolved: those tables identify parts made from powder outside the affected dates."
+        },
+        {
+          "number": 4,
+          "reason": "All four other installed parts have recorded powder production dates after September 1, 2021.",
+          "supported": true,
+          "text": "The supplied checks exclude the other four installed parts."
+        },
+        {
+          "number": 5,
+          "reason": "Paragraphs (f) and (h)(2) support the stated exceptions, inspection method, and bulletin references.",
+          "supported": true,
+          "text": "Unless already done or a special inspection provision below controls, perform an angle ultrasonic scan inspection (AUSI) for cracks using paragraph 1.D.(7)(a) or 1.D.(7)(b) of PW Alert Service Bulletin PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002, dated December 12, 2023."
+        },
+        {
+          "number": 6,
+          "reason": "The material lists two bulletin procedures but does not establish which one applies to this hub.",
+          "supported": true,
+          "text": "Confirm the correct paragraph in the bulletin."
+        },
+        {
+          "number": 7,
+          "reason": "The Group 1 row for no prior AUSI gives both thresholds and uses the later one.",
+          "supported": true,
+          "text": "If no inspection was performed before April 11, 2024, inspect before accumulating 3,800 cycles since new or within 100 flight cycles after April 11, 2024, whichever occurs later."
+        },
+        {
+          "number": 8,
+          "reason": "The Group 1 row for a prior AUSI gives the stated shop-visit deadline, cycle limit, and later-of rule.",
+          "supported": true,
+          "text": "If an inspection was performed before that date, inspect at the next turbine engine shop visit, not to exceed 3,800 flight cycles since the previous inspection, or within 100 flight cycles after April 11, 2024, whichever occurs later."
+        },
+        {
+          "number": 9,
+          "reason": "Table 1 requires repetitive AUSI at the earlier of the defined shop visit and the 3,800-flight-cycle limit.",
+          "supported": true,
+          "text": "Repeat the inspection at each turbine engine shop visit or before exceeding 3,800 flight cycles from the last inspection of the affected hub, whichever occurs first."
+        },
+        {
+          "number": 10,
+          "reason": "Paragraph (i)(4) defines the relevant shop visit by maintenance involving M-flange separation.",
+          "supported": true,
+          "text": "A turbine engine shop visit means induction of the engine into the shop for maintenance involving separation of the M-flange."
+        },
+        {
+          "number": 11,
+          "reason": "Paragraph (h)(10) states both the 100-flight-cycle limit and the no-removal-damage condition.",
+          "supported": true,
+          "text": "Reinspection is not required if the part has accumulated 100 flight cycles or fewer since its last inspection and was not damaged during removal from the engine."
+        },
+        {
+          "number": 12,
+          "reason": "Paragraph (g)(1) supports the serial-number condition, retained deadline, and bulletin references.",
+          "supported": true,
+          "text": "If the hub serial number is listed in Tables 1, 2, 3, or 4 of PW Special Instruction No. 149F-23, dated August 4, 2023, the retained requirement was to inspect for cracks within 30 days after August 28, 2023, using paragraph 9.A. or 9.B., as applicable, of PW Service Bulletin PW1000G-C-72-00-0188-00A-930A-D, Issue No: 002, dated July 8, 2022."
+        },
+        {
+          "number": 13,
+          "reason": "The material does not establish whether paragraph 9.A. or 9.B. applies to this hub.",
+          "supported": true,
+          "text": "Confirm the correct paragraph in the bulletin."
+        },
+        {
+          "number": 14,
+          "reason": "Paragraph (h)(7) supports the serial-number condition, 100-flight-cycle deadline, and stated procedures.",
+          "supported": true,
+          "text": "If the hub serial number is listed in Tables 1, 2, 3, or 4 of PW Special Instruction No. 198F-23, dated November 3, 2023, inspect for cracks within 100 flight cycles after April 11, 2024, using paragraph 1.D.(7)(a) or 1.D.(7)(b) of the alert service bulletin identified above."
+        },
+        {
+          "number": 15,
+          "reason": "Paragraph (h)(9) requires removal and replacement before further flight if a required AUSI shows a crack indication.",
+          "supported": true,
+          "text": "If any required inspection shows a crack indication, remove and replace the hub before further flight."
+        },
+        {
+          "number": 16,
+          "reason": "The Group 1 Table 3 row gives the 7,000-cycle and 100-flight-cycle thresholds and uses the later one.",
+          "supported": true,
+          "text": "Otherwise, remove and replace it before accumulating 7,000 cycles since new or within 100 flight cycles after April 11, 2024, whichever occurs later."
+        },
+        {
+          "number": 17,
+          "reason": "Paragraph (i)(5)(iii) supports all three stated routes to replacement eligibility.",
+          "supported": true,
+          "text": "An eligible replacement is a first-stage turbine hub with part number 30G7301 that passed the inspection required by paragraph (h)(2) or is excluded under paragraph (c)(2), or a later approved part number."
+        },
+        {
+          "number": 18,
+          "reason": "Paragraph (h)(5) specifies the Table 3 note in the applicable listed bulletin for mixed-group operation.",
+          "supported": true,
+          "text": "If the affected hub operated in both Group 1 and Group 2 configurations, calculate inspection and replacement times using the note to Table 3 in the compliance section of PW Alert Service Bulletin PW1000G-C-72-00-0224-00A-930A-D, Issue No: 001 or PW Alert Service Bulletin PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002, as applicable."
+        },
+        {
+          "number": 19,
+          "reason": "The material does not establish which bulletin applies if the hub has mixed-group operating history.",
+          "supported": true,
+          "text": "Confirm the correct bulletin."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-21",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "Paragraph (c) requires a listed engine model, an eligible installed rear hub part number, and a serial number listed in Table 2 or Table 3.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The recorded engine model PW1130G-JM and rear hub part number 30G4008 are both listed in paragraph (c).",
+          "supported": true,
+          "text": "The engine model and high-pressure compressor (HPC) rear hub part number match."
+        },
+        {
+          "number": 2,
+          "reason": "Paragraph (c) requires the installed rear hub\u2019s serial number to appear in Table 2 or Table 3 of the specified service bulletin.",
+          "supported": true,
+          "text": "The directive applies only if the installed hub\u2019s serial number appears in Table 2 or Table 3 of the specified service bulletin."
+        },
+        {
+          "number": 3,
+          "reason": "The engine record has no rear hub serial number and marks the service bulletin check as unchecked.",
+          "supported": true,
+          "text": "That check has not been completed."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-21",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The applicability list includes model PW1130G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists 30G4407 for the HPC 7th-stage rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists 30G8908 for the HPC 8th-stage rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists 30G4008 for the HPC rear hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists 30G7301 for the HPT 1st-stage hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists 30G6602 for the HPT 2nd-stage hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph states both date cutoffs and accepts identification through the specified tables or original manufacturing records.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(3)",
+          "reason": "The paragraph makes a matching part subject to the directive when the original records lack the powder date and the serial number is not listed.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(2)",
+          "reason": "The Group 2 definition includes PW1130G-JM.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The engine model and all five installed part numbers match the corresponding listings in (c)(1).",
+          "supported": true,
+          "text": "The engine model and all five installed part numbers match."
+        },
+        {
+          "number": 2,
+          "reason": "The 7th-stage rotor\u2019s recorded date precedes November 1, 2015, and the other rotor and both turbine hubs have recorded dates after September 1, 2021.",
+          "supported": true,
+          "text": "The supplied powder date checks exclude both high-pressure compressor (HPC) integrally bladed rotors and both high-pressure turbine (HPT) hubs."
+        },
+        {
+          "number": 3,
+          "reason": "The rear hub alone lacks a recorded powder date, and the unchecked tables do not establish that its serial number is unlisted.",
+          "supported": true,
+          "text": "The compressor rear hub is the only open item: its powder date is missing, and an unchecked table is not proof that its serial number is absent."
+        },
+        {
+          "number": 4,
+          "reason": "A match in the specified tables establishes the exclusion under (c)(2), while no match with no powder date in the original records makes the hub subject under (c)(3).",
+          "supported": true,
+          "text": "A listed serial number excludes the hub; a completed check with no match makes the hub subject to the directive when the original manufacturing records do not identify the powder date."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-21",
+      "ad_id": "2025-26-04",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph expressly sets February 17, 2026, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)",
+          "reason": "The applicability list includes PW1130G-JM and imposes no rear hub serial number condition.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(1)",
+          "reason": "The paragraph specifies the clamp-removal deadline and the procedures for installed and uninstalled engines.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(2)",
+          "reason": "The paragraph specifies the shop-visit deadline and the clevis mount replacement procedure.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)",
+          "reason": "The paragraph expressly allows the clevis mount replacement in place of clamp removal as terminating action.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The paragraph defines an engine shop visit as induction into the shop for maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(1)",
+          "reason": "The paragraph grants credit for specified clamp work performed before the effective date using a listed bulletin issue.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(2)",
+          "reason": "The paragraph grants credit for specified clevis mount work performed before the effective date using a listed bulletin issue.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "Paragraph (c) lists PW1130G-JM, the model in the engine record.",
+          "supported": true,
+          "text": "PW1130G-JM is a listed model."
+        },
+        {
+          "number": 2,
+          "reason": "Paragraph (a) gives the stated date, and paragraph (c) does not condition applicability on the rear hub serial number.",
+          "supported": true,
+          "text": "The directive takes effect on February 17, 2026, and does not use the rear hub serial number to determine applicability."
+        },
+        {
+          "number": 3,
+          "reason": "The engine record does not document whether either required action was completed.",
+          "supported": true,
+          "text": "The synthetic configuration does not establish whether the work has already been done."
+        },
+        {
+          "number": 4,
+          "reason": "Paragraph (g)(1) matches the clamp, tube assembly, and later-of deadline, and paragraphs (f) and (h) support the exceptions.",
+          "supported": true,
+          "text": "Unless already done or satisfied by the terminating action, remove one loop cushion clamp, part number ST1540-06, from the hydraulic fuel pressure fuel oil cooler fuel tube assembly (CP09 tube assembly) within 30 days after February 17, 2026, or upon installation of the affected engine, whichever occurs later."
+        },
+        {
+          "number": 5,
+          "reason": "Paragraph (g)(1) matches both procedure references and the stated bulletin number, issue, and date.",
+          "supported": true,
+          "text": "Follow the Accomplishment Instructions, For Engines Installed On Aircraft, paragraph C, or For Engines Not Installed On Aircraft, paragraph A, of Pratt & Whitney Alert Service Bulletin PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraph (g)(2) requires the stated replacement at the next shop visit after the effective date, subject to paragraph (f).",
+          "supported": true,
+          "text": "Unless already done, replace the thermal management system (TMS) clevis mount with redesigned mounts at the next engine shop visit after February 17, 2026."
+        },
+        {
+          "number": 7,
+          "reason": "The statement matches the definition in paragraph (i).",
+          "supported": true,
+          "text": "A shop visit means the engine is inducted into the shop for maintenance."
+        },
+        {
+          "number": 8,
+          "reason": "Paragraph (g)(2) matches the listed instruction paragraphs and the stated bulletin number, issue, and date.",
+          "supported": true,
+          "text": "Follow paragraphs AI, AJ, AL through AN, and AZ(6) of the Accomplishment Instructions of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025."
+        },
+        {
+          "number": 9,
+          "reason": "Paragraph (h) explicitly makes the replacement a terminating action that may be done instead of clamp removal.",
+          "supported": true,
+          "text": "This replacement terminates the clamp-removal requirement and may be done instead of clamp removal."
+        },
+        {
+          "number": 10,
+          "reason": "Paragraphs (j)(1) and (j)(2) list the stated bulletin issues for credit for qualifying work done before February 17, 2026.",
+          "supported": true,
+          "text": "For work done before February 17, 2026, check whether the bulletin issue qualifies for credit: Issue Nos. 001 through 004 of the clamp bulletin or Issue Nos. 001 through 005 of the clevis mount bulletin, as specified in the directive."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-22",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph gives April 11, 2024 as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The applicability list includes PW1431G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(2)",
+          "reason": "The Group 2 definition includes PW1431G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The seventh-stage rotor list includes 30G4407.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The eighth-stage rotor list includes 30G8908.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The compressor rear hub list includes 30G8208.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The first-stage turbine hub list includes 30G7301.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The second-stage turbine hub list includes 30G6602.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph accepts either the specified tables or original manufacturing records for the exclusion.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(2)",
+          "reason": "The paragraph specifies the AUSI procedures and cross-references the timing exceptions.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T1:all:G2:No",
+          "reason": "The row gives initial and repeat intervals when no AUSI preceded the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T1:all:G2:Yes",
+          "reason": "The row gives initial and repeat intervals when an AUSI preceded the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(4)",
+          "reason": "The definition requires shop induction for maintenance involving M-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(2)",
+          "reason": "The paragraph retains the earlier deadline and procedures for the specified second-stage hubs with listed serial numbers.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(7)",
+          "reason": "The paragraph sets a 100-flight-cycle deadline for the specified hubs with listed serial numbers.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(1)",
+          "reason": "The paragraph grants credit for qualifying pre-effective-date work under the earlier bulletin issue.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(2)",
+          "reason": "The paragraph grants credit for qualifying pre-effective-date work under the earlier alert bulletin issue.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(4)",
+          "reason": "The paragraph requires removal and eligible replacement of affected Table 3 parts.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T3:30G6602:G2",
+          "reason": "The row gives the Group 2 replacement deadline for P/N 30G6602.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(9)",
+          "reason": "A crack indication during any required AUSI triggers removal and eligible replacement before further flight.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(10)",
+          "reason": "The paragraph provides a reinspection exception based on flight cycles and absence of removal damage.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(5)(iv)",
+          "reason": "The paragraph defines eligible replacements for the second-stage turbine hub.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "PW1431G-JM is explicitly listed as a Group 2 model.",
+          "supported": true,
+          "text": "The PW1431G-JM is a listed Group 2 engine."
+        },
+        {
+          "number": 2,
+          "reason": "The recorded hub is P/N 30G6602 and its March 3, 2018 powder date falls within the affected window.",
+          "supported": true,
+          "text": "Its second-stage high-pressure turbine (HPT) hub matches a listed part number, and the supplied powder-date check places it within the affected dates."
+        },
+        {
+          "number": 3,
+          "reason": "The tables identify out-of-window powder dates, and the original manufacturing records independently establish the recorded dates.",
+          "supported": true,
+          "text": "The unchecked Pratt & Whitney Special Instruction No. 222F-23, Revision B, tables do not leave applicability open: they identify parts made from powder outside the affected dates."
+        },
+        {
+          "number": 4,
+          "reason": "All four other recorded powder dates are after September 1, 2021, and the AD gives no override for the rear hub's separate bulletin listing.",
+          "supported": true,
+          "text": "The supplied date checks exclude all four other matching parts, including the rear hub despite its separate service bulletin listing."
+        },
+        {
+          "number": 5,
+          "reason": "Paragraph (h)(2) specifies crack inspection by AUSI using either cited procedure in the stated bulletin issue.",
+          "supported": true,
+          "text": "Inspect the affected hub for cracks using an angled ultrasonic inspection (AUSI) under paragraph 1.D.(7)(a) or 1.D.(7)(b) of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0225-00A-930A-D, Issue No: 002, dated December 12, 2023."
+        },
+        {
+          "number": 6,
+          "reason": "Two procedures are cited and the supplied material does not establish which applies.",
+          "supported": true,
+          "text": "Confirm which procedure applies in the bulletin."
+        },
+        {
+          "number": 7,
+          "reason": "The Group 2 no-prior-AUSI row gives the stated thresholds and later-of rule.",
+          "supported": true,
+          "text": "If no AUSI was performed before April 11, 2024, inspect before the hub accumulates 2,800 cycles since new or within 100 flight cycles after April 11, 2024, whichever is later."
+        },
+        {
+          "number": 8,
+          "reason": "The Group 2 prior-AUSI row gives the stated shop-visit deadline, cycle limit, and later-of rule.",
+          "supported": true,
+          "text": "If an AUSI was performed before that date, inspect at the next HPT engine shop visit, not to exceed 2,800 flight cycles since the previous AUSI, or within 100 flight cycles after April 11, 2024, whichever is later."
+        },
+        {
+          "number": 9,
+          "reason": "Paragraph (h)(2) expressly defers to the listed serial-number exceptions where applicable.",
+          "supported": true,
+          "text": "The serial-number exceptions below can change the initial deadline."
+        },
+        {
+          "number": 10,
+          "reason": "Both Group 2 rows require repeat AUSI at the earlier of the shop visit and the stated flight-cycle limit.",
+          "supported": true,
+          "text": "Repeat the AUSI at each HPT engine shop visit or before exceeding 2,800 flight cycles since the last AUSI of the affected hub, whichever occurs first."
+        },
+        {
+          "number": 11,
+          "reason": "The statement matches the shop-visit definition in paragraph (i)(4).",
+          "supported": true,
+          "text": "An HPT engine shop visit means the engine is inducted into the shop for maintenance involving separation of the M-flange."
+        },
+        {
+          "number": 12,
+          "reason": "Paragraph (h)(10) provides the stated exception when both conditions are met.",
+          "supported": true,
+          "text": "Reinspection is not required if the hub has accumulated 100 flight cycles or less since its last AUSI and was not damaged during removal from the engine."
+        },
+        {
+          "number": 13,
+          "reason": "The supplied wording does not verify the August 4, 2023 instruction date or the July 8, 2022 bulletin date.",
+          "supported": false,
+          "text": "If the hub serial number is listed in Tables 1\u20134 of Pratt & Whitney Special Instruction No. 149F-23, dated August 4, 2023, the retained requirement was to inspect for cracks within 30 days after August 28, 2023, using paragraph 9.C. or 9.D., as applicable, of Pratt & Whitney Service Bulletin PW1000G-C-72-00-0188-00A-930A-D, Issue No: 002, dated July 8, 2022."
+        },
+        {
+          "number": 14,
+          "reason": "The retained requirement cites two procedures as applicable without establishing which applies to this hub.",
+          "supported": true,
+          "text": "Confirm which procedure applies in the bulletin."
+        },
+        {
+          "number": 15,
+          "reason": "Paragraph (h)(7) supports the stated serial-number condition, deadline, and inspection procedures.",
+          "supported": true,
+          "text": "If the serial number is listed in Tables 1\u20134 of Pratt & Whitney Special Instruction No. 198F-23, dated November 3, 2023, inspect for cracks within 100 flight cycles after April 11, 2024, using the alert service bulletin and either applicable procedure identified above."
+        },
+        {
+          "number": 16,
+          "reason": "The credit provisions cover qualifying work before April 11, 2024, and the record does not establish whether such work occurred.",
+          "supported": true,
+          "text": "Check credit for work performed before April 11, 2024."
+        },
+        {
+          "number": 17,
+          "reason": "Paragraph (j)(1) identifies the stated bulletin issue and date for qualifying pre-effective-date retained work.",
+          "supported": true,
+          "text": "For the retained inspection, the directive allows credit for work using Issue No: 001 of service bulletin PW1000G-C-72-00-0188-00A-930A-D, dated September 13, 2021."
+        },
+        {
+          "number": 18,
+          "reason": "Paragraph (j)(2) identifies the stated alert bulletin issue and date for qualifying pre-effective-date standard work.",
+          "supported": true,
+          "text": "For the standard inspection, it allows credit for work using Issue No: 001 of alert service bulletin PW1000G-C-72-00-0225-00A-930A-D, dated November 3, 2023."
+        },
+        {
+          "number": 19,
+          "reason": "Table 3 gives the stated thresholds and later-of rule for the affected Group 2 hub.",
+          "supported": true,
+          "text": "Remove and replace the hub before it accumulates 5,000 cycles since new or within 100 flight cycles after April 11, 2024, whichever is later."
+        },
+        {
+          "number": 20,
+          "reason": "Paragraph (h)(9) requires removal and replacement before further flight following a crack indication in any required AUSI.",
+          "supported": true,
+          "text": "If any required AUSI shows a crack indication, remove and replace it before further flight."
+        },
+        {
+          "number": 21,
+          "reason": "Paragraph (i)(5)(iv) permits each of the stated replacement alternatives.",
+          "supported": true,
+          "text": "An eligible replacement is a hub with part number 30G6602 that passed the inspection under (h)(2) or is excluded under (c)(2), or a hub with a later approved part number."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-23",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "Paragraph (c) requires a listed engine model, a specified installed HPC rear hub part number, and a serial number listed in Table 2 or Table 3.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "Paragraph (c) makes the engine model, installed rear hub part number, and listed serial number joint conditions for applicability.",
+          "supported": true,
+          "text": "Paragraph (c) requires both a listed engine model and an installed high-pressure compressor (HPC) rear hub with a specified part number and a listed serial number."
+        },
+        {
+          "number": 2,
+          "reason": "The hub part number qualifies and PW1431G-JM is not listed, but the record does not establish that the hub serial number appears in Table 2 or Table 3.",
+          "supported": false,
+          "text": "The hub meets the part and serial number conditions, but PW1431G-JM is not a listed engine model."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-24",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "Paragraph (c) requires a listed engine model, a specified rear hub part number, and a listed hub serial number.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The installed rear hub meets the part and serial number conditions, but PW1122G-JM is not a listed engine model.",
+          "supported": true,
+          "text": "The directive does not list model PW1122G-JM. The installed high-pressure compressor (HPC) rear hub matches the part number and serial number conditions, but that does not override the model exclusion."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-24",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph lists PW1122G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists 30G4407 for the seventh-stage rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists 30G8908 for the eighth-stage rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists 30G8208 for the rear hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists 30G7301 for the first-stage turbine hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists 30G6602 for the second-stage turbine hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph accepts original manufacturing records as evidence of powder production before November 1, 2015, or after September 1, 2021.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The model and all five part numbers match paragraph (c)(1), and all five recorded powder production dates are after September 1, 2021.",
+          "supported": true,
+          "text": "The model and all five installed part numbers match, but the supplied powder-date checks exclude each part based on its recorded production date."
+        },
+        {
+          "number": 2,
+          "reason": "Paragraph (c)(2) accepts original manufacturing records as an alternative to checking the serial-number tables.",
+          "supported": true,
+          "text": "The unchecked serial number tables do not change those exclusions."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-24",
+      "ad_id": "2025-26-04",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph states the February 17, 2026 effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)",
+          "reason": "The applicability list includes PW1122G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(1)",
+          "reason": "The paragraph specifies the clamp removal deadline and the procedures for installed and uninstalled engines.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(2)",
+          "reason": "The paragraph specifies the shop-visit trigger and the clevis mount replacement procedure.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)",
+          "reason": "The paragraph expressly permits the replacement as a terminating action instead of clamp removal.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The paragraph defines a shop visit as induction of the engine into the shop for maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(1)",
+          "reason": "The paragraph grants credit for pre-effective-date clamp work performed using the listed bulletin issues.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(2)",
+          "reason": "The paragraph grants credit for pre-effective-date clevis mount work performed using the listed bulletin issues.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The directive lists PW1122G-JM, and its effective date matches the supplied assessment date.",
+          "supported": true,
+          "text": "The directive lists PW1122G-JM and takes effect on the assessment date."
+        },
+        {
+          "number": 2,
+          "reason": "The engine record documents neither clamp removal nor clevis mount replacement.",
+          "supported": true,
+          "text": "The supplied configuration does not establish whether either action has already been completed."
+        },
+        {
+          "number": 3,
+          "reason": "The clamp, tube assembly, later-of deadline, and exceptions match the cited requirements.",
+          "supported": true,
+          "text": "Unless already done or the terminating action is used instead, remove one loop cushion clamp, part number ST1540-06, from the hydraulic fuel pressure fuel oil cooler fuel tube assembly (CP09 tube assembly) within 30 days after February 17, 2026, or upon installation of the affected engine, whichever occurs later."
+        },
+        {
+          "number": 4,
+          "reason": "The bulletin identifier, issue, date, and installation-specific paragraphs match paragraph (g)(1).",
+          "supported": true,
+          "text": "Use the Accomplishment Instructions, For Engines Installed On Aircraft, paragraph C, or For Engines Not Installed On Aircraft, paragraph A, of Pratt & Whitney Alert Service Bulletin PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024."
+        },
+        {
+          "number": 5,
+          "reason": "The bulletin procedure depends on installation status, which the supplied record does not establish.",
+          "supported": true,
+          "text": "Confirm the applicable procedure in the bulletin."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraphs (f) and (g)(2) require the specified replacement at the next shop visit after the effective date unless already done.",
+          "supported": true,
+          "text": "Unless already done, replace the thermal management system (TMS) clevis mount with redesigned TMS clevis mounts at the next engine shop visit after February 17, 2026."
+        },
+        {
+          "number": 7,
+          "reason": "Paragraph (i) requires induction for maintenance and does not require flange separation.",
+          "supported": true,
+          "text": "A shop visit is induction of the engine into the shop for maintenance, with no flange separation required."
+        },
+        {
+          "number": 8,
+          "reason": "The bulletin identifier, issue, date, and instruction paragraphs match paragraph (g)(2).",
+          "supported": true,
+          "text": "Use Accomplishment Instructions paragraphs AI, AJ, AL through AN, and AZ(6) of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025."
+        },
+        {
+          "number": 9,
+          "reason": "Paragraph (h) permits replacement instead of removal, and paragraph (g)(1) sets the deadline for satisfying the clamp removal requirement.",
+          "supported": true,
+          "text": "The clevis mount replacement may be done instead of clamp removal if completed by the clamp removal deadline."
+        },
+        {
+          "number": 10,
+          "reason": "The two credit provisions list the stated issue ranges for qualifying work completed before February 17, 2026.",
+          "supported": true,
+          "text": "For work completed before February 17, 2026, check prior-action credit: paragraph (j)(1) lists Issues No. 001 through 004 for clamp removal, and paragraph (j)(2) lists Issues No. 001 through 005 for clevis mount replacement."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-25",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "Paragraph (c) lists the model and hub part number and requires the hub serial number to appear in Table 2 or Table 3.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The recorded PW1133G-JM model and installed 30G4008 hub meet the model and part-number criteria of paragraph (c).",
+          "supported": true,
+          "text": "The PW1133G-JM model and the installed high-pressure compressor (HPC) rear hub part number meet paragraph (c)."
+        },
+        {
+          "number": 2,
+          "reason": "The separate powder-production table result does not establish whether the hub serial number appears in either service bulletin table specified by paragraph (c).",
+          "supported": true,
+          "text": "The separate powder-production table check does not establish whether the hub is listed in the service bulletin required by this directive."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-26",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph lists PW1133G-JM among the covered models when a specified part is installed.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists HPC rear hub P/N 30G4008.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(2)",
+          "reason": "The definition includes PW1133G-JM in Group 2.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph excludes parts with qualifying powder dates identified through the specified tables or original manufacturing records.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(3)",
+          "reason": "The paragraph makes a listed part subject to the AD when both the original-record date and the specified table listing are absent.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph sets April 11, 2024 as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(4)",
+          "reason": "The paragraph requires removal of an affected Table 3 part and replacement with an eligible part within the applicable compliance time.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T3:30G4008:G1+2",
+          "reason": "The row sets the deadline at the first HPC or HPT shop visit after the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(3)",
+          "reason": "The definition requires shop induction for maintenance involving H-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(4)",
+          "reason": "The definition requires shop induction for maintenance involving M-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(5)(v)",
+          "reason": "The paragraph specifies an unaffected P/N 30G8208 rear hub or a later approved part number.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "PW1133G-JM is in Group 2, and the installed rear hub P/N 30G4008 is listed.",
+          "supported": true,
+          "text": "The PW1133G-JM is a Group 2 engine, and its high-pressure compressor (HPC) rear hub has a listed part number."
+        },
+        {
+          "number": 2,
+          "reason": "The original records lack the rear hub\u2019s powder production date, and the specified SI tables do not list its serial number.",
+          "supported": true,
+          "text": "The missing powder production date and the completed no-match in the supplied Pratt & Whitney Special Instruction table check make the hub subject to (c)(3)."
+        },
+        {
+          "number": 3,
+          "reason": "Paragraph (c)(3) does not require a service bulletin lookup.",
+          "supported": true,
+          "text": "The unchecked service bulletin lookup does not change that result."
+        },
+        {
+          "number": 4,
+          "reason": "The original records show powder production dates after September 1, 2021 for all four other listed parts.",
+          "supported": true,
+          "text": "The supplied powder-date checks exclude the other four listed parts under (c)(2)."
+        },
+        {
+          "number": 5,
+          "reason": "For the affected Group 2 rear hub, the deadline is the first HPC or HPT shop visit after April 11, 2024, unless replacement was already done.",
+          "supported": true,
+          "text": "Unless already done, remove rear hub part number 30G4008 from service and replace it at the next HPC shop visit or high-pressure turbine (HPT) shop visit, whichever occurs first after April 11, 2024."
+        },
+        {
+          "number": 6,
+          "reason": "The statement matches the H-flange separation definition in (i)(3).",
+          "supported": true,
+          "text": "An HPC shop visit means the engine is inducted into the shop for maintenance involving separation of the H-flange."
+        },
+        {
+          "number": 7,
+          "reason": "The statement matches the M-flange separation definition in (i)(4).",
+          "supported": true,
+          "text": "An HPT shop visit means the engine is inducted into the shop for maintenance involving separation of the M-flange."
+        },
+        {
+          "number": 8,
+          "reason": "Paragraph (i)(5)(v) allows P/N 30G8208 if identified as unaffected under (c)(2), or a later approved part number.",
+          "supported": true,
+          "text": "Install rear hub part number 30G8208 identified as unaffected under (c)(2), or a later approved part number."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-27",
+      "ad_id": "2023-20-11",
+      "citations": [
+        {
+          "evidence_id": "(c)",
+          "reason": "The paragraph specifies the engine models, hub part numbers, and serial-number listing condition.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph sets November 1, 2023, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)",
+          "reason": "The paragraph requires replacement at the next engine shop visit after the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)(i)",
+          "reason": "The paragraph allows a rear hub whose serial number appears in neither table.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)(ii)",
+          "reason": "The paragraph allows a rear hub serviced in accordance with any revision of the specified bulletin.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(2)",
+          "reason": "The paragraph defines an engine shop visit and excludes transportation-only separation without subsequent maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The paragraph grants credit for the required actions performed before the effective date using Issue No: 001.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The engine model and installed hub part number match paragraph (c), and the synthetic record marks the hub as listed under Issue No: 002.",
+          "supported": true,
+          "text": "The model and installed high-pressure compressor (HPC) rear hub match the directive."
+        },
+        {
+          "number": 2,
+          "reason": "The applicability finding relies on the supplied synthetic record's Issue No: 002 listing status.",
+          "supported": true,
+          "text": "This finding relies on the supplied synthetic service bulletin table check."
+        },
+        {
+          "number": 3,
+          "reason": "Paragraphs (a), (f), and (g) establish the date, replacement deadline, and exception for work already done.",
+          "supported": true,
+          "text": "Unless already done, replace the rear hub at the next engine shop visit after November 1, 2023."
+        },
+        {
+          "number": 4,
+          "reason": "Paragraph (h)(2) specifies flange H and excludes separation solely for transportation without subsequent engine maintenance.",
+          "supported": true,
+          "text": "This means induction into the shop for maintenance involving separation of major mating engine flange H. Flange separation solely for transportation without subsequent engine maintenance does not count."
+        },
+        {
+          "number": 5,
+          "reason": "Paragraphs (h)(1)(i) and (ii) establish both stated routes to installation eligibility.",
+          "supported": true,
+          "text": "Use a rear hub whose serial number is absent from both Tables 2 and 3 of Issue No: 002, or one serviced in accordance with Pratt & Whitney Service Bulletin PW1000G-C-72-00-0209-00A-930A-D, any revision."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraphs (a) and (i) confirm the cutoff date, bulletin issue and date, and credit for qualifying prior work.",
+          "supported": true,
+          "text": "Qualifying work performed before November 1, 2023, using Issue No: 001, dated September 13, 2022, can receive credit."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-27",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph lists model PW1124G1-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(1)",
+          "reason": "The Group 1 definition includes PW1124G1-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists 30G4407 for the seventh-stage rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists 30G8908 for the eighth-stage rotor.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists 30G4008 for the HPC rear hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists 30G7301 for the first-stage turbine hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists 30G6602 for the second-stage turbine hub.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph excludes parts with qualifying powder dates identified by the specified tables or original manufacturing records.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(3)",
+          "reason": "The paragraph makes a matching part subject when the original records lack the powder date and the serial number is absent from the specified tables.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The model is in Group 1, and all five installed part numbers match their respective listings.",
+          "supported": true,
+          "text": "The engine is in Group 1, and all five installed part numbers match."
+        },
+        {
+          "number": 2,
+          "reason": "All four recorded powder dates are after September 1, 2021, so those parts are excluded under (c)(2).",
+          "supported": true,
+          "text": "The supplied powder-date checks exclude four parts."
+        },
+        {
+          "number": 3,
+          "reason": "Only the IBR-7 lacks both a recorded powder date and a completed table lookup.",
+          "supported": true,
+          "text": "The high-pressure compressor (HPC) seventh-stage integrally bladed rotor (IBR-7) is the only open item."
+        },
+        {
+          "number": 4,
+          "reason": "With no date in the original records, a listing in the specified tables excludes the rotor under (c)(2), while confirmed absence makes it subject under (c)(3).",
+          "supported": true,
+          "text": "With no recorded powder date, a table listing excludes it under (c)(2); a completed check with no listing makes it subject under (c)(3)."
+        },
+        {
+          "number": 5,
+          "reason": "An unchecked lookup establishes neither that the serial number is listed nor that it is absent.",
+          "supported": true,
+          "text": "An unchecked lookup establishes neither result."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-27",
+      "ad_id": "2025-26-04",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph sets February 17, 2026 as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)",
+          "reason": "The paragraph lists model PW1124G1-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(1)",
+          "reason": "The paragraph specifies the clamp removal, its deadline, and the two procedures based on installation status.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(2)",
+          "reason": "The paragraph specifies the clevis mount replacement, its deadline, and the applicable instructions.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)",
+          "reason": "The paragraph expressly allows the clevis mount replacement in place of clamp removal.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The paragraph defines an engine shop visit as induction into the shop for maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(1)",
+          "reason": "The paragraph grants credit for pre-effective-date clamp work performed using a listed bulletin issue.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(2)",
+          "reason": "The paragraph grants credit for pre-effective-date clevis mount work performed using a listed bulletin issue.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "Paragraph (c) lists PW1124G1-JM, the model in the engine record.",
+          "supported": true,
+          "text": "The engine model is listed."
+        },
+        {
+          "number": 2,
+          "reason": "The effective date matches the assessment date, and prior work affects compliance rather than model applicability.",
+          "supported": true,
+          "text": "The directive takes effect on the assessment date, and applicability does not depend on whether the clamp or clevis mount work has already been done."
+        },
+        {
+          "number": 3,
+          "reason": "Paragraphs (f), (g)(1), and (h) support the specified removal, part number, assembly, deadline, and exceptions.",
+          "supported": true,
+          "text": "Unless already done or terminated by the clevis mount replacement, remove one loop cushion clamp, part number ST1540-06, from the hydraulic fuel pressure fuel oil cooler fuel tube assembly (CP09 tube assembly) within 30 days after February 17, 2026, or upon installation of the affected engine, whichever occurs later."
+        },
+        {
+          "number": 4,
+          "reason": "Paragraph (g)(1) matches the bulletin details and identifies the procedure to confirm based on installation status.",
+          "supported": true,
+          "text": "Use Pratt & Whitney Alert Service Bulletin PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024: Accomplishment Instructions, For Engines Installed On Aircraft, paragraph C, or For Engines Not Installed On Aircraft, paragraph A. Confirm the applicable procedure in the bulletin."
+        },
+        {
+          "number": 5,
+          "reason": "Paragraphs (f) and (g)(2) require replacement at the next engine shop visit after February 17, 2026, unless already done.",
+          "supported": true,
+          "text": "Unless already done, replace the thermal management system (TMS) clevis mount with redesigned mounts at the next engine shop visit after February 17, 2026."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraph (i) defines a shop visit by induction for maintenance without requiring flange separation.",
+          "supported": true,
+          "text": "A shop visit means induction into the shop for maintenance; no flange separation is required."
+        },
+        {
+          "number": 7,
+          "reason": "The bulletin identifier, issue, date, and instruction paragraphs all match paragraph (g)(2).",
+          "supported": true,
+          "text": "Use Accomplishment Instructions paragraphs AI, AJ, AL through AN, and AZ(6) of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025."
+        },
+        {
+          "number": 8,
+          "reason": "Paragraph (h) explicitly permits the clevis mount replacement instead of clamp removal.",
+          "supported": true,
+          "text": "The clevis mount replacement may be done instead of the clamp removal."
+        },
+        {
+          "number": 9,
+          "reason": "Paragraphs (j)(1) and (j)(2) list the stated bulletin issue ranges for qualifying work done before the effective date.",
+          "supported": true,
+          "text": "For work done before the effective date, check credit under (j)(1) for clamp bulletin Issues No. 001 through 004 and under (j)(2) for clevis mount bulletin Issues No. 001 through 005."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-28",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph states that the AD took effect April 11, 2024.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph lists PW1129G-JM among the models subject to the installed-part conditions.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(2)",
+          "reason": "The Group 2 definition lists PW1129G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists 30G8908 as an HPC eighth-stage rotor part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists 30G4407 as an HPC seventh-stage rotor part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists 30G8208 as an HPC rear hub part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists 30G7301 as an HPT first-stage hub part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists 30G6602 as an HPT second-stage hub part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The exclusion may be established using either the specified serial-number tables or the original manufacturing records.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(1)",
+          "reason": "The paragraph requires recurring inspections of affected rotors and specifies both bulletin procedure alternatives.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(3)",
+          "reason": "The definition requires shop induction for maintenance involving H-flange separation.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(9)",
+          "reason": "Any crack indication found during a required angled ultrasonic scan inspection triggers replacement before further flight.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(10)",
+          "reason": "The paragraph waives reinspection at 100 flight cycles or less since the last scan if the part was not damaged during removal.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)(4)",
+          "reason": "The paragraph requires replacement of an affected Table 3 part with an eligible part within the applicable compliance time.",
+          "supported": true
+        },
+        {
+          "evidence_id": "T3:30G8908:G2",
+          "reason": "The row specifies the Group 2 replacement deadline for part number 30G8908.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)(5)(ii)",
+          "reason": "The paragraph defines which HPC eighth-stage rotors are eligible for installation.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "PW1129G-JM is listed in the Group 2 definition.",
+          "supported": true,
+          "text": "The PW1129G-JM is a listed Group 2 model."
+        },
+        {
+          "number": 2,
+          "reason": "Part number 30G8908 is listed, and its recorded June 3, 2019 powder production date falls within the affected period.",
+          "supported": true,
+          "text": "Its high-pressure compressor (HPC) eighth-stage integrally bladed rotor (IBR-8), part number 30G8908, is listed, and the supplied check places its recorded powder production date inside the affected period."
+        },
+        {
+          "number": 3,
+          "reason": "The tables are an alternative source for establishing the exclusion, and the original records establish the powder-date status of the installed parts.",
+          "supported": true,
+          "text": "The unchecked Pratt & Whitney Special Instruction No. 222F-23, Revision B, tables do not leave this finding open: they identify parts made from powder outside the affected dates."
+        },
+        {
+          "number": 4,
+          "reason": "All four other listed parts have recorded powder production dates after September 1, 2021.",
+          "supported": true,
+          "text": "The supplied checks place all four other listed parts outside the affected dates."
+        },
+        {
+          "number": 5,
+          "reason": "Paragraphs (f) and (h)(1) require the crack inspection at the next and every subsequent HPC engine shop visit unless already done.",
+          "supported": true,
+          "text": "Unless already done, perform an angled ultrasonic scan inspection for cracks at the next HPC engine shop visit and at every such visit thereafter."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraph (i)(3) defines the visit as shop induction for maintenance involving H-flange separation.",
+          "supported": true,
+          "text": "A qualifying visit is induction of the engine into the shop for maintenance involving separation of the H-flange."
+        },
+        {
+          "number": 7,
+          "reason": "Paragraph (h)(1) specifies both procedure alternatives in the stated bulletin, issue, and date.",
+          "supported": true,
+          "text": "Use Accomplishment Instructions paragraph 4.E.(1) or 4.E.(2) of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0224-00A-930A-D, Issue No: 001, dated November 3, 2023."
+        },
+        {
+          "number": 8,
+          "reason": "The applicable procedure still needs confirmation because the AD lists two alternatives and the bulletin instructions are not supplied.",
+          "supported": true,
+          "text": "Confirm the correct procedure in the bulletin."
+        },
+        {
+          "number": 9,
+          "reason": "Paragraph (h)(10) provides this exception when both the flight-cycle and no-damage conditions are met.",
+          "supported": true,
+          "text": "Reinspection is not required if the rotor has accumulated 100 flight cycles or less since its last angled ultrasonic scan inspection and was not damaged during removal."
+        },
+        {
+          "number": 10,
+          "reason": "Paragraph (h)(9) requires removal and replacement before further flight if a required scan finds any crack indication.",
+          "supported": true,
+          "text": "If a required inspection finds any crack indication, remove and replace the rotor before further flight."
+        },
+        {
+          "number": 11,
+          "reason": "The Group 2 table gives the stated later-of deadline, and the AD took effect April 11, 2024.",
+          "supported": true,
+          "text": "Remove and replace the rotor before it accumulates 5,000 cycles since new or within 100 flight cycles after April 11, 2024, whichever occurs later."
+        },
+        {
+          "number": 12,
+          "reason": "Both replacement triggers require an eligible part, and paragraph (i)(5)(ii) gives the stated eligibility criteria.",
+          "supported": true,
+          "text": "For either replacement trigger, use an eligible rotor: part number 30G5608, 30G5908, or 30G8908 that passed the inspection required by (h)(1) or is excluded under (c)(2), or a later approved part number."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-29",
+      "ad_id": "2024-05-11",
+      "citations": [
+        {
+          "evidence_id": "(c)(1)",
+          "reason": "The paragraph explicitly lists model PW1122G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(i)",
+          "reason": "The paragraph lists 30G4407 as an HPC 7th-stage rotor part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(ii)",
+          "reason": "The paragraph lists 30G8908 as an HPC 8th-stage rotor part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iii)",
+          "reason": "The paragraph lists 30G8208 as an HPC rear hub part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(iv)",
+          "reason": "The paragraph lists 30G7301 as an HPT 1st-stage hub part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(1)(v)",
+          "reason": "The paragraph lists 30G6602 as an HPT 2nd-stage hub part number.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)(2)",
+          "reason": "The paragraph accepts original manufacturing records showing powder production before November 1, 2015, or after September 1, 2021.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "All five powder production dates recorded in the original manufacturing records are in 2022, after September 1, 2021.",
+          "supported": true,
+          "text": "The supplied date checks show that the original manufacturing records place all five parts outside the affected powder production dates."
+        },
+        {
+          "number": 2,
+          "reason": "Paragraph (c)(2) accepts original manufacturing records as an alternative to checking the serial number tables.",
+          "supported": true,
+          "text": "Paragraph (c)(2) allows those records to establish the exclusion without a serial number table check."
+        },
+        {
+          "number": 3,
+          "reason": "Paragraph (c)(2) does not make the exclusion conditional on whether the rear hub is listed in a separate service bulletin.",
+          "supported": true,
+          "text": "The rear hub\u2019s listing in the separate service bulletin does not override that exclusion."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-30",
+      "ad_id": "2025-26-04",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "The paragraph states that the AD is effective February 17, 2026.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)",
+          "reason": "The applicability list includes model PW1122G-JM.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "The paragraph requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(1)",
+          "reason": "The paragraph identifies the clamp, the later-of deadline, and the two procedure paths.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(2)",
+          "reason": "The paragraph specifies the replacement, the procedure, and the next-shop-visit deadline.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)",
+          "reason": "The paragraph expressly permits the clevis mount replacement instead of clamp removal.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "The paragraph defines a shop visit as induction of an engine into the shop for maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(1)",
+          "reason": "The paragraph grants credit for pre-effective-date clamp removal using one of the listed bulletin issues.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(2)",
+          "reason": "The paragraph grants credit for pre-effective-date clevis mount replacement using one of the listed bulletin issues.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "Paragraph (c) explicitly lists PW1122G-JM.",
+          "supported": true,
+          "text": "The PW1122G-JM model is listed in the applicability paragraph."
+        },
+        {
+          "number": 2,
+          "reason": "The engine record shows neither installation status nor completion of either action.",
+          "supported": true,
+          "text": "The supplied configuration does not establish whether the engine is installed or whether either action has already been done."
+        },
+        {
+          "number": 3,
+          "reason": "The clamp and later-of deadline match paragraph (g)(1), and March 19, 2026, is 30 days after the effective date.",
+          "supported": true,
+          "text": "Unless already done, remove one loop cushion clamp, part number ST1540-06, from the hydraulic fuel pressure fuel oil cooler fuel tube assembly (CP09 tube assembly) within 30 days after February 17, 2026 (by March 19, 2026), or upon installation of the affected engine, whichever occurs later."
+        },
+        {
+          "number": 4,
+          "reason": "Both procedure paths and the bulletin identifier, issue number, and date match paragraph (g)(1).",
+          "supported": true,
+          "text": "Use the Accomplishment Instructions, For Engines Installed On Aircraft, paragraph C, or For Engines Not Installed On Aircraft, paragraph A, of Pratt & Whitney Alert Service Bulletin PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024."
+        },
+        {
+          "number": 5,
+          "reason": "The replacement and next-shop-visit timing match paragraph (g)(2), subject to the already-done exception in paragraph (f).",
+          "supported": true,
+          "text": "Unless already done, replace the thermal management system (TMS) clevis mount with redesigned TMS clevis mounts at the next engine shop visit after February 17, 2026."
+        },
+        {
+          "number": 6,
+          "reason": "The definition matches paragraph (i).",
+          "supported": true,
+          "text": "A shop visit is the induction of the engine into the shop for maintenance."
+        },
+        {
+          "number": 7,
+          "reason": "The instruction paragraphs and bulletin identifier, issue number, and date match paragraph (g)(2).",
+          "supported": true,
+          "text": "Use paragraphs AI, AJ, AL through AN, and AZ(6) of the Accomplishment Instructions of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025."
+        },
+        {
+          "number": 8,
+          "reason": "Paragraph (h) allows the replacement to satisfy the clamp-removal requirement instead if completed by the clamp deadline.",
+          "supported": true,
+          "text": "This replacement may be done by the clamp deadline in place of clamp removal."
+        },
+        {
+          "number": 9,
+          "reason": "Paragraph (j) lists issues 001 through 004 for clamp removal and 001 through 005 for clevis mount replacement performed before the effective date.",
+          "supported": true,
+          "text": "Work performed before February 17, 2026, may receive credit under paragraph (j) if it used a listed bulletin issue: Issue Nos. 001 through 004 for clamp removal or Issue Nos. 001 through 005 for clevis mount replacement."
+        }
+      ]
+    },
+    {
+      "case_id": "AD-34",
+      "ad_id": "2025-26-04",
+      "citations": [
+        {
+          "evidence_id": "(a)",
+          "reason": "Paragraph (a) gives February 17, 2026, as the effective date.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(c)",
+          "reason": "Paragraph (c) lists the PW1130G-JM as an affected model.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(f)",
+          "reason": "Paragraph (f) requires compliance within the specified times unless already done.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(1)",
+          "reason": "Paragraph (g)(1) specifies the clamp removal, the later-of deadline, and the instructions for installed and uninstalled engines.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(g)(2)",
+          "reason": "Paragraph (g)(2) specifies the clevis mount replacement, its shop-visit deadline, and the required instructions.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(h)",
+          "reason": "Paragraph (h) expressly allows the clevis mount replacement instead of clamp removal.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(i)",
+          "reason": "Paragraph (i) defines a shop visit as induction into the shop for maintenance.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(1)",
+          "reason": "Paragraph (j)(1) grants credit for pre-effective-date clamp removal using a listed bulletin issue.",
+          "supported": true
+        },
+        {
+          "evidence_id": "(j)(2)",
+          "reason": "Paragraph (j)(2) grants credit for pre-effective-date clevis mount replacement using a listed bulletin issue.",
+          "supported": true
+        }
+      ],
+      "statements": [
+        {
+          "number": 1,
+          "reason": "The recorded PW1130G-JM model is listed in paragraph (c).",
+          "supported": true,
+          "text": "The airworthiness directive (AD) applies by engine model under paragraph (c)."
+        },
+        {
+          "number": 2,
+          "reason": "Applicability depends on engine model, and the record does not establish installation timing, shop-visit timing, or completion of the required work.",
+          "supported": true,
+          "text": "The installed rotor and hub details do not affect applicability, and the supplied configuration does not establish whether the required work is due or already complete."
+        },
+        {
+          "number": 3,
+          "reason": "The clamp and assembly match paragraph (g)(1), March 19 is 30 days after February 17, and the later-installation rule and exceptions are supported.",
+          "supported": true,
+          "text": "Unless already done or satisfied by the terminating action, remove one loop cushion clamp, part number ST1540-06, from the hydraulic fuel pressure fuel oil cooler fuel tube assembly (CP09 tube assembly) within 30 days after February 17, 2026 (by March 19, 2026), or upon installation of an affected engine, whichever occurs later."
+        },
+        {
+          "number": 4,
+          "reason": "The bulletin identifier, issue, date, and procedure paragraphs match paragraph (g)(1).",
+          "supported": true,
+          "text": "Use the Accomplishment Instructions, For Engines Installed On Aircraft, paragraph C, or For Engines Not Installed On Aircraft, paragraph A, of Pratt & Whitney Alert Service Bulletin PW1000G-C-73-00-0053-00A-930A-D, Issue No. 005, dated September 18, 2024."
+        },
+        {
+          "number": 5,
+          "reason": "Paragraph (g)(2) requires replacement at the next shop visit after the effective date, and paragraph (f) excepts work already done.",
+          "supported": true,
+          "text": "Unless already done, replace the thermal management system (TMS) clevis mount with redesigned TMS clevis mounts at the next engine shop visit after February 17, 2026."
+        },
+        {
+          "number": 6,
+          "reason": "Paragraph (i) requires induction for maintenance and imposes no flange-separation condition.",
+          "supported": true,
+          "text": "A shop visit means the engine is inducted into the shop for maintenance; no flange separation is required."
+        },
+        {
+          "number": 7,
+          "reason": "The bulletin identifier, issue, date, and instruction paragraphs match paragraph (g)(2).",
+          "supported": true,
+          "text": "Use paragraphs AI, AJ, AL through AN, and AZ(6) of the Accomplishment Instructions of Pratt & Whitney Alert Service Bulletin PW1000G-C-72-00-0214-00A-930A-D, Issue No. 006, dated August 19, 2025."
+        },
+        {
+          "number": 8,
+          "reason": "Paragraph (h) expressly permits the replacement as terminating action instead of clamp removal.",
+          "supported": true,
+          "text": "The clevis mount replacement may be done instead of the clamp removal."
+        },
+        {
+          "number": 9,
+          "reason": "Paragraph (j) grants credit for qualifying work before February 17, 2026, using the stated issue ranges for the respective bulletins.",
+          "supported": true,
+          "text": "Qualifying work done before February 17, 2026, receives credit under paragraph (j): Issues No. 001 through 004 of the clamp bulletin or Issues No. 001 through 005 of the clevis mount bulletin, as applicable."
+        }
+      ]
+    }
+  ]
+}
